@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Interactive 4-view architecture blueprint for building a Clinical AI Data-Labeling Operation (1M+ accepted items in 6 months)." />
+  <meta name="description" content="Interactive 5-view architecture blueprint for building a Clinical AI Data-Labeling Operation (1M+ accepted items in 6 months)." />
   <title>Clinical AI Data-Labeling Operation · Complete System Blueprint</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -289,6 +289,119 @@
         </p>
       </div>
 
+      <!-- Case Prompt Ribbon + Expandable Verbatim Drawer -->
+      <div class="space-y-3">
+        <div class="glass-subtle px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)] font-semibold">Case Prompt:</strong>
+            Spreadsheet team today → 1M+ accepted clinical voice items across ~20 shifting tasks in 6 months → How do we scale on time, at a fundable cost, without weakening clinical safety?
+          </p>
+          <button id="prompt-toggle" type="button" aria-expanded="false" aria-controls="prompt-drawer" class="smooth-ctrl inline-flex items-center justify-between sm:justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border-hairline)] bg-[var(--glass-surface-strong)] text-[var(--primary)] hover:border-[var(--primary)] cursor-pointer shrink-0">
+            <span class="inline-flex items-center gap-2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h6M8 9h2" />
+              </svg>
+              <span>Read Original Case Prompt &amp; 6 Rubric Pillars</span>
+            </span>
+            <svg id="prompt-chevron" class="smooth-ctrl shrink-0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="prompt-drawer" class="hidden glass-subtle p-4 sm:p-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7 space-y-3 max-w-[68ch]">
+              <h2 class="text-base font-bold text-[var(--foreground)]">Original Take-Home Case Prompt</h2>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">The Assignment</h3>
+              <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+                "Imagine you are joining a company developing clinical voice and conversational AI models, with an AI research team training frontier models in-house. Today, a small team completes labeling work using spreadsheets. Over the next six months, the company needs to deliver more than one million completed and accepted work items across roughly 20 task types."
+              </p>
+              <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+                "The work may include classification, conversation review, automatic speech recognition (ASR) review, speech-generation evaluation, and new tasks that emerge as model teams learn. A work item may require answers to multiple questions. Some tasks require clinical expertise, while others can be completed by trained nonclinical reviewers. Requirements and volumes will change over the six months."
+              </p>
+              <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+                "How would you build and run this operation? Please prepare a 20-minute presentation for an executive audience, followed by discussion. Walk us through how you would get started, scale the workforce, maintain quality, and deliver on time. We’re interested in your key decisions, tradeoffs, and how you would know whether the operation is working."
+              </p>
+              <p class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border-hairline)] leading-relaxed">
+                Reasonable assumptions and rough numbers encouraged; equal attention to AI evaluation quality and people/process/delivery execution; no software product required.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 lg:border-l lg:border-[var(--border-hairline)] lg:pl-5 space-y-2.5">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Preparation Guidance → Blueprint Map (Click to Jump)</h3>
+              <div class="space-y-2">
+                <button type="button" data-jump-tab="rollout" class="smooth-ctrl glass-pill w-full text-left px-3.5 py-2.5 rounded-xl hover:border-[var(--primary)] cursor-pointer flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--foreground)]">1. Getting started &amp; prioritization</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] shrink-0">
+                      <span>Jump to Rollout</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                    </span>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)]">Move off spreadsheets, 5 Week 0–2 decisions &amp; 4-week dual pilot</span>
+                </button>
+
+                <button type="button" data-jump-tab="math" class="smooth-ctrl glass-pill w-full text-left px-3.5 py-2.5 rounded-xl hover:border-[var(--primary)] cursor-pointer flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--foreground)]">2. Workforce &amp; capacity math</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] shrink-0">
+                      <span>Jump to Math Model</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                    </span>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)]">360-min law, rework yield &amp; Tier 1 vs 24–39 direct-hire RNs</span>
+                </button>
+
+                <button type="button" data-jump-tab="pipeline" class="smooth-ctrl glass-pill w-full text-left px-3.5 py-2.5 rounded-xl hover:border-[var(--primary)] cursor-pointer flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--foreground)]">3. Workflow &amp; tooling</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] shrink-0">
+                      <span>Jump to Pipeline</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                    </span>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)]">Single labeling tool, Jev + Dual-ASR + LLM diff routing</span>
+                </button>
+
+                <button type="button" data-jump-tab="quality" class="smooth-ctrl glass-pill w-full text-left px-3.5 py-2.5 rounded-xl hover:border-[var(--primary)] cursor-pointer flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--foreground)]">4. Quality management</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] shrink-0">
+                      <span>Jump to Quality</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                    </span>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)]">Locked gold firewall, 5% blind gold + 5% blind relabel &amp; calibration</span>
+                </button>
+
+                <button type="button" data-jump-tab="rollout" class="smooth-ctrl glass-pill w-full text-left px-3.5 py-2.5 rounded-xl hover:border-[var(--primary)] cursor-pointer flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--foreground)]">5. Changing requirements &amp; risks</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] shrink-0">
+                      <span>Jump to Rollout</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                    </span>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)]">1-week task intake, cross-trained flex pool &amp; 5 tripwires</span>
+                </button>
+
+                <button type="button" data-jump-tab="quality" class="smooth-ctrl glass-pill w-full text-left px-3.5 py-2.5 rounded-xl hover:border-[var(--primary)] cursor-pointer flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--foreground)]">6. Success measures</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] shrink-0">
+                      <span>Jump to Quality</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                    </span>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)]">6 weekly accepted-item metrics &amp; before/after held-out eval proof</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Unified Glass KPI Strip (single container, hairline dividers) -->
       <div class="glass-subtle grid grid-cols-2 lg:grid-cols-4 overflow-hidden">
         <div class="p-3.5 sm:p-4 space-y-0.5">
@@ -320,6 +433,12 @@
             <rect x="3" y="3" width="6" height="6" rx="1" /><rect x="15" y="3" width="6" height="6" rx="1" /><rect x="15" y="15" width="6" height="6" rx="1" /><path d="M9 6h6M18 9v6M6 9v9h9" />
           </svg>
           <span>Pipeline &amp; Routing</span>
+        </button>
+        <button data-tab="math" class="tab-btn smooth-ctrl inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border cursor-pointer min-h-[42px]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2" />
+          </svg>
+          <span>Math Inside the Model</span>
         </button>
         <button data-tab="economics" class="tab-btn smooth-ctrl inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border cursor-pointer min-h-[42px]">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -563,7 +682,12 @@
     </section>
 
     <!-- =========================================================
-         VIEW 2: ECONOMICS, HEADCOUNT & CAPACITY SIMULATOR
+         VIEW 2: MATH INSIDE THE MODEL (POPULATED BY math-tab.js)
+    ========================================================== -->
+    <section id="view-math" class="space-y-4 hidden"></section>
+
+    <!-- =========================================================
+         VIEW 3: ECONOMICS, HEADCOUNT & CAPACITY SIMULATOR
     ========================================================== -->
     <section id="view-economics" class="space-y-4 hidden">
       <!-- Governing Capacity Equation Bar -->
@@ -1300,6 +1424,7 @@
       const tabs = document.querySelectorAll('[data-tab]');
       const sections = {
         pipeline: document.getElementById('view-pipeline'),
+        math: document.getElementById('view-math'),
         economics: document.getElementById('view-economics'),
         quality: document.getElementById('view-quality'),
         rollout: document.getElementById('view-rollout'),
@@ -1307,6 +1432,7 @@
       let activeTab = 'pipeline';
 
       function setTab(tabName) {
+        if (!sections[tabName]) return;
         activeTab = tabName;
         Object.keys(sections).forEach((k) => {
           sections[k].classList.toggle('hidden', k !== tabName);
@@ -1322,7 +1448,34 @@
         }
       }
 
+      window.selectBlueprintTab = setTab;
       tabs.forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+
+      // =====================================================
+      // CASE PROMPT DRAWER & RUBRIC PILLAR JUMP LINKS
+      // =====================================================
+      const promptToggle = document.getElementById('prompt-toggle');
+      const promptDrawer = document.getElementById('prompt-drawer');
+      const promptChevron = document.getElementById('prompt-chevron');
+
+      if (promptToggle && promptDrawer) {
+        promptToggle.addEventListener('click', () => {
+          const isOpen = promptDrawer.classList.toggle('hidden') === false;
+          promptToggle.setAttribute('aria-expanded', String(isOpen));
+          if (promptChevron) {
+            promptChevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.dataset.jumpTab;
+          if (!sections[targetTab]) return;
+          setTab(targetTab);
+          sections[targetTab].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
 
       // =====================================================
       // VIEW 1: PIPELINE MODE, CONNECTORS & NODE INSPECTOR
@@ -1800,5 +1953,6 @@
       renderMilestone();
     })();
   </script>
+  <script src="./math-tab.js"></script>
 </body>
 </html>
