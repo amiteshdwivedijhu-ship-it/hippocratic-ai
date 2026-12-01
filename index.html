@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive 4-view architecture blueprint for building a Clinical AI Data-Labeling Operation (1M+ accepted items in 6 months)." />
+  <title>Clinical AI Data-Labeling Operation · Complete System Blueprint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f5f7ff;
+      --content: #eef2ff;
+      --card: #ffffff;
+      --sidebar: #f8faff;
+      --border: #d5def2;
+      --card-border: #e3e9f7;
+      --foreground: #0f1b4c;
+      --muted-foreground: #4b587c;
+      --primary: #1638b8;
+      --primary-foreground: #ffffff;
+      --secondary: #e5ecff;
+      --secondary-foreground: #1638b8;
+      --accent: #dbe6ff;
+      --link: #0284c7;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #4f46e5;
+      --chart-4: #64748b;
+    }
+    html.dark {
+      --background: #0b1020;
+      --content: #162038;
+      --card: #10182b;
+      --sidebar: #0e1526;
+      --border: #263556;
+      --card-border: #1e2b47;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1020;
+      --secondary: #1e2b47;
+      --secondary-foreground: #e2e8f0;
+      --accent: #1e3a5f;
+      --link: #38bdf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #38bdf8;
+      --chart-2: #818cf8;
+      --chart-4: #94a3b8;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .badge-chart-1 {
+      background-color: color-mix(in srgb, var(--chart-1) 18%, transparent);
+    }
+    .badge-chart-2 {
+      background-color: color-mix(in srgb, var(--chart-2) 18%, transparent);
+    }
+    .badge-warning {
+      background-color: color-mix(in srgb, var(--warning) 18%, transparent);
+    }
+    .border-primary-soft {
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .svg-node:hover {
+      filter: brightness(1.06);
+    }
+    .svg-node-ring {
+      transition: stroke-width 0.14s ease, opacity 0.14s ease;
+    }
+    .tab-btn {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .mono-num {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Top Executive Thesis & Anchor KPIs -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--muted-foreground)]">
+            <div class="flex flex-wrap items-center gap-2 uppercase tracking-wider">
+              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Hippocratic AI · System Blueprint</span>
+              <span>Synthesized from Handout, 23-Slide Deck &amp; Speaker Script</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="https://amiteshdwivedijhu-ship-it.github.io/" class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] font-semibold no-underline">← Portfolio</a>
+              <button id="theme-toggle" type="button" class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] font-semibold cursor-pointer">Dark mode</button>
+            </div>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            Building a Clinical AI Data-Labeling Operation
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)] max-w-3xl">
+            <strong class="text-[var(--foreground)]">Core thesis:</strong> Models do the first pass. People own acceptance. Nurses make every clinical judgment.
+            Moving from spreadsheets to a unified platform cuts cost nearly in half while holding every label to the exact same held-out gold standard.
+          </p>
+        </div>
+
+        <!-- 4 Anchor KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">6-Month Target</div>
+            <div class="text-lg font-bold mono-num text-[var(--primary)]">1M+ items</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Accepted · ~20 task types</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Peak Throughput</div>
+            <div class="text-lg font-bold mono-num text-[var(--foreground)]">12K / day</div>
+            <div class="text-xs text-[var(--muted-foreground)]">8K avg (125 work days)</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Model-First Cost</div>
+            <div class="text-lg font-bold mono-num text-[var(--success)]">~$13.3M</div>
+            <div class="text-xs text-[var(--muted-foreground)]">vs ~$25.2M all-human</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Peak Staffing</div>
+            <div class="text-lg font-bold mono-num text-[var(--link)]">~300 people</div>
+            <div class="text-xs text-[var(--muted-foreground)]">24–39 RNs · vs ~675</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-View Tab Navigation -->
+      <nav aria-label="Blueprint views" class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--card-border)]">
+        <button data-tab="pipeline" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer">
+          1. End-to-End Pipeline &amp; Routing
+        </button>
+        <button data-tab="economics" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer">
+          2. Economics &amp; Capacity Simulator
+        </button>
+        <button data-tab="quality" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer">
+          3. Quality Architecture &amp; Guardrails
+        </button>
+        <button data-tab="rollout" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer">
+          4. 25-Week Rollout, Pilot &amp; Risk Ladder
+        </button>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         VIEW 1: END-TO-END PIPELINE & ROUTING
+    ========================================================== -->
+    <section id="view-pipeline" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">How an Item Flows From Arrival to Research Export</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Click any stage in the diagram to inspect its exact math, task types, and design rationale. Toggle the mode to see the single variable that changes.
+            </p>
+          </div>
+          <div class="inline-flex rounded-lg p-1 bg-[var(--content)] border border-[var(--border)] shrink-0 self-start">
+            <button id="mode-model-first" class="px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer">
+              Model-First (~$13.3M · 300 peak)
+            </button>
+            <button id="mode-all-human" class="px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer">
+              All-Human Baseline (~$25.2M · 675 peak)
+            </button>
+          </div>
+        </div>
+
+        <!-- Master-Detail Layout: Diagram + Node Inspector -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+          <!-- Interactive SVG Flowchart -->
+          <div class="xl:col-span-8 bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 overflow-x-auto">
+            <svg id="pipeline-svg" viewBox="0 0 980 510" class="w-full min-w-[780px] h-auto block" role="img" aria-label="End-to-end labeling pipeline flowchart">
+              <defs>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+                </marker>
+                <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success)" />
+                </marker>
+                <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+                </marker>
+                <marker id="arrow-warning" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning)" />
+                </marker>
+              </defs>
+
+              <!-- Lane Headers -->
+              <text x="16" y="22" font-size="12" font-weight="700" fill="var(--muted-foreground)">1. INTAKE &amp; PLATFORM</text>
+              <text x="200" y="22" font-size="12" font-weight="700" fill="var(--muted-foreground)">2. FIRST PASS (ONLY VARIABLE THAT CHANGES)</text>
+              <text x="530" y="22" font-size="12" font-weight="700" fill="var(--muted-foreground)">3. HUMAN JUDGMENT &amp; DISAGREEMENTS</text>
+              <text x="795" y="22" font-size="12" font-weight="700" fill="var(--muted-foreground)">4. ONE GATE &amp; EVAL</text>
+
+              <!-- Connector Paths -->
+              <!-- Intake to 3 buckets -->
+              <path d="M 168 235 C 188 235, 184 105, 206 105" fill="none" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrow-muted)" />
+              <path d="M 168 255 L 206 255" fill="none" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrow-muted)" />
+              <path d="M 168 275 C 188 275, 184 405, 206 405" fill="none" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrow-muted)" />
+
+              <!-- Text paths (dynamic visibility in JS) -->
+              <g id="svg-text-connectors-mf">
+                <!-- 60% auto-pass straight to QA -->
+                <path d="M 480 80 C 570 34, 710 34, 792 175" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow-success)" />
+                <rect x="548" y="34" width="166" height="24" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1" />
+                <text x="631" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">60% Auto-Pass → QA</text>
+                <!-- 40% unsure to human -->
+                <path d="M 480 115 L 526 115" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-primary)" />
+                <text x="503" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">40%</text>
+              </g>
+              <g id="svg-text-connectors-ah" style="display:none;">
+                <path d="M 480 110 L 526 110" fill="none" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrow-muted)" />
+                <text x="503" y="101" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)">100%</text>
+              </g>
+
+              <!-- Audio connector -->
+              <path d="M 480 255 L 526 255" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-primary)" />
+
+              <!-- Clinical connectors -->
+              <path d="M 480 405 L 526 405" fill="none" stroke="var(--warning)" stroke-width="2" marker-end="url(#arrow-warning)" />
+              <path d="M 656 405 L 676 405" fill="none" stroke="var(--warning)" stroke-width="2" marker-end="url(#arrow-warning)" />
+
+              <!-- To Unified QA Gate -->
+              <path d="M 754 112 C 774 112, 774 205, 792 205" fill="none" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrow-muted)" />
+              <path d="M 754 255 L 792 245" fill="none" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrow-muted)" />
+              <path d="M 776 405 C 786 405, 782 285, 792 285" fill="none" stroke="var(--warning)" stroke-width="2" marker-end="url(#arrow-warning)" />
+
+              <!-- QA to Eval -->
+              <path d="M 878 334 L 878 366" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arrow-success)" />
+
+              <!-- NODE 1: INTAKE -->
+              <g class="svg-node" data-node="intake">
+                <rect class="svg-node-ring" x="14" y="160" width="154" height="190" rx="12" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5" />
+                <text x="26" y="186" font-size="13" font-weight="700" fill="var(--foreground)">Item Arrives</text>
+                <text x="26" y="206" font-size="12" fill="var(--muted-foreground)">12,000 acc / day peak</text>
+                <text x="26" y="224" font-size="12" fill="var(--muted-foreground)">8,000 acc / day avg</text>
+                <line x1="26" y1="238" x2="156" y2="238" stroke="var(--card-border)" />
+                <text x="26" y="258" font-size="12" font-weight="600" fill="var(--foreground)">Single Labeling Tool</text>
+                <text x="26" y="276" font-size="12" fill="var(--muted-foreground)">• Item ID + audio/ts</text>
+                <text x="26" y="294" font-size="12" fill="var(--muted-foreground)">• Rubric version</text>
+                <text x="26" y="312" font-size="12" fill="var(--muted-foreground)">• Full review history</text>
+                <text x="26" y="334" font-size="12" font-weight="600" fill="var(--link)">Click for details →</text>
+              </g>
+
+              <!-- NODE 2A: TEXT FIRST PASS -->
+              <g class="svg-node" data-node="text">
+                <rect class="svg-node-ring" x="208" y="48" width="272" height="114" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+                <rect x="220" y="60" width="74" height="22" rx="6" fill="var(--chart-1)" opacity="0.18" />
+                <text x="257" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">TEXT 55%</text>
+                <text x="304" y="75" font-size="12" font-weight="600" fill="var(--foreground)">6,600 acc/d · 90% yield</text>
+                <text id="svg-text-fp-line1" x="220" y="102" font-size="12" font-weight="700" fill="var(--foreground)">External Decision Model (Jev)</text>
+                <text id="svg-text-fp-line2" x="220" y="121" font-size="12" fill="var(--muted-foreground)">Typed choice + calibrated confidence</text>
+                <text id="svg-text-fp-line3" x="220" y="142" font-size="12" font-weight="600" fill="var(--success)">1.8 min/att · 37 reviewers (was 134)</text>
+              </g>
+
+              <!-- NODE 2A-HUMAN: TEXT REVIEW -->
+              <g class="svg-node" data-node="text">
+                <rect x="528" y="68" width="226" height="88" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+                <text id="svg-text-h-title" x="540" y="92" font-size="12" font-weight="700" fill="var(--foreground)">Human Reviews Unsure 40%</text>
+                <text id="svg-text-h-line1" x="540" y="112" font-size="12" fill="var(--muted-foreground)">0.40 × 3m = 1.2m + 0.6m QA</text>
+                <text id="svg-text-h-line2" x="540" y="132" font-size="12" fill="var(--muted-foreground)">9 task types · Rank never auto-passed</text>
+              </g>
+
+              <!-- NODE 2B: AUDIO FIRST PASS -->
+              <g class="svg-node" data-node="audio">
+                <rect class="svg-node-ring" x="208" y="192" width="272" height="122" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+                <rect x="220" y="204" width="84" height="22" rx="6" fill="var(--chart-2)" opacity="0.18" />
+                <text x="262" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">AUDIO 30%</text>
+                <text x="312" y="219" font-size="12" font-weight="600" fill="var(--foreground)">3,600 acc/d · 85% yield</text>
+                <text id="svg-audio-fp-line1" x="220" y="246" font-size="12" font-weight="700" fill="var(--foreground)">Dual ASRs + LLM Diff Highlighter</text>
+                <text id="svg-audio-fp-line2" x="220" y="265" font-size="12" fill="var(--muted-foreground)">2 distinct speech models mark ~20% diffs</text>
+                <text id="svg-audio-fp-line3" x="220" y="284" font-size="12" fill="var(--muted-foreground)">Never auto-passed in base plan</text>
+                <text id="svg-audio-fp-line4" x="220" y="303" font-size="12" font-weight="600" fill="var(--success)">10.1 min/att · 119 reviewers (was 259)</text>
+              </g>
+
+              <!-- NODE 2B-HUMAN: AUDIO REVIEW -->
+              <g class="svg-node" data-node="audio">
+                <rect x="528" y="192" width="226" height="122" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+                <text id="svg-audio-h-title" x="540" y="216" font-size="12" font-weight="700" fill="var(--foreground)">Span + Full-Listen Split</text>
+                <text id="svg-audio-h-line1" x="540" y="236" font-size="12" fill="var(--muted-foreground)">• 85% span-review: 20% diff +</text>
+                <text id="svg-audio-h-line2" x="540" y="254" font-size="12" fill="var(--muted-foreground)">  every drug, dose &amp; lab (5.1m)</text>
+                <text id="svg-audio-h-line3" x="540" y="274" font-size="12" fill="var(--muted-foreground)">• 15% full listen: timing/voice (3.0m)</text>
+                <text id="svg-audio-h-line4" x="540" y="294" font-size="12" fill="var(--muted-foreground)">• 10% blind full-listen QA (2.0m)</text>
+              </g>
+
+              <!-- NODE 2C: CLINICAL FIRST PASS -->
+              <g class="svg-node" data-node="clinical">
+                <rect class="svg-node-ring" x="208" y="340" width="272" height="132" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+                <rect x="220" y="352" width="96" height="22" rx="6" fill="var(--warning)" opacity="0.18" />
+                <text x="268" y="367" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">CLINICAL 15%</text>
+                <text x="324" y="367" font-size="12" font-weight="600" fill="var(--foreground)">1,800 acc/d · 80% yield</text>
+                <text id="svg-clin-fp-line1" x="220" y="394" font-size="12" font-weight="700" fill="var(--foreground)">Model Drafts Transcript + Safety Flags</text>
+                <text id="svg-clin-fp-line2" x="220" y="413" font-size="12" fill="var(--muted-foreground)">Uses audio transcript flow (8.1m)</text>
+                <text id="svg-clin-fp-line3" x="220" y="432" font-size="12" font-weight="700" fill="var(--error)">NEVER auto-passed (safety by design)</text>
+                <text id="svg-clin-fp-line4" x="220" y="454" font-size="12" font-weight="600" fill="var(--success)">13.6 min/att · 85 Tier-1 (was 172)</text>
+              </g>
+
+              <!-- NODE 2C-T1: CLINICAL TIER 1 SCREEN -->
+              <g class="svg-node" data-node="clinical">
+                <rect x="528" y="340" width="128" height="132" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="540" y="364" font-size="12" font-weight="700" fill="var(--foreground)">Tier 1 Screen</text>
+                <text id="svg-clin-t1-line1" x="540" y="384" font-size="12" fill="var(--muted-foreground)">+3m trigger check</text>
+                <text x="540" y="404" font-size="12" fill="var(--muted-foreground)">Drug, dose, lab,</text>
+                <text x="540" y="420" font-size="12" fill="var(--muted-foreground)">symptom, escal.</text>
+                <text x="540" y="446" font-size="12" font-weight="700" fill="var(--warning)">Can raise flag,</text>
+                <text x="540" y="462" font-size="12" font-weight="700" fill="var(--warning)">NEVER clear one</text>
+              </g>
+
+              <!-- NODE 2C-T2: TIER 2 NURSES -->
+              <g class="svg-node" data-node="nurses">
+                <rect class="svg-node-ring" x="678" y="340" width="98" height="132" rx="12" fill="var(--card)" stroke="var(--warning)" stroke-width="1.8" />
+                <text x="688" y="364" font-size="12" font-weight="700" fill="var(--warning)">Tier 2 RNs</text>
+                <text x="688" y="384" font-size="12" font-weight="700" fill="var(--foreground)">24–39 RNs</text>
+                <text x="688" y="404" font-size="12" fill="var(--muted-foreground)">100% flagged</text>
+                <text x="688" y="422" font-size="12" fill="var(--muted-foreground)">+10% audit</text>
+                <text x="688" y="440" font-size="12" fill="var(--muted-foreground)">+adjudication</text>
+                <text x="688" y="460" font-size="12" font-weight="600" fill="var(--link)">Direct-hire</text>
+              </g>
+
+              <!-- NODE 3: ONE QA GATE -->
+              <g class="svg-node" data-node="qa">
+                <rect class="svg-node-ring" x="794" y="138" width="172" height="196" rx="12" fill="var(--card)" stroke="var(--success)" stroke-width="2" />
+                <text x="806" y="164" font-size="13" font-weight="700" fill="var(--success)">One Quality Gate</text>
+                <text x="806" y="184" font-size="12" fill="var(--muted-foreground)">Same bar for human</text>
+                <text x="806" y="200" font-size="12" fill="var(--muted-foreground)">&amp; model labels</text>
+                <line x1="806" y1="214" x2="954" y2="214" stroke="var(--card-border)" />
+                <text x="806" y="234" font-size="12" font-weight="600" fill="var(--foreground)">• 5% Blind Gold</text>
+                <text x="806" y="252" font-size="12" fill="var(--muted-foreground)">  (Research/Clin owned)</text>
+                <text x="806" y="272" font-size="12" font-weight="600" fill="var(--foreground)">• 5% Blind Relabel</text>
+                <text x="806" y="290" font-size="12" fill="var(--muted-foreground)">  (From scratch; drift)</text>
+                <text x="806" y="316" font-size="12" font-weight="700" fill="var(--foreground)">Accepted → Export</text>
+              </g>
+
+              <!-- NODE 4: HELD-OUT EVAL PROOF -->
+              <g class="svg-node" data-node="qa">
+                <rect x="794" y="368" width="172" height="104" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="806" y="392" font-size="12" font-weight="700" fill="var(--foreground)">Success Proof</text>
+                <text x="806" y="412" font-size="12" fill="var(--muted-foreground)">Held-out model evals</text>
+                <text x="806" y="428" font-size="12" fill="var(--muted-foreground)">(before vs after train)</text>
+                <text x="806" y="452" font-size="12" font-weight="600" fill="var(--link)">Flat eval? Change item</text>
+                <text x="806" y="466" font-size="12" font-weight="600" fill="var(--link)">selection, not count</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Interactive Inspector Panel -->
+          <aside id="node-inspector" class="xl:col-span-4 bg-[var(--content)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <!-- Populated by JS -->
+          </aside>
+        </div>
+
+        <!-- Quick Node Pill Selector for mobile / fast jumping -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">Inspect stage:</span>
+          <button data-pick-node="intake" class="node-pill px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer">Intake &amp; Single Tool</button>
+          <button data-pick-node="text" class="node-pill px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer">Text (55%)</button>
+          <button data-pick-node="audio" class="node-pill px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer">Audio (30%)</button>
+          <button data-pick-node="clinical" class="node-pill px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer">Clinical Tier 1 (15%)</button>
+          <button data-pick-node="nurses" class="node-pill px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer">Tier 2 Nurses (24–39)</button>
+          <button data-pick-node="qa" class="node-pill px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer">One QA Gate &amp; Eval Proof</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: ECONOMICS, HEADCOUNT & CAPACITY SIMULATOR
+    ========================================================== -->
+    <section id="view-economics" class="space-y-4 hidden">
+      <!-- Capacity Equation Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">The Governing Capacity Equation &amp; Why "Accepted" Drives Everything</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Rejected attempts cost full reviewer minutes while counting for zero toward the 1M target—so quality problems immediately become capacity problems.
+            </p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] self-start">
+            8 paid hrs × 75% util = 360 prod. min/day
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-stretch">
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Peak Target</div>
+            <div class="text-sm font-bold mono-num">12,000 acc / day</div>
+            <div class="text-xs text-[var(--muted-foreground)]">6,600 Text · 3,600 Audio · 1,800 Clin</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">÷ First-Pass Yield</div>
+            <div class="text-sm font-bold mono-num">90% / 85% / 80%</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Rework multiplier (+10% QA work)</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">× Human Min / Attempt</div>
+            <div class="text-sm font-bold mono-num text-[var(--success)]">1.8m / 10.1m / 13.6m</div>
+            <div class="text-xs text-[var(--muted-foreground)]">vs All-Human: 6.6m / 22.0m / 27.5m</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">÷ 360 Prod Min / Day</div>
+            <div class="text-sm font-bold mono-num">241 Producers</div>
+            <div class="text-xs text-[var(--muted-foreground)]">37 Text + 119 Audio + 85 Clinical</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--primary)] rounded-lg p-3">
+            <div class="text-xs text-[var(--primary)] font-semibold">+ Overhead &amp; Tier 2</div>
+            <div class="text-sm font-bold mono-num">≈300 People Peak</div>
+            <div class="text-xs text-[var(--muted-foreground)]">+39 Leads/QA (15%) + 24 RNs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario Comparison + Interactive Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: 4-Scenario Chart + Role Breakdown -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-5">
+          <div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">6-Month All-In Cost Comparison Across 4 Operating Designs</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">All four use identical pay rates, partner markups, and held-out gold quality gates.</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <svg viewBox="0 0 640 230" class="w-full min-w-[520px] h-auto block" role="img" aria-label="Cost comparison across four scenarios">
+              <!-- Gridlines -->
+              <line x1="170" y1="20" x2="170" y2="195" stroke="var(--border)" />
+              <line x1="270" y1="20" x2="270" y2="195" stroke="var(--card-border)" stroke-dasharray="3 3" />
+              <line x1="370" y1="20" x2="370" y2="195" stroke="var(--card-border)" stroke-dasharray="3 3" />
+              <line x1="470" y1="20" x2="470" y2="195" stroke="var(--card-border)" stroke-dasharray="3 3" />
+              <line x1="570" y1="20" x2="570" y2="195" stroke="var(--card-border)" stroke-dasharray="3 3" />
+              <text x="170" y="214" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">$0M</text>
+              <text x="270" y="214" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">$7.5M</text>
+              <text x="370" y="214" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">$15M</text>
+              <text x="470" y="214" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">$22.5M</text>
+              <text x="570" y="214" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">$30M</text>
+
+              <!-- Bar 1: All-Human $25.2M (width = 25.2 / 30 * 400 = 336) -->
+              <text x="10" y="45" font-size="12" font-weight="600" fill="var(--foreground)">A. All-Human Baseline</text>
+              <text x="10" y="61" font-size="12" fill="var(--muted-foreground)">~675 peak · ~$25/item</text>
+              <rect x="170" y="30" width="336" height="28" rx="6" fill="var(--chart-4)" opacity="0.75" />
+              <text x="514" y="49" font-size="12" font-weight="700" fill="var(--foreground)">$25.2M</text>
+
+              <!-- Bar 2: Pessimistic $17.2M (229.3) -->
+              <text x="10" y="92" font-size="12" font-weight="600" fill="var(--foreground)">B-Pessimistic (Downside)</text>
+              <text x="10" y="108" font-size="12" fill="var(--muted-foreground)">~420 peak · Day 126</text>
+              <rect x="170" y="77" width="229" height="28" rx="6" fill="var(--warning)" opacity="0.85" />
+              <text x="407" y="96" font-size="12" font-weight="700" fill="var(--foreground)">$17.2M (still -$8M)</text>
+
+              <!-- Bar 3: Model-First $13.3M (177.3) -->
+              <text x="10" y="139" font-size="12" font-weight="700" fill="var(--primary)">B. Model-First Plan ★</text>
+              <text x="10" y="155" font-size="12" fill="var(--muted-foreground)">~300 peak · ~$13/item</text>
+              <rect x="170" y="124" width="177" height="28" rx="6" fill="var(--primary)" />
+              <text x="355" y="143" font-size="12" font-weight="700" fill="var(--primary)">$13.3M</text>
+
+              <!-- Bar 4: + Audio Auto-Pass $11.7M (156) -->
+              <text x="10" y="186" font-size="12" font-weight="600" fill="var(--foreground)">C. + Audio Auto-Pass</text>
+              <text x="10" y="202" font-size="12" fill="var(--muted-foreground)">~235 peak · Only -$1.6M</text>
+              <rect x="170" y="171" width="156" height="28" rx="6" fill="var(--chart-2)" opacity="0.75" />
+              <text x="334" y="190" font-size="12" font-weight="700" fill="var(--foreground)">$11.7M (deferred)</text>
+            </svg>
+          </div>
+
+          <!-- Peak Headcount Comparison Bars -->
+          <div class="pt-3 border-t border-[var(--card-border)] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Peak Headcount by Role: All-Human (~675) vs Model-First (~300)</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Audio was 42% of all-human labor</span>
+            </div>
+            <div id="role-bars" class="space-y-2.5 text-xs">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Line-Item Cost Table -->
+          <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">6-Month Cost Line Items ($M, All-In)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                    <th class="py-1.5 pr-2">Cost Line</th>
+                    <th class="py-1.5 px-2 text-right">All-Human (A)</th>
+                    <th class="py-1.5 px-2 text-right text-[var(--primary)]">Model-First (B)</th>
+                    <th class="py-1.5 pl-2 text-right">+Audio Auto (C)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)] mono-num">
+                  <tr><td class="py-1.5 pr-2">Producer labor ($45/h billed)</td><td class="py-1.5 px-2 text-right">$16.95M</td><td class="py-1.5 px-2 text-right font-semibold">$7.36M</td><td class="py-1.5 pl-2 text-right">$5.77M</td></tr>
+                  <tr><td class="py-1.5 pr-2">Leads + QA + model audits ($52.50/h)</td><td class="py-1.5 px-2 text-right">$2.97M</td><td class="py-1.5 px-2 text-right font-semibold">$1.38M</td><td class="py-1.5 pl-2 text-right">$1.27M</td></tr>
+                  <tr><td class="py-1.5 pr-2">Clinical Tier 2 (direct-hire RNs, $85.20/h)</td><td class="py-1.5 px-2 text-right">$1.45M</td><td class="py-1.5 px-2 text-right font-semibold">$1.45M</td><td class="py-1.5 pl-2 text-right">$1.45M</td></tr>
+                  <tr><td class="py-1.5 pr-2">Training ramp (~10 unprod. paid days/hire)</td><td class="py-1.5 px-2 text-right">$2.75M</td><td class="py-1.5 px-2 text-right font-semibold">$1.21M</td><td class="py-1.5 pl-2 text-right">$0.97M</td></tr>
+                  <tr><td class="py-1.5 pr-2">Pipeline engineering (3–4 eng × 6 mo)</td><td class="py-1.5 px-2 text-right text-[var(--muted-foreground)]">n/a</td><td class="py-1.5 px-2 text-right font-semibold">$0.60M</td><td class="py-1.5 pl-2 text-right">$0.90M</td></tr>
+                  <tr><td class="py-1.5 pr-2">Model API calls (Jev / ASR / LLM)</td><td class="py-1.5 px-2 text-right">$0.02M</td><td class="py-1.5 px-2 text-right font-semibold">$0.10M</td><td class="py-1.5 pl-2 text-right">$0.13M</td></tr>
+                  <tr><td class="py-1.5 pr-2">Tooling, mgmt &amp; on-call physician (~$150/h)</td><td class="py-1.5 px-2 text-right">$1.10M</td><td class="py-1.5 px-2 text-right font-semibold">$1.10M</td><td class="py-1.5 pl-2 text-right">$1.10M</td></tr>
+                  <tr><td class="py-1.5 pr-2">4-week dual-run pilot (both ways)</td><td class="py-1.5 px-2 text-right text-[var(--muted-foreground)]">n/a</td><td class="py-1.5 px-2 text-right font-semibold">$0.10M</td><td class="py-1.5 pl-2 text-right">$0.10M</td></tr>
+                  <tr class="font-bold border-t-2 border-[var(--border)] bg-[var(--content)]">
+                    <td class="py-2 pr-2">Total (6 Months All-In)</td>
+                    <td class="py-2 px-2 text-right">$25.2M</td>
+                    <td class="py-2 px-2 text-right text-[var(--primary)]">$13.3M</td>
+                    <td class="py-2 pl-2 text-right">$11.7M</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Sensitivity & Further Levers -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">Interactive Cost &amp; Staffing Sensitivity Simulator</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Test key assumptions and optional Slide 15 cost levers against the $13.3M Model-First plan.</p>
+          </div>
+
+          <!-- Live Readout Box -->
+          <div class="bg-[var(--content)] border border-[var(--primary)] rounded-xl p-3.5 grid grid-cols-3 gap-2 text-center">
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)]">Simulated Total</div>
+              <div id="sim-total" class="text-xl font-bold mono-num text-[var(--primary)]">$13.3M</div>
+            </div>
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)]">Peak RNs</div>
+              <div id="sim-rns" class="text-xl font-bold mono-num text-[var(--foreground)]">24 RNs</div>
+            </div>
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)]">vs All-Human</div>
+              <div id="sim-savings" class="text-xl font-bold mono-num text-[var(--success)]">-$11.9M</div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="space-y-3 text-xs">
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="markup-slider" class="font-semibold text-[var(--foreground)]">Staffing Partner Markup (Base: 1.5×)</label>
+                <span id="markup-label" class="font-mono font-bold text-[var(--primary)]">1.5× ($45.00/h)</span>
+              </div>
+              <input id="markup-slider" type="range" min="1.3" max="1.7" step="0.1" value="1.5" class="w-full accent-[var(--primary)] cursor-pointer" />
+              <div class="flex justify-between text-[var(--muted-foreground)]">
+                <span>1.3× ($12.0M base)</span>
+                <span>±$0.65M per 0.1</span>
+                <span>1.7× ($14.6M base)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5">
+                <div class="font-semibold text-[var(--foreground)]">Clinical Flag Rate</div>
+                <div class="flex gap-1.5">
+                  <button data-flag="30" class="flag-btn flex-1 py-1.5 rounded border text-xs font-semibold cursor-pointer">30% (24 RNs)</button>
+                  <button data-flag="60" class="flag-btn flex-1 py-1.5 rounded border text-xs font-semibold cursor-pointer">60% (39 RNs)</button>
+                </div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5">
+                <div class="font-semibold text-[var(--foreground)]">Tier 2 Credential</div>
+                <div class="flex gap-1.5">
+                  <button data-tier2="rn" class="tier2-btn flex-1 py-1.5 rounded border text-xs font-semibold cursor-pointer">RN ($85.20/h)</button>
+                  <button data-tier2="md" class="tier2-btn flex-1 py-1.5 rounded border text-xs font-semibold cursor-pointer">MD (+$2.2M)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Further Levers Checklist (Slide 15) -->
+          <div class="pt-2 border-t border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wide text-[var(--foreground)]">Further Levers (Toward ~$8M–$9M)</h4>
+              <span class="text-xs text-[var(--muted-foreground)]">Click to toggle</span>
+            </div>
+            <div id="levers-list" class="space-y-1.5 text-xs">
+              <!-- Populated by JS -->
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] italic">
+              Note: Savings from Appendix levers overlap and do not simply add linearly; combined strongest levers plausibly reach ~$8M–$9M while keeping a nurse on every clinical judgment and a person on every audio disagreement.
+            </p>
+          </div>
+
+          <!-- Biggest Structural Sensitivities -->
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5 text-xs">
+            <div class="font-bold text-[var(--foreground)]">Top Structural Sensitivities (All-Human Anchors)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong class="text-[var(--foreground)]">Text item definition (Week 0):</strong> Dialogue (6m) → Utterance (~40s) drops text reviewers <span class="font-mono font-semibold text-[var(--success)]">134 → 15</span>.</li>
+              <li><strong class="text-[var(--foreground)]">Audio ratio R (Pilot):</strong> R=4 → R=2.4 / R=7 swings audio reviewers <span class="font-mono font-semibold">259 → 155 / 453</span> (-$3.1M / +$5.8M).</li>
+              <li><strong class="text-[var(--foreground)]">First-pass yield:</strong> 90/85/80% → 70% everywhere increases all-human producers <span class="font-mono font-semibold">565 → ~684</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: QUALITY ARCHITECTURE & FAILURE GUARDRAILS
+    ========================================================== -->
+    <section id="view-quality" class="space-y-4 hidden">
+      <!-- Governance Firewall Diagram + Yield vs Accuracy -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">One Quality Gate &amp; Ownership Firewall (Why We Don't "Trust" the Model)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Every accepted label—human or model-generated—must pass the exact same error bar on held-out gold that Operations never sees or owns.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
+            <svg viewBox="0 0 760 280" class="w-full min-w-[620px] h-auto block" role="img" aria-label="Quality governance firewall between Research/Clinical and Operations">
+              <defs>
+                <marker id="q-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+                </marker>
+                <marker id="q-arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning)" />
+                </marker>
+              </defs>
+
+              <!-- Left: Research & Clinical -->
+              <rect x="14" y="18" width="230" height="244" rx="12" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+              <text x="28" y="42" font-size="13" font-weight="700" fill="var(--primary)">Research &amp; Clinical Own Gold</text>
+              <text x="28" y="60" font-size="12" fill="var(--muted-foreground)">Locked away from Operations</text>
+              <line x1="28" y1="72" x2="230" y2="72" stroke="var(--card-border)" />
+              <text x="28" y="92" font-size="12" font-weight="600" fill="var(--foreground)">• Held-Out Adjudicated Gold</text>
+              <text x="28" y="110" font-size="12" fill="var(--muted-foreground)">  Real, noisy calls; periodically</text>
+              <text x="28" y="126" font-size="12" fill="var(--muted-foreground)">  refreshed against memorization</text>
+              <text x="28" y="148" font-size="12" font-weight="600" fill="var(--foreground)">• Versioned Rubric + Task Bars:</text>
+              <text x="28" y="166" font-size="12" fill="var(--muted-foreground)">  Text: ≤5% items wrong</text>
+              <text x="28" y="182" font-size="12" fill="var(--muted-foreground)">  Transcript: ≤5% words, ≤1% med</text>
+              <text x="28" y="198" font-size="12" fill="var(--muted-foreground)">  Safety: ≤1% missed flags</text>
+              <text x="28" y="222" font-size="12" font-weight="600" fill="var(--foreground)">• Separate Dev Split</text>
+              <text x="28" y="238" font-size="12" fill="var(--muted-foreground)">  Given to Ops for training/tuning</text>
+
+              <!-- Firewall line -->
+              <line x1="274" y1="18" x2="274" y2="262" stroke="var(--error)" stroke-width="2" stroke-dasharray="6 4" />
+              <rect x="242" y="120" width="64" height="36" rx="6" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="274" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">BLIND</text>
+              <text x="274" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">GATE</text>
+
+              <!-- Arrows across firewall -->
+              <path d="M 244 74 L 314 74" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#q-arrow)" />
+              <path d="M 244 205 L 314 205" fill="none" stroke="var(--warning)" stroke-width="2" marker-end="url(#q-arrow-warn)" />
+
+              <!-- Middle: 10% Continuous Verification -->
+              <rect x="318" y="18" width="214" height="114" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="332" y="42" font-size="12" font-weight="700" fill="var(--foreground)">5% Blind Gold Injection</text>
+              <text x="332" y="60" font-size="12" fill="var(--muted-foreground)">1 in 20 items in ANY queue</text>
+              <text x="332" y="76" font-size="12" fill="var(--muted-foreground)">(model or human) is disguised</text>
+              <text x="332" y="92" font-size="12" fill="var(--muted-foreground)">gold → unbiased accuracy estimate.</text>
+              <text x="332" y="114" font-size="12" font-weight="600" fill="var(--success)">Auto-pass opens only if &lt; bar</text>
+
+              <rect x="318" y="148" width="214" height="114" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="332" y="172" font-size="12" font-weight="700" fill="var(--foreground)">5% Blind From-Scratch Relabel</text>
+              <text x="332" y="190" font-size="12" fill="var(--muted-foreground)">Live items relabeled with NO</text>
+              <text x="332" y="206" font-size="12" fill="var(--muted-foreground)">model draft &amp; full audio listen.</text>
+              <text x="332" y="226" font-size="12" fill="var(--muted-foreground)">Catches new drugs, prompt</text>
+              <text x="332" y="242" font-size="12" fill="var(--muted-foreground)">shifts, artifacts &amp; anchoring.</text>
+
+              <!-- Right: Disagreement & Why Not Ops -->
+              <rect x="550" y="18" width="196" height="114" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="564" y="42" font-size="12" font-weight="700" fill="var(--foreground)">Disagreement Routing</text>
+              <text x="564" y="64" font-size="12" fill="var(--muted-foreground)">• 2 calibrated reviewers</text>
+              <text x="564" y="80" font-size="12" fill="var(--foreground)">  disagree → new rubric ver.</text>
+              <text x="564" y="102" font-size="12" fill="var(--muted-foreground)">• 1 reviewer vs gold/peer</text>
+              <text x="564" y="118" font-size="12" fill="var(--foreground)">  → retrain the reviewer</text>
+
+              <rect x="550" y="148" width="196" height="114" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="564" y="172" font-size="12" font-weight="700" fill="var(--foreground)">Why Ops Never Owns Gold</text>
+              <text x="564" y="192" font-size="12" fill="var(--muted-foreground)">Ops is measured on hitting</text>
+              <text x="564" y="208" font-size="12" fill="var(--muted-foreground)">1M on time/budget; owning</text>
+              <text x="564" y="224" font-size="12" fill="var(--muted-foreground)">gold creates pressure to</text>
+              <text x="564" y="240" font-size="12" fill="var(--muted-foreground)">tune on or drop hard calls.</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Yield vs Accuracy & Evals Lesson -->
+        <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Two Metrics You Must Never Confuse</h3>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1 text-xs">
+            <div class="font-bold text-[var(--foreground)]">1. First-Pass Yield (90% / 85% / 80%)</div>
+            <p class="text-[var(--muted-foreground)]">
+              A <strong>capacity &amp; rework metric</strong>: out of 100 first attempts submitted by reviewers, how many pass internal QA without rework. Internal QA could rubber-stamp garbage and read 99%.
+            </p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--success)] rounded-lg p-3 space-y-1 text-xs">
+            <div class="font-bold text-[var(--success)]">2. Accuracy (Whole-Item vs Held-Out Gold)</div>
+            <p class="text-[var(--muted-foreground)]">
+              Measured strictly on <strong>accepted labels</strong> per whole item (not per field) against held-out gold. Proves whether shipped labels are actually right.
+            </p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--primary)] rounded-lg p-3 space-y-1 text-xs">
+            <div class="font-bold text-[var(--primary)]">Lesson From Author's Own Evals Work</div>
+            <p class="text-[var(--muted-foreground)]">
+              Judges sometimes agreed with each other and were still wrong. Models agreeing with each other is <em>not</em> truth—human agreement with the model on sampled positive and negative verdicts must be monitored continuously.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 New Model-First Failure Modes -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Three New Model-First Failure Modes &amp; Hard Guardrails</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Each failure mode introduced by adding models has an automated detector, immediate containment guardrail, and fallback path.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <!-- Failure Mode 1 -->
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-[var(--foreground)]">1. Model Confident &amp; Wrong</span>
+              <span class="px-2 py-0.5 rounded badge-chart-1 text-[var(--chart-1)] font-semibold">Text</span>
+            </div>
+            <div class="space-y-1.5 text-[var(--muted-foreground)]">
+              <div><strong class="text-[var(--foreground)]">Cause:</strong> Models miscalibrated on out-of-distribution calls.</div>
+              <div><strong class="text-[var(--foreground)]">Detector:</strong> Blind gold error rate on auto-passed stream breaches task limit.</div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--error)] text-[var(--foreground)]">
+                <strong>Guardrail:</strong> Freeze auto-pass for that task immediately; hold &amp; re-audit every auto-passed item back to last clean gold check.
+              </div>
+              <div><strong class="text-[var(--foreground)]">Reopen:</strong> Only after retuning on dev split and re-passing held-out gold.</div>
+            </div>
+          </div>
+
+          <!-- Failure Mode 2 -->
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-[var(--foreground)]">2. Both ASRs Wrong Same Way</span>
+              <span class="px-2 py-0.5 rounded badge-chart-2 text-[var(--chart-2)] font-semibold">Speech</span>
+            </div>
+            <div class="space-y-1.5 text-[var(--muted-foreground)]">
+              <div><strong class="text-[var(--foreground)]">Cause:</strong> Correlated ASR errors leave diff clean, so nobody listens to that span.</div>
+              <div><strong class="text-[var(--foreground)]">Detector:</strong> Errors found in un-listened spans via blind gold + 5% blind full-listen relabel.</div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--warning)] text-[var(--foreground)]">
+                <strong>Guardrail:</strong> Always force human review on every drug, dose, and lab span even when both transcripts agree.
+              </div>
+              <div><strong class="text-[var(--foreground)]">Fallback:</strong> If errors breach (&lt;5% words, &lt;1% drug/dose/lab), revert to full human listening until 2nd ASR upgraded.</div>
+            </div>
+          </div>
+
+          <!-- Failure Mode 3 -->
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-[var(--foreground)]">3. Human Automation Bias</span>
+              <span class="px-2 py-0.5 rounded badge-warning text-[var(--warning)] font-semibold">Rubber-Stamping</span>
+            </div>
+            <div class="space-y-1.5 text-[var(--muted-foreground)]">
+              <div><strong class="text-[var(--foreground)]">Cause:</strong> When drafts are 85–90% right, reviewers go on autopilot and click approve.</div>
+              <div><strong class="text-[var(--foreground)]">Detector:</strong> Gold honeypots carry a deliberately wrong draft; track reviewer catch rate.</div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--primary)] text-[var(--foreground)]">
+                <strong>Guardrail:</strong> Low catch rate triggers immediate reviewer coaching &amp; retraining.
+              </div>
+              <div><strong class="text-[var(--foreground)]">Hard Step:</strong> If bias persists, force reviewer to submit their own answer before seeing the model's draft.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Weekly Operating Metrics -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">Six Weekly Operating Numbers (Pre-Committed Thresholds)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Measured strictly from the labeling tool on <strong>accepted items</strong> and <strong>per segment</strong> so blended averages cannot hide a lagging segment.</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--error)] text-[var(--error)] font-semibold self-start">
+            Safety Hold Scope: same task + rubric + reviewer/model since last clean audit
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">Metric</th>
+                <th class="py-2 px-3">What It Tells Us</th>
+                <th class="py-2 pl-3">Act When (Set in Advance)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr><td class="py-2 pr-3 font-semibold">Accepted vs required run-rate</td><td class="py-2 px-3 text-[var(--muted-foreground)]">On track for 1M target</td><td class="py-2 pl-3">&gt;5% behind burn-up line → replan with Research</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">First-pass yield, per segment</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Rework is under control</td><td class="py-2 pl-3">&gt;10% below plan for 1 week → recalibrate</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">Error rate of accepted labels on gold</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Shipped quality is holding</td><td class="py-2 pl-3 text-[var(--error)] font-semibold">Above task limit → freeze that task immediately</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">Auto-pass rate + human min/item</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Model is earning its place</td><td class="py-2 pl-3">Worse than pilot → retune or fall back</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">Turnaround (created → accepted)</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Research can iterate quickly</td><td class="py-2 pl-3">Rising 2 weeks running → clear the queue</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">Cost per accepted item</td><td class="py-2 px-3 text-[var(--muted-foreground)]">On budget (rework isn't free)</td><td class="py-2 pl-3">&gt;10% over plan → review cost levers</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: 25-WEEK ROLLOUT, PILOT & RISK LADDER
+    ========================================================== -->
+    <section id="view-rollout" class="space-y-4 hidden">
+      <!-- Burn-Up Chart & 25-Week Phase Strip -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">Cumulative Accepted Items Burn-Up (Days 0–125)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Select a milestone below the chart to see exact volume, headcount, and fallback decisions.</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs shrink-0">
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-[var(--primary)] inline-block"></span> Base (1.06M)</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-[var(--warning)] inline-block"></span> Pessimistic (0.99M)</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-[var(--muted-foreground)] inline-block"></span> All-Human (~D131)</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
+            <svg viewBox="0 0 640 265" class="w-full min-w-[520px] h-auto block" role="img" aria-label="Cumulative accepted items burn-up chart across 125 working days">
+              <!-- Axes -->
+              <line x1="60" y1="20" x2="60" y2="215" stroke="var(--border)" />
+              <line x1="60" y1="215" x2="610" y2="215" stroke="var(--border)" />
+
+              <!-- 1M Target Line (y = 32) -->
+              <line x1="60" y1="32" x2="610" y2="32" stroke="var(--success)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <text x="66" y="26" font-size="12" font-weight="700" fill="var(--success)">1,000,000 Accepted Target</text>
+
+              <!-- Gridlines Y -->
+              <line x1="60" y1="124" x2="610" y2="124" stroke="var(--card-border)" stroke-dasharray="3 3" />
+              <text x="52" y="219" text-anchor="end" font-size="12" fill="var(--muted-foreground)">0</text>
+              <text x="52" y="128" text-anchor="end" font-size="12" fill="var(--muted-foreground)">500K</text>
+              <text x="52" y="36" text-anchor="end" font-size="12" fill="var(--muted-foreground)">1M</text>
+
+              <!-- Pilot Gate Vertical Line at Day 30 (x = 60 + 30/132 * 530 = 180) -->
+              <line x1="180" y1="20" x2="180" y2="215" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="186" y="60" font-size="12" font-weight="700" fill="var(--primary)">Day 30 / Wk 6</text>
+              <text x="186" y="76" font-size="12" fill="var(--muted-foreground)">Segment Gate</text>
+
+              <!-- X Labels: Day 0=60, 30=180, 60=301, 90=421, 120=542, 125=562, 131=586 -->
+              <text x="60" y="234" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">D0</text>
+              <text x="180" y="234" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">D30 (Wk6)</text>
+              <text x="301" y="234" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">D60</text>
+              <text x="421" y="234" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">D90</text>
+              <text x="562" y="234" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">D125</text>
+
+              <!-- All-Human Fallback dashed curve -->
+              <path d="M 60 215 L 180 212 Q 301 185, 421 120 T 586 32" fill="none" stroke="var(--muted-foreground)" stroke-width="2" stroke-dasharray="4 4" />
+
+              <!-- Pessimistic curve (214K at D60 -> y=176; 0.99M at D125 -> y=34; 1M at D126) -->
+              <path d="M 60 215 L 180 212 Q 250 198, 301 176 T 562 34 L 566 32" fill="none" stroke="var(--warning)" stroke-width="2.5" />
+
+              <!-- Base curve (280K at D60 -> y=164; 1M at D120 -> y=32; 1.06M at D125 -> y=21) -->
+              <path d="M 60 215 L 180 212 Q 245 190, 301 164 T 542 32 L 562 21" fill="none" stroke="var(--primary)" stroke-width="3" />
+
+              <!-- Key Points -->
+              <circle cx="301" cy="164" r="4.5" fill="var(--primary)" />
+              <text x="292" y="154" text-anchor="end" font-size="12" font-weight="700" fill="var(--primary)">280K</text>
+              <circle cx="301" cy="176" r="4.5" fill="var(--warning)" />
+              <text x="310" y="188" font-size="12" font-weight="700" fill="var(--warning)">214K</text>
+
+              <circle cx="542" cy="32" r="5" fill="var(--primary)" />
+              <circle cx="562" cy="21" r="4.5" fill="var(--primary)" />
+              <text x="554" y="16" text-anchor="end" font-size="12" font-weight="700" fill="var(--primary)">1.06M (1M @ D120)</text>
+
+              <circle cx="562" cy="34" r="4.5" fill="var(--warning)" />
+              <text x="568" y="52" font-size="12" font-weight="700" fill="var(--warning)">0.99M (D126)</text>
+            </svg>
+          </div>
+
+          <!-- Milestone Interactive Buttons -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <button data-ms="setup" class="ms-btn p-2.5 rounded-lg border text-left cursor-pointer">
+              <div class="font-bold">Wks 0–2 · Setup</div>
+              <div class="text-[var(--muted-foreground)]">5 Decisions &amp; Freeze</div>
+            </button>
+            <button data-ms="pilot" class="ms-btn p-2.5 rounded-lg border text-left cursor-pointer">
+              <div class="font-bold">Wks 2–6 · 4-Wk Pilot</div>
+              <div class="text-[var(--muted-foreground)]">Dual-run vs All-Human</div>
+            </button>
+            <button data-ms="ramp" class="ms-btn p-2.5 rounded-lg border text-left cursor-pointer">
+              <div class="font-bold">Wks 2–12 · 180 Floor</div>
+              <div class="text-[var(--muted-foreground)]">Zero-waste @ 45/wk</div>
+            </button>
+            <button data-ms="ladder" class="ms-btn p-2.5 rounded-lg border text-left cursor-pointer">
+              <div class="font-bold">Wk 6 → 25 · Ladder</div>
+              <div class="text-[var(--muted-foreground)]">4-Wk Warning Window</div>
+            </button>
+          </div>
+
+          <div id="milestone-detail" class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3.5 text-xs space-y-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: 5 Immediate Decisions + 3-Week Hire Ramp + 1-Week New Task Intake -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2.5">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">Five Decisions Needed in Weeks 0–2 (To Start the Pilot)</h3>
+            <ol class="space-y-1.5 text-xs list-decimal pl-4 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Agree item definitions with Research:</strong> Biggest single driver of headcount (e.g., dialogue vs utterance).</li>
+              <li><strong class="text-[var(--foreground)]">Start nurse recruiting immediately:</strong> Longest lead time—24 to 39 direct-hire RNs by Week 10.</li>
+              <li><strong class="text-[var(--foreground)]">Confirm PHI status &amp; vendor BAAs:</strong> Decides which ASR, LLM &amp; decision models can see data + training rights.</li>
+              <li><strong class="text-[var(--foreground)]">Buy single labeling tool &amp; staff pipeline:</strong> Reconcile spreadsheets → freeze read-only; 3–4 engineers for routing &amp; gold injection.</li>
+              <li><strong class="text-[var(--foreground)]">Engage staffing partner on flexible contracts:</strong> ~45 hires/wk from Week 2; non-renewal instead of layoffs.</li>
+            </ol>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2.5">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">3-Week Hire Training &amp; Qualification Ramp</h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+                <div class="font-bold text-[var(--primary)]">Week 1</div>
+                <div class="text-[var(--muted-foreground)]">Guidelines + qualify on gold test (≥90%)</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+                <div class="font-bold text-[var(--warning)]">Weeks 2–3</div>
+                <div class="text-[var(--muted-foreground)]">Half speed with 100% QA review</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--success)] rounded-lg p-2.5">
+                <div class="font-bold text-[var(--success)]">Week 4+</div>
+                <div class="text-[var(--muted-foreground)]">Full production speed + sampled audits</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">Handling Shifting Tasks: 1-Week Intake &amp; Flex Pool</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Cross-trained reviewers sit in a <strong class="text-[var(--foreground)]">flex pool</strong> paired with a <strong class="text-[var(--foreground)]">weekly priority review</strong> with Research. Every new task type runs a 1-week intake:
+            </p>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-medium">1. Named Research Spec</span>
+              <span>→</span>
+              <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-medium">2. Mini-Pilot (real noisy calls)</span>
+              <span>→</span>
+              <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-medium">3. Gold Set</span>
+              <span>→</span>
+              <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-medium">4. Capacity Plan</span>
+              <span>→</span>
+              <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--success)] text-[var(--success)] font-semibold">5. Go / No-Go</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              <strong>Example (Medication-Escalation):</strong> Full audio+timestamps; nurse decides if agent should have handed off; bar ≤1% missed escalations on gold; trains model handoff; proven only by Research's before/after held-out eval.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Pre-Set Risk Tripwires Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Five Pre-Set Risk Tripwires &amp; Automatic Responses</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Escalation rules are agreed before launch so a bad week cannot be explained away.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">Risk</th>
+                <th class="py-2 px-3">Tripwire</th>
+                <th class="py-2 pl-3">Pre-Set Response</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2 pr-3 font-semibold text-[var(--error)]">Critical safety-label error</td>
+                <td class="py-2 px-3">Any credible report, from anyone</td>
+                <td class="py-2 pl-3"><strong>Safety hold:</strong> quarantine affected batch at once (same task, rubric, reviewer/model since last clean audit). Nothing ships until corrected, revalidated &amp; clinician-signed.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold text-[var(--warning)]">Model confident &amp; wrong</td>
+                <td class="py-2 px-3">Gold error rate on auto-passed items &gt; task limit</td>
+                <td class="py-2 pl-3">Freeze auto-pass for that task; hold &amp; re-audit every item back to last clean gold check; reopen only after dev-split retune + re-passing gold.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Hiring falls behind</td>
+                <td class="py-2 px-3">Starts below 90% of plan for 2 weeks</td>
+                <td class="py-2 pl-3">Surge via staffing partner (45 → 85/wk capacity) and re-sequence segments with Research.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Too few nurses</td>
+                <td class="py-2 px-3">Fewer than 24 RNs signed by Week 8</td>
+                <td class="py-2 pl-3">Flagged items queue for a nurse; agree to lower clinical volume with Research rather than bypassing RNs.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Guidelines keep changing</td>
+                <td class="py-2 px-3">More than 3 rubric clarifications in a week</td>
+                <td class="py-2 pl-3">Pause hiring/ramp for that segment and resolve the rubric ambiguity before scaling rework.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      // =====================================================
+      // THEME TOGGLE (LIGHT DEFAULT, PERSISTED IN LOCALSTORAGE)
+      // =====================================================
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        if (themeBtn) themeBtn.textContent = isDark ? 'Light mode' : 'Dark mode';
+      }
+      try {
+        const savedTheme = localStorage.getItem('hippocratic-blueprint-theme');
+        applyTheme(savedTheme === 'dark');
+      } catch (_) {
+        applyTheme(false);
+      }
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const nextDark = !document.documentElement.classList.contains('dark');
+          applyTheme(nextDark);
+          try {
+            localStorage.setItem('hippocratic-blueprint-theme', nextDark ? 'dark' : 'light');
+          } catch (_) {}
+        });
+      }
+      // =====================================================
+      // TAB SWITCHING
+      // =====================================================
+      const tabs = document.querySelectorAll('[data-tab]');
+      const sections = {
+        pipeline: document.getElementById('view-pipeline'),
+        economics: document.getElementById('view-economics'),
+        quality: document.getElementById('view-quality'),
+        rollout: document.getElementById('view-rollout'),
+      };
+      let activeTab = 'pipeline';
+
+      function setTab(tabName) {
+        activeTab = tabName;
+        Object.keys(sections).forEach((k) => {
+          sections[k].classList.toggle('hidden', k !== tabName);
+        });
+        tabs.forEach((btn) => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.style.backgroundColor = isActive ? 'var(--primary)' : 'var(--content)';
+          btn.style.color = isActive ? 'var(--primary-foreground)' : 'var(--foreground)';
+          btn.style.borderColor = isActive ? 'var(--primary)' : 'var(--border)';
+        });
+      }
+
+      tabs.forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+      setTab('pipeline');
+
+      // =====================================================
+      // VIEW 1: PIPELINE MODE & NODE INSPECTOR
+      // =====================================================
+      let pipelineMode = 'model-first'; // 'model-first' | 'all-human'
+      let selectedNode = 'intake';
+
+      const nodeData = {
+        intake: {
+          title: '1. Item Intake & Single Labeling Tool',
+          badge: '12,000 accepted/day peak · 8,000 avg',
+          summary: 'A small team currently labels in spreadsheets. To scale to 1M+ accepted items across ~20 shifting task types in 125 working days, all open work is reconciled into one labeling tool and spreadsheets are frozen read-only in Weeks 0–2.',
+          math: [
+            'Target: 1,000,000+ accepted items in 6 months (~125 working days).',
+            'Average = 8,000/day; setup, pilot & 3-week training ramp push peak to 12,000/day (staffed for peak).',
+            'Every item carries a unique ID, exact rubric version, full review history, plus audio & timestamps for speech.'
+          ],
+          tasks: ['Split assumed: 55% Text (~9 tasks) · 30% Audio (~6 tasks) · 15% Clinical (~5 tasks)', 'Ranking is a label format (not a bucket): sits where judgment sits, never auto-passed, blind to model identity.'],
+          qa: {
+            q: 'What is the single biggest swing factor in sizing?',
+            a: 'How Research defines an item in Week 0. Measuring text at the utterance level (~40s) instead of whole dialogues (6m) drops text reviewers from 134 to ~15.'
+          }
+        },
+        text: {
+          title: '2A. Text Stream (55% · ~9 Task Types)',
+          badge: '6,600 accepted/day · 90% first-pass yield',
+          summaryMF: 'An external decision model (e.g., TypeSafe Jev) scores every multiple-choice item with a calibrated confidence. Once a task meets its held-out gold error bar, the confident 60% auto-passes straight to QA; humans review only the unsure 40%.',
+          summaryAH: 'Humans read the entire dialogue and answer every multiple-choice question from scratch (6m + 10% QA = 6.6m/attempt), requiring 134 reviewers at 60 items/day.',
+          math: [
+            'Model-First: 0.60 × 0m + 0.40 × 3m (unsure) + 0.10 × 6m (QA) = 1.8 min/attempt → 37 reviewers.',
+            'All-Human: 6m × 1.1 QA = 6.6 min/attempt → 8,067 attempts/day ÷ 60/day = 134 reviewers.',
+            'External decision model why: (1) Independence—never let the in-house model family draft and grade its own training labels; (2) Typed choice + calibrated probability at ~$0.042/1M input tokens (~$0.1M total APIs); no vendor lock-in.'
+          ],
+          tasks: [
+            'Intent classification', 'Task-completion review', 'Conversation quality rating',
+            'Tone & empathy rating', 'Script & scope compliance', 'Detail extraction check (names, dates, appointments)',
+            'Call summary accuracy', 'Consistency with provided context', 'Response preference ranking (never auto-passed)'
+          ],
+          qa: {
+            q: 'Why buy an external decision model instead of using our own models?',
+            a: 'Independence (labels train/test in-house models), fit (typed choice + calibrated probability), and tiny cost (~$0.1M of $13.3M). Plus the pilot can test an in-house model on the same gold—whichever clears the limit wins.'
+          }
+        },
+        audio: {
+          title: '2B. Audio Stream (30% · ~6 Task Types)',
+          badge: '3,600 accepted/day · 85% first-pass yield',
+          summaryMF: 'Two different ASR models transcribe the 5-minute call and an LLM highlights disagreements (~20% of the call). Humans listen only to disputed spans plus every drug, dose, and lab value—except hard audio, speech ratings, and timing, which are always heard in full.',
+          summaryAH: 'Reviewers listen to the entire 5-minute call and type corrections at R=4 (20m × 1.1 QA = 22.0m/attempt), consuming 42% of total all-human labor on 30% of volume (259 reviewers).',
+          math: [
+            'Model-First: 85% span-reviewed [(0.20 × 5m × R4 = 4m) + 2m drug/dose/lab = 6m × 0.85 = 5.1m] + 15% full listen (0.15 × 20m = 3.0m) + 10% blind full-listen QA (2.0m) = 10.1 min/attempt → 119 reviewers.',
+            'All-Human: 20m × 1.1 QA = 22.0 min/attempt → 4,659 attempts/day ÷ 18/day = 259 reviewers.',
+            'Why not auto-pass audio too? Auto-passing 50% of audio saves only ~$1.6M more ($13.3M → $11.7M) because clinical stays human by design—not worth the quality risk up front.'
+          ],
+          tasks: [
+            'Transcript review (incl. drug, dose & lab terms)', 'Speaker & turn boundaries with timestamps',
+            'Turn-taking & timing (interruptions, pauses, response delay)', 'Generated-speech naturalness rating',
+            'Generated-speech pronunciation check', 'Voice preference ranking'
+          ],
+          qa: {
+            q: 'Why must speech ratings and timing always be heard in full?',
+            a: 'You cannot judge an interruption, pause, pronunciation, or voice naturalness from a transcript diff. And correlated ASR errors mean drug/dose/lab spans are always verified by ear.'
+          }
+        },
+        clinical: {
+          title: '2C. Clinical Tier 1 Screening (15% · ~5 Task Types)',
+          badge: '1,800 accepted/day · 80% yield · NEVER auto-passed',
+          summaryMF: 'Uses the same dual-ASR transcript flow (8.1m) plus 3 minutes for a trained Tier-1 reviewer to screen for triggers written by Clinical (drug, dose, symptom, lab value, escalation). They can raise a flag, never clear one.',
+          summaryAH: 'All-human first pass takes 25m (20m transcript + 5m safety Qs) × 1.1 QA = 27.5m/attempt, requiring 172 reviewers before Tier 2 nurses.',
+          math: [
+            'Model-First: 8.1m (transcript flow) + 3.0m (trigger screen) + 2.5m (10% QA @ 25m) = 13.6 min/attempt → 85 Tier-1 reviewers.',
+            'All-Human: 25m × 1.1 QA = 27.5 min/attempt → 2,475 attempts/day ÷ 14.4/day = 172 Tier-1 reviewers.',
+            'In the 4-week pilot, RNs review 100% of clinical items so we measure the true screen miss rate (<1% bar) and real flag rate (30% vs 60%) before relying on Tier 1.'
+          ],
+          tasks: [
+            'Medication escalation', 'Red-flag symptom identification',
+            'Clinical accuracy of agent statements', 'Out-of-scope advice detection',
+            'Clinical response ranking'
+          ],
+          qa: {
+            q: 'Why is it safe for a non-clinician to do the first clinical screen?',
+            a: 'Because they never make a safety judgment or clear a flag—they only flag triggers defined by Clinical. Every flagged item goes to a nurse, nurses audit 10% of unflagged items, and any credible critical error quarantines the entire batch.'
+          }
+        },
+        nurses: {
+          title: '3. Tier 2 Direct-Hire Nurses (24 to 39 RNs)',
+          badge: '$60/h pay → $85.20/h loaded (1.42× BLS ECEC)',
+          summary: 'By separating transcript cleanup (Tier 1) from clinical judgment (Tier 2), we need 24–39 direct-hire RNs instead of ~172 nurses—and avoid paying $85/hr for 80% transcript cleanup.',
+          math: [
+            'At 30% flag rate (2,250 clinical attempts/day): 675 flagged items/day ÷ 40/day (~9m) = 16.9 FTE.',
+            '10% audit of unflagged items: 158 items/day ÷ 60/day (~6m) = 2.6 FTE.',
+            'Fixed guidelines + adjudication: 4.0 FTE → Total ≈ 24 RNs (≈39 RNs if flag rate is 60%).',
+            'Without tiering: 172 nurses at peak (nearly impossible to recruit, license, and calibrate in 10 weeks).'
+          ],
+          tasks: [
+            'Why RNs, not MDs: Judging missed red-flag symptoms or medication escalation is clinical triage, not diagnosing or prescribing. Tier 2 MDs would add +$2.2M (~$213/h loaded); an on-call MD (~$150/h) handles rare escalations.',
+            'Why direct-hire, not staffing-partner RNs: Nurses are a small core team owning the safety bar, guidelines, and adjudication—requiring retention and institutional ownership.'
+          ],
+          qa: {
+            q: 'What happens if fewer than 24 nurses are signed by Week 8?',
+            a: 'Pre-set tripwire: flagged items wait in the nurse queue and we agree to a lower clinical volume with Research—we never bypass clinical review.'
+          }
+        },
+        qa: {
+          title: '4. One Quality Gate & Held-Out Eval Proof',
+          badge: '5% Blind Gold + 5% Blind Relabel · Whole-Item Accuracy',
+          summary: 'Research and Clinical own the held-out gold set and set per-task error limits. Every label (human or model) must pass the exact same bar. Research receives accepted items only, and proves model improvement with a separate held-out eval.',
+          math: [
+            '5% Blind Gold: 1 in 20 items entering any queue is disguised gold—measures unbiased error rate on the other 95%.',
+            '5% Blind From-Scratch Relabel: Random live items relabeled with no draft shown & full audio listen to catch production drift.',
+            'Success Proof: Good labels prove the batch is clean; only before/after held-out evals prove the model got better.'
+          ],
+          tasks: [
+            'Text limit (assumed until Wk 0): ≤5% items wrong',
+            'Transcript limit: ≤5% words wrong, ≤1% drug/dose/lab terms',
+            'Safety limit: ≤1% missed flags (1 credible critical error = batch safety hold)'
+          ],
+          qa: {
+            q: 'If label quality is high, how do we know the voice model improved?',
+            a: 'Research runs a separate held-out eval before and after training. If the eval does not move, we change which items we label (e.g., active learning), not how many.'
+          }
+        }
+      };
+
+      const btnMF = document.getElementById('mode-model-first');
+      const btnAH = document.getElementById('mode-all-human');
+
+      function updatePipelineMode() {
+        const isMF = pipelineMode === 'model-first';
+        btnMF.style.backgroundColor = isMF ? 'var(--primary)' : 'transparent';
+        btnMF.style.color = isMF ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        btnAH.style.backgroundColor = !isMF ? 'var(--primary)' : 'transparent';
+        btnAH.style.color = !isMF ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+
+        document.getElementById('svg-text-connectors-mf').style.display = isMF ? 'block' : 'none';
+        document.getElementById('svg-text-connectors-ah').style.display = isMF ? 'none' : 'block';
+
+        // Update SVG text dynamically
+        document.getElementById('svg-text-fp-line1').textContent = isMF ? 'External Decision Model (Jev)' : 'Human Reads Full Dialogue';
+        document.getElementById('svg-text-fp-line2').textContent = isMF ? 'Typed choice + calibrated confidence' : 'Answers every MCQ from scratch (6m)';
+        document.getElementById('svg-text-fp-line3').textContent = isMF ? '1.8 min/att · 37 reviewers (was 134)' : '6.6 min/att · 134 reviewers';
+        document.getElementById('svg-text-fp-line3').setAttribute('fill', isMF ? 'var(--success)' : 'var(--warning)');
+        document.getElementById('svg-text-h-title').textContent = isMF ? 'Human Reviews Unsure 40%' : 'Human Reviews 100% + QA';
+        document.getElementById('svg-text-h-line1').textContent = isMF ? '0.40 × 3m = 1.2m + 0.6m QA' : '6.0m + 0.6m QA = 6.6m/attempt';
+
+        document.getElementById('svg-audio-fp-line1').textContent = isMF ? 'Dual ASRs + LLM Diff Highlighter' : 'Human Listens Full 5-Min Call';
+        document.getElementById('svg-audio-fp-line2').textContent = isMF ? '2 distinct speech models mark ~20% diffs' : 'Manual transcript + corrections (R=4)';
+        document.getElementById('svg-audio-fp-line4').textContent = isMF ? '10.1 min/att · 119 reviewers (was 259)' : '22.0 min/att · 259 reviewers (42% labor)';
+        document.getElementById('svg-audio-fp-line4').setAttribute('fill', isMF ? 'var(--success)' : 'var(--warning)');
+        document.getElementById('svg-audio-h-title').textContent = isMF ? 'Span + Full-Listen Split' : '100% Full-Listen Corrections';
+        document.getElementById('svg-audio-h-line1').textContent = isMF ? '• 85% span-review: 20% diff +' : '• 100% calls heard in full (20m)';
+        document.getElementById('svg-audio-h-line2').textContent = isMF ? '  every drug, dose & lab (5.1m)' : '  5-min call × R4 labor ratio';
+        document.getElementById('svg-audio-h-line3').textContent = isMF ? '• 15% full listen: timing/voice (3.0m)' : '• No ASR diff shortcuts';
+        document.getElementById('svg-audio-h-line4').textContent = isMF ? '• 10% blind full-listen QA (2.0m)' : '• +10% blind QA (2.0m) = 22.0m';
+
+        document.getElementById('svg-clin-fp-line1').textContent = isMF ? 'Model Drafts Transcript + Safety Flags' : 'Human Full Listen + Safety Qs';
+        document.getElementById('svg-clin-fp-line2').textContent = isMF ? 'Uses audio transcript flow (8.1m)' : '20m transcript + 5m safety Qs';
+        document.getElementById('svg-clin-fp-line4').textContent = isMF ? '13.6 min/att · 85 Tier-1 (was 172)' : '27.5 min/att · 172 Tier-1 (or 172 RNs)';
+        document.getElementById('svg-clin-fp-line4').setAttribute('fill', isMF ? 'var(--success)' : 'var(--warning)');
+        document.getElementById('svg-clin-t1-line1').textContent = isMF ? '+3m trigger check' : '25m full pass + QA';
+
+        renderInspector();
+      }
+
+      function renderInspector() {
+        const d = nodeData[selectedNode];
+        const summaryText = d.summary || (pipelineMode === 'model-first' ? d.summaryMF : d.summaryAH);
+        const box = document.getElementById('node-inspector');
+        box.innerHTML = `
+          <div class="space-y-1">
+            <div class="text-xs font-semibold text-[var(--primary)]">${d.badge}</div>
+            <h3 class="text-base font-bold text-[var(--foreground)]">${d.title}</h3>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${summaryText}</p>
+          <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5">
+            <div class="text-xs font-bold text-[var(--foreground)]">Capacity &amp; Design Math</div>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4">
+              ${d.math.map((m) => `<li>${m}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-[var(--foreground)]">Scope &amp; Task Types</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${d.tasks.map((t) => `<span class="text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)]">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="bg-[var(--card)] border border-primary-soft rounded-lg p-3 space-y-1 text-xs">
+            <div class="font-bold text-[var(--primary)]">Q: ${d.qa.q}</div>
+            <div class="text-[var(--muted-foreground)]">${d.qa.a}</div>
+          </div>
+        `;
+
+        // Highlight active SVG node rings & pills
+        document.querySelectorAll('.svg-node').forEach((g) => {
+          const ring = g.querySelector('.svg-node-ring');
+          if (!ring) return;
+          const active = g.dataset.node === selectedNode;
+          ring.setAttribute('stroke', active ? 'var(--primary)' : (g.dataset.node === 'qa' ? 'var(--success)' : g.dataset.node === 'nurses' ? 'var(--warning)' : 'var(--border)'));
+          ring.setAttribute('stroke-width', active ? '3' : '1.5');
+        });
+        document.querySelectorAll('.node-pill').forEach((p) => {
+          const active = p.dataset.pickNode === selectedNode;
+          p.style.backgroundColor = active ? 'var(--primary)' : 'var(--content)';
+          p.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+          p.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+        });
+      }
+
+      btnMF.addEventListener('click', () => { pipelineMode = 'model-first'; updatePipelineMode(); });
+      btnAH.addEventListener('click', () => { pipelineMode = 'all-human'; updatePipelineMode(); });
+      document.querySelectorAll('.svg-node').forEach((g) => {
+        g.addEventListener('click', () => { selectedNode = g.dataset.node; renderInspector(); });
+      });
+      document.querySelectorAll('.node-pill').forEach((p) => {
+        p.addEventListener('click', () => { selectedNode = p.dataset.pickNode; renderInspector(); });
+      });
+      updatePipelineMode();
+
+      // =====================================================
+      // VIEW 2: ECONOMICS, HEADCOUNT & SIMULATOR
+      // =====================================================
+      const roleData = [
+        { role: 'Audio reviewers', ah: 259, mf: 119, color: 'var(--chart-2)' },
+        { role: 'Clinical 1st pass', ah: 172, mf: 85, color: 'var(--warning)' },
+        { role: 'Text reviewers', ah: 134, mf: 37, color: 'var(--chart-1)' },
+        { role: 'Leads + QA', ah: 85, mf: 39, color: 'var(--link)' },
+        { role: 'Nurses (Tier 2)', ah: 24, mf: 24, color: 'var(--success)' }
+      ];
+      const roleBarsEl = document.getElementById('role-bars');
+      roleBarsEl.innerHTML = roleData.map((r) => {
+        const wAH = (r.ah / 260) * 100;
+        const wMF = (r.mf / 260) * 100;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between font-medium">
+              <span>${r.role}</span>
+              <span class="mono-num"><span class="text-[var(--muted-foreground)]">${r.ah}</span> → <strong class="text-[var(--foreground)]">${r.mf}</strong></span>
+            </div>
+            <div class="space-y-1">
+              <div class="h-2 rounded bg-[var(--content)] overflow-hidden">
+                <div class="h-full rounded opacity-40" style="width:${wAH}%; background:${r.color};"></div>
+              </div>
+              <div class="h-2.5 rounded bg-[var(--content)] overflow-hidden">
+                <div class="h-full rounded" style="width:${wMF}%; background:${r.color};"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const furtherLevers = [
+        { id: 'active', label: 'Active learning (~700K targeted vs 1M)', saving: 3.0, range: '$2M–$4M', owner: 'Research' },
+        { id: 'nearshore', label: 'Nearshore de-identified nonclinical work', saving: 2.75, range: '$2.5M–$3M', owner: 'Leadership, legal' },
+        { id: 'util', label: 'Utilization 75%→85%; repair rejects', saving: 1.45, range: '$1.3M–$1.6M', owner: 'Ops' },
+        { id: 'unusable', label: 'Return unusable audio to Research', saving: 0.9, range: 'up to $1M', owner: 'Research' },
+        { id: 'playback', label: 'Trim silence; 1.25–1.5× audio playback', saving: 0.5, range: '~$0.5M', owner: 'Ops' },
+        { id: 'qa5', label: 'QA sample 10%→5% once error rates stable', saving: 0.5, range: '~$0.5M', owner: 'Ops + Research' }
+      ];
+
+      let simMarkup = 1.5;
+      let simFlag = 30;
+      let simTier2 = 'rn';
+      const activeLevers = new Set();
+
+      const leversContainer = document.getElementById('levers-list');
+      leversContainer.innerHTML = furtherLevers.map((l) => `
+        <label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] cursor-pointer hover:border-[var(--primary)]">
+          <span class="flex items-center gap-2 min-w-0">
+            <input type="checkbox" data-lever="${l.id}" class="accent-[var(--primary)] cursor-pointer" />
+            <span class="truncate text-[var(--foreground)]">${l.label}</span>
+          </span>
+          <span class="shrink-0 font-mono text-[var(--success)] font-semibold">-${l.range} <span class="text-[var(--muted-foreground)] font-sans">(${l.owner})</span></span>
+        </label>
+      `).join('');
+
+      function updateSimulator() {
+        const markupDelta = ((simMarkup - 1.5) / 0.1) * 0.65;
+        const rnCount = simFlag === 30 ? 24 : 39;
+        const flagDelta = simFlag === 60 ? 0.9 : 0; // 15 extra RNs over ~6 mo ramp
+        const mdDelta = simTier2 === 'md' ? 2.2 : 0;
+
+        // Overlap dampening when stacking multiple levers (Slide 15 note: strongest reach ~$8M-$9M)
+        let rawLeverSum = 0;
+        furtherLevers.forEach((l) => { if (activeLevers.has(l.id)) rawLeverSum += l.saving; });
+        const dampedLeverSavings = rawLeverSum > 4.5 ? 4.5 + (rawLeverSum - 4.5) * 0.35 : rawLeverSum;
+
+        const total = Math.max(8.0, 13.3 + markupDelta + flagDelta + mdDelta - dampedLeverSavings);
+        const diff = total - 25.2;
+
+        document.getElementById('sim-total').textContent = `$${total.toFixed(1)}M`;
+        document.getElementById('sim-rns').textContent = simTier2 === 'md' ? `${rnCount} MDs` : `${rnCount} RNs`;
+        document.getElementById('sim-savings').textContent = `${diff >= 0 ? '+' : '-'}$${Math.abs(diff).toFixed(1)}M`;
+        document.getElementById('markup-label').textContent = `${simMarkup.toFixed(1)}× ($${(30 * simMarkup).toFixed(2)}/h)`;
+
+        document.querySelectorAll('.flag-btn').forEach((b) => {
+          const on = Number(b.dataset.flag) === simFlag;
+          b.style.backgroundColor = on ? 'var(--primary)' : 'var(--card)';
+          b.style.color = on ? 'var(--primary-foreground)' : 'var(--foreground)';
+          b.style.borderColor = on ? 'var(--primary)' : 'var(--border)';
+        });
+        document.querySelectorAll('.tier2-btn').forEach((b) => {
+          const on = b.dataset.tier2 === simTier2;
+          b.style.backgroundColor = on ? 'var(--primary)' : 'var(--card)';
+          b.style.color = on ? 'var(--primary-foreground)' : 'var(--foreground)';
+          b.style.borderColor = on ? 'var(--primary)' : 'var(--border)';
+        });
+      }
+
+      document.getElementById('markup-slider').addEventListener('input', (e) => {
+        simMarkup = parseFloat(e.target.value);
+        updateSimulator();
+      });
+      document.querySelectorAll('.flag-btn').forEach((b) => {
+        b.addEventListener('click', () => { simFlag = Number(b.dataset.flag); updateSimulator(); });
+      });
+      document.querySelectorAll('.tier2-btn').forEach((b) => {
+        b.addEventListener('click', () => { simTier2 = b.dataset.tier2; updateSimulator(); });
+      });
+      leversContainer.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) activeLevers.add(cb.dataset.lever);
+          else activeLevers.delete(cb.dataset.lever);
+          updateSimulator();
+        });
+      });
+      updateSimulator();
+
+      // =====================================================
+      // VIEW 4: ROLLOUT MILESTONES
+      // =====================================================
+      const milestones = {
+        setup: {
+          title: 'Weeks 0–2 · Setup & Tool Freeze',
+          points: [
+            'Agree 1-item definitions and per-task error bars with Research & Clinical before signing staffing contracts.',
+            'Migrate open work out of spreadsheets into the single labeling tool, reconcile, and freeze spreadsheets read-only.',
+            'Confirm PHI status & BAAs (gating external ASR/LLM/decision models), build pipeline + gold/honeypot injection, and launch RN recruiting.'
+          ]
+        },
+        pilot: {
+          title: 'Weeks 2–6 · 4-Week Dual-Run Pilot (Real Noisy Calls)',
+          points: [
+            'Run the exact same noisy real-world items both ways: model-first vs all-human control (~$0.10M pilot cost).',
+            'Important lesson from author’s evals work: simulated calls miss TV noise, driving callers, and very ill patients with long pauses—gold & pilot must use real degraded speech.',
+            'RNs review 100% of clinical items during the pilot to measure the screen’s true miss rate (<1% bar) and real flag rate (30% = 24 RNs vs 60% = 39 RNs).'
+          ]
+        },
+        ramp: {
+          title: 'Weeks 2–12 · 180-Person Floor at ~45 Hires/Week',
+          points: [
+            'Why start hiring at Week 2 before pilot readout? Waiting until Week 6 leaves only 8 full-speed weeks (misses 1M target).',
+            'Hiring 45/wk builds to ~180 people by Week 6—below every scenario’s floor (300 base / 420 pessimistic / 675 all-human), so zero waste.',
+            'All new hires work the all-human method during the 3-week qualification ramp until their segment passes its Week 6 gate.'
+          ]
+        },
+        ladder: {
+          title: 'Week 6 Segment Gate → Week 25 Fallback Ladder (4-Wk Warning Window)',
+          points: [
+            'Text, Audio & Clinical gate independently at Week 6 on 3 criteria: (1) meets gold error limit, (2) reviewer speed stable ±15%, (3) guidelines settled.',
+            'Pass (Base): Stop hiring at Week 10 (~325 total hires, ~300 peak). Hits 280K by Day 60, 1M by Day 120, 1.06M by Day 125 (~$13.3M).',
+            'Pessimistic (4-wk warning window): Keep hiring 45/wk through Week 12 (~455 hires, ~420 peak). Hits 214K by Day 60, 1M by Day 126 (~$17.2M); Research picks what waits (default: bulk nonclinical audio).',
+            'Full Fallback (every segment misses): Surge staffing partner 45 → 85/wk; finishes ~Day 131 at ~$25.5M.'
+          ]
+        }
+      };
+
+      let activeMs = 'setup';
+      function renderMilestone() {
+        const m = milestones[activeMs];
+        document.getElementById('milestone-detail').innerHTML = `
+          <div class="font-bold text-[var(--primary)]">${m.title}</div>
+          <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+            ${m.points.map((p) => `<li>${p}</li>`).join('')}
+          </ul>
+        `;
+        document.querySelectorAll('.ms-btn').forEach((b) => {
+          const on = b.dataset.ms === activeMs;
+          b.style.backgroundColor = on ? 'var(--primary)' : 'var(--content)';
+          b.style.color = on ? 'var(--primary-foreground)' : 'var(--foreground)';
+          b.style.borderColor = on ? 'var(--primary)' : 'var(--border)';
+          const sub = b.querySelector('div:last-child');
+          if (sub) sub.style.color = on ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        });
+      }
+
+      document.querySelectorAll('.ms-btn').forEach((b) => {
+        b.addEventListener('click', () => { activeMs = b.dataset.ms; renderMilestone(); });
+      });
+      renderMilestone();
+    })();
+  </script>
+</body>
+</html>
