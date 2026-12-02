@@ -4,9 +4,13 @@
   const SEGMENTS = {
     text: {
       key: 'text',
+      name: 'Text',
+      sharePct: '55%',
+      avgDaily: '4,400 / day',
+      sixMoShort: '550K',
       pillLabel: 'Text · 55%',
       dailyAccepted: '6,600 / day',
-      sixMoAccepted: '550K in 6 mo',
+      sixMoAccepted: '12K × 55% · 550K in 6 mo',
       yieldPct: '90%',
       reworkNote: '10% redone',
       dailyAttempts: '7,333 / day',
@@ -44,9 +48,13 @@
     },
     audio: {
       key: 'audio',
+      name: 'Audio',
+      sharePct: '30%',
+      avgDaily: '2,400 / day',
+      sixMoShort: '300K',
       pillLabel: 'Audio · 30%',
       dailyAccepted: '3,600 / day',
-      sixMoAccepted: '300K in 6 mo',
+      sixMoAccepted: '12K × 30% · 300K in 6 mo',
       yieldPct: '85%',
       reworkNote: '15% redone',
       dailyAttempts: '4,235 / day',
@@ -84,9 +92,13 @@
     },
     clinical: {
       key: 'clinical',
+      name: 'Clinical',
+      sharePct: '15%',
+      avgDaily: '1,200 / day',
+      sixMoShort: '150K',
       pillLabel: 'Clinical · 15%',
       dailyAccepted: '1,800 / day',
-      sixMoAccepted: '150K in 6 mo',
+      sixMoAccepted: '12K × 15% · 150K in 6 mo',
       yieldPct: '80%',
       reworkNote: '20% redone',
       dailyAttempts: '2,250 / day',
@@ -356,9 +368,9 @@
         <!-- 5-Block Horizontal Visual Equation -->
         <div class="flex flex-col xl:flex-row items-stretch xl:items-center gap-2 text-xs">
           <div class="glass-subtle p-3.5 flex-1 space-y-0.5">
-            <div class="text-[var(--muted-foreground)]">Accepted target</div>
+            <div class="text-[var(--muted-foreground)]">Peak daily target</div>
             <div id="meq-acc" class="text-xl font-extrabold mono-num text-[var(--foreground)]">6,600 / day</div>
-            <div id="meq-acc-sub" class="mono-num text-[var(--muted-foreground)]">550K in 6 mo</div>
+            <div id="meq-acc-sub" class="mono-num text-[var(--muted-foreground)]">12K × 55% · 550K in 6 mo</div>
           </div>
 
           <div class="flex items-center justify-center text-base font-extrabold mono-num text-[var(--muted-foreground)] px-1">÷</div>
@@ -395,6 +407,72 @@
         </div>
 
         <div id="meq-how" class="text-xs text-[var(--muted-foreground)] px-1"></div>
+
+        <!-- Inline Peak-Target Justification Strip + Expandable Area-Balance Visual -->
+        <div class="glass-subtle px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[var(--muted-foreground)]">
+            <span class="font-bold text-[var(--foreground)]">Why <span id="meq-why-num" class="mono-num text-[var(--primary)]">6,600 / day</span>?</span>
+            <span class="mono-num">1M ÷ 125d = <strong class="text-[var(--foreground)]">8K avg</strong></span>
+            <span>→</span>
+            <span class="mono-num">× 1.5 ramp = <strong class="text-[var(--foreground)]">12K peak</strong></span>
+            <span>→</span>
+            <span class="mono-num">× <span id="meq-why-share">55% Text</span> = <strong id="meq-why-res" class="text-[var(--primary)]">6,600 / day</strong></span>
+          </div>
+          <button id="meq-peak-toggle" type="button" aria-expanded="false" aria-controls="meq-peak-drawer" class="smooth-ctrl inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border-hairline)] text-xs font-semibold text-[var(--link)] hover:border-[var(--primary)] cursor-pointer shrink-0">
+            <span>See why peak is 1.5× avg</span>
+            <svg id="meq-peak-chevron" class="smooth-ctrl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="meq-peak-drawer" class="hidden glass-subtle p-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7 space-y-2">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                <span class="font-bold text-[var(--foreground)]">Why Slow Early Weeks Force a 12K / Day Peak</span>
+                <span class="text-[var(--muted-foreground)]">Total shaded area = 1M items</span>
+              </div>
+              <svg viewBox="0 0 470 132" class="w-full h-auto block" role="img" aria-label="Area balance diagram showing why slow early ramp weeks require a 12K per day peak pace">
+                <!-- Y axis & grid -->
+                <line x1="46" y1="16" x2="46" y2="104" stroke="var(--border-hairline)" stroke-width="1.5" />
+                <line x1="46" y1="104" x2="452" y2="104" stroke="var(--border-hairline)" stroke-width="1.5" />
+                <line x1="46" y1="48" x2="452" y2="48" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="5 4" />
+
+                <text x="38" y="24" text-anchor="end" font-size="13" fill="var(--muted-foreground)">12K</text>
+                <text x="38" y="52" text-anchor="end" font-size="13" fill="var(--muted-foreground)">8K</text>
+                <text x="38" y="108" text-anchor="end" font-size="13" fill="var(--muted-foreground)">0</text>
+
+                <text x="46" y="124" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">Wk 0</text>
+                <text x="144" y="124" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">Wk 6</text>
+                <text x="242" y="124" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">Wk 12</text>
+                <text x="452" y="124" text-anchor="end" font-size="13" fill="var(--muted-foreground)">Wk 25</text>
+
+                <!-- Early shortfall area below 8K avg (Wk 0 to Wk 9) -->
+                <polygon points="46,48 193,48 144,93 46,104" fill="var(--warning-soft)" />
+                <!-- Catch-up area above 8K avg (Wk 9 to Wk 25) -->
+                <polygon points="193,48 242,20 452,20 452,48" fill="var(--primary-soft)" />
+
+                <!-- Actual daily pace curve -->
+                <polyline points="46,104 144,93 193,48 242,20 452,20" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" />
+
+                <text x="56" y="68" font-size="13" font-weight="600" fill="var(--warning)">Early shortfall</text>
+                <text x="338" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">12K/d peak catches up</text>
+              </svg>
+            </div>
+
+            <div class="lg:col-span-5 space-y-2.5 text-xs">
+              <div class="rounded-xl p-3 border border-[var(--primary)] space-y-0.5" style="background: var(--glass-surface-strong);">
+                <div id="meq-svg-peak" class="text-sm font-bold text-[var(--primary)]">Peak: 6,600 / day → Sets team size</div>
+                <div id="meq-svg-avg" class="text-[var(--muted-foreground)]">Must staff for peak, not 4,400 / day avg</div>
+              </div>
+              <div class="rounded-xl p-3 border border-[var(--success)] space-y-0.5" style="background: var(--glass-surface-strong);">
+                <div id="meq-svg-sixmo" class="text-sm font-bold text-[var(--success)]">6-mo total: 550K items → Sets budget</div>
+                <div class="text-[var(--muted-foreground)]">You only pay for items actually labeled</div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- Compact Clickable 4-Plan Comparison Table -->
         <div class="pt-3 border-t border-[var(--border-hairline)] overflow-x-auto">
@@ -681,6 +759,26 @@
       document.getElementById('meq-hc').textContent = pl.people;
       document.getElementById('meq-cost').textContent = `${pl.unitCost} · ${pl.sixMoCost}`;
       document.getElementById('meq-how').textContent = pl.howLine;
+
+      document.getElementById('meq-why-num').textContent = seg.dailyAccepted;
+      document.getElementById('meq-why-share').textContent = `${seg.sharePct} ${seg.name}`;
+      document.getElementById('meq-why-res').textContent = seg.dailyAccepted;
+      document.getElementById('meq-svg-peak').textContent = `Peak: ${seg.dailyAccepted} → Sets team size`;
+      document.getElementById('meq-svg-avg').textContent = `Must staff for peak, not ${seg.avgDaily} avg`;
+      document.getElementById('meq-svg-sixmo').textContent = `6-mo total: ${seg.sixMoShort} items → Sets budget`;
+    }
+
+    const peakToggleBtn = document.getElementById('meq-peak-toggle');
+    const peakDrawer = document.getElementById('meq-peak-drawer');
+    const peakChevron = document.getElementById('meq-peak-chevron');
+    if (peakToggleBtn && peakDrawer) {
+      peakToggleBtn.addEventListener('click', () => {
+        const isOpen = peakToggleBtn.getAttribute('aria-expanded') === 'true';
+        const nextOpen = !isOpen;
+        peakToggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        peakDrawer.classList.toggle('hidden', !nextOpen);
+        if (peakChevron) peakChevron.style.transform = nextOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
     }
 
     segPills.forEach((btn) => {
