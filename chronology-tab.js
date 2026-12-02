@@ -650,73 +650,27 @@
       <!-- =========================================================
            4. WHAT THE 4-WEEK PILOT TRACKS (WEEKS 2-6)
       ========================================================== -->
-      <div class="glass-panel p-4 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-2">
+      <div class="glass-panel p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="space-y-1 max-w-2xl">
             <h3 class="text-base font-bold text-[var(--foreground)]">What the 4-Week Pilot Tracks (Weeks 2–6)</h3>
             <p class="text-xs text-[var(--muted-foreground)]">
-              Same noisy, real-world calls run both ways (model-first vs all-human control). Text, Audio, and Clinical pass or fall back independently at Week 6.
+              Real noisy calls run both ways (model-first vs all-human control). Each segment passes or falls back independently at Week 6.
             </p>
           </div>
-          <span class="glass-pill rounded-full px-3 py-1 text-xs font-bold mono-num text-[var(--primary)] shrink-0">
-            Dual-Run Control · 100% RN Clinical
-          </span>
+          <div class="flex flex-wrap gap-1.5 shrink-0" role="group" aria-label="Filter pilot metrics by segment">
+            <button type="button" data-pilot-filter="all" class="pilot-filter-btn smooth-ctrl px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer">All (6)</button>
+            <button type="button" data-pilot-filter="text" class="pilot-filter-btn smooth-ctrl px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer">Text</button>
+            <button type="button" data-pilot-filter="audio" class="pilot-filter-btn smooth-ctrl px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer">Audio</button>
+            <button type="button" data-pilot-filter="clinical" class="pilot-filter-btn smooth-ctrl px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer">Clinical</button>
+          </div>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[680px]">
-            <thead>
-              <tr class="text-left text-[var(--muted-foreground)] border-b border-[var(--border-hairline)]">
-                <th class="py-2 pr-3 font-semibold">Metric Tracked</th>
-                <th class="py-2 px-3 font-semibold">How We Measure It</th>
-                <th class="py-2 px-3 font-semibold">Week 6 Scale Bar</th>
-                <th class="py-2 pl-3 font-semibold">If It Misses</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border-hairline)] text-[var(--foreground)]">
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold">Gold error rate (model vs human)</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Blind 5% gold on both streams plus 5% blind from-scratch relabel</td>
-                <td class="py-2.5 px-3 mono-num font-semibold">≤5% text · ≤5% words · ≤1% drug/dose/lab</td>
-                <td class="py-2.5 pl-3">Keep segment all-human; retune model on dev split</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold">Text auto-pass share</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Share of text items cleared above Jev's dev-split confidence threshold</td>
-                <td class="py-2.5 px-3 mono-num font-semibold">~60% base (40% pessimistic)</td>
-                <td class="py-2.5 pl-3">Keep 45/wk hiring through Wk 12 (~420 peak, $17.2M)</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold">Human min/item &amp; speed stability</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Tool timestamps comparing model-first vs all-human (with honeypots on)</td>
-                <td class="py-2.5 px-3 mono-num font-semibold">1.8m / 10.1m / 13.6m · within ±15%</td>
-                <td class="py-2.5 pl-3">Hold scale until speed settles or revert to full listen</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold">Clinical screen false-negative rate</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Nurses review 100% of clinical pilot items against Tier-1 flags</td>
-                <td class="py-2.5 px-3 mono-num font-semibold text-[var(--success)]">&lt;1% missed escalations</td>
-                <td class="py-2.5 pl-3">Widen triggers or add LLM screen; never ship &gt;1% miss</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold">Clinical flag rate</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Share of clinical calls Tier-1 screeners escalate to nurses</td>
-                <td class="py-2.5 px-3 mono-num font-semibold">30% (24 RNs) vs 60% (39 RNs)</td>
-                <td class="py-2.5 pl-3">Adjust RN hiring in Wks 6–10; cut clinical volume if short</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold">First-pass yield &amp; rubric churn</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Internal QA pass rate on first attempt plus weekly rubric edits</td>
-                <td class="py-2.5 px-3 mono-num font-semibold">90 / 85 / 80% yield · ≤3 edits/wk</td>
-                <td class="py-2.5 pl-3">Pause segment ramp until guidelines settle</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div id="pilot-metrics-ledger" class="divide-y divide-[var(--border-hairline)]"></div>
 
         <div class="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-          <span>Pilot sample includes real noisy calls (TV, driving) and degraded speech from ill patients, not only clean simulated calls.</span>
-          <span class="font-semibold text-[var(--foreground)]">Independent gates: Text can scale at Week 6 even if Audio stays in tuning.</span>
+          <span>Sample rule: include real noisy calls (TV, driving) and degraded speech from ill patients, not only clean simulated calls.</span>
+          <span class="font-semibold text-[var(--foreground)]">Dual-Run Control · 100% RN Clinical Review</span>
         </div>
       </div>
     `;
@@ -1378,6 +1332,107 @@
       }
     });
 
+    // Interactive Pilot Tracking Ledger
+    const PILOT_METRICS = [
+      {
+        title: 'Gold error rate (model vs human)',
+        scope: 'All streams',
+        tags: ['all', 'text', 'audio', 'clinical'],
+        how: 'Blind 5% gold on both streams + 5% blind from-scratch relabel',
+        bar: '≤5% text · ≤5% words · ≤1% meds',
+        tone: 'primary',
+        miss: 'Keep segment all-human; retune on dev split'
+      },
+      {
+        title: 'Text auto-pass share',
+        scope: 'Text',
+        tags: ['all', 'text'],
+        how: 'Share of text items cleared above Jev\'s dev-split confidence bar',
+        bar: '~60% base (40% pessimistic)',
+        tone: 'primary',
+        miss: 'Keep 45/wk hiring to Wk 12 (~420 peak, $17.2M)'
+      },
+      {
+        title: 'Human min/item & speed stability',
+        scope: 'All streams',
+        tags: ['all', 'text', 'audio', 'clinical'],
+        how: 'Tool timestamps for model-first vs all-human (honeypots active)',
+        bar: '1.8m / 10.1m / 13.6m (±15%)',
+        tone: 'primary',
+        miss: 'Hold scale until speed settles or revert to full listen'
+      },
+      {
+        title: 'Clinical screen false-negative rate',
+        scope: 'Clinical',
+        tags: ['all', 'clinical'],
+        how: 'Nurses review 100% of clinical pilot calls against Tier-1 flags',
+        bar: '<1% missed escalations',
+        tone: 'success',
+        miss: 'Widen triggers or add LLM screen; never ship >1% miss'
+      },
+      {
+        title: 'Clinical flag rate',
+        scope: 'Clinical',
+        tags: ['all', 'clinical'],
+        how: 'Share of clinical calls Tier-1 screeners escalate to RNs',
+        bar: '30% (24 RNs) vs 60% (39 RNs)',
+        tone: 'primary',
+        miss: 'Adjust RN hiring Wks 6–10; cut clinical volume if short'
+      },
+      {
+        title: 'First-pass yield & rubric churn',
+        scope: 'All streams',
+        tags: ['all', 'text', 'audio', 'clinical'],
+        how: 'Internal QA pass rate on first attempt + weekly rubric edits',
+        bar: '90 / 85 / 80% · ≤3 edits/wk',
+        tone: 'primary',
+        miss: 'Pause segment ramp until guidelines settle'
+      }
+    ];
+
+    let activePilotFilter = 'all';
+    const pilotLedger = document.getElementById('pilot-metrics-ledger');
+    const pilotFilterBtns = root.querySelectorAll('.pilot-filter-btn');
+
+    function renderPilotLedger() {
+      if (!pilotLedger) return;
+      pilotFilterBtns.forEach((btn) => {
+        const on = btn.dataset.pilotFilter === activePilotFilter;
+        btn.style.backgroundColor = on ? 'var(--primary)' : 'var(--glass-subtle)';
+        btn.style.color = on ? 'var(--primary-foreground)' : 'var(--foreground)';
+        btn.style.borderColor = on ? 'var(--primary)' : 'var(--border-hairline)';
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      const rows = PILOT_METRICS.filter((m) => m.tags.includes(activePilotFilter));
+      pilotLedger.innerHTML = rows.map((m) => {
+        const barColor = m.tone === 'success' ? 'var(--success)' : 'var(--primary)';
+        return `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-6">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold text-[var(--foreground)]">${m.title}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border border-[var(--border-hairline)] text-[var(--muted-foreground)]">${m.scope}</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${m.how}</div>
+            </div>
+            <div class="sm:text-right space-y-0.5 shrink-0">
+              <div class="mono-num text-sm font-bold" style="color: ${barColor};">${m.bar}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Miss → ${m.miss}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    pilotFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePilotFilter = btn.dataset.pilotFilter;
+        renderPilotLedger();
+      });
+    });
+
+    renderPilotLedger();
     renderState();
   }
 

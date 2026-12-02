@@ -206,7 +206,7 @@
 
             <rect x="458" y="118" width="406" height="54" rx="12" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.5" />
             <text x="661" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="var(--success)">$360 ÷ 360 Min = $1.00 / Productive Min</text>
-            <text x="661" y="161" text-anchor="middle" font-size="13" fill="var(--foreground)">Both 0.75 factors cancel out</text>
+            <text x="661" y="161" text-anchor="middle" font-size="13" fill="var(--foreground)">$45/hr = $0.75/paid min ÷ 75% productive</text>
           </svg>
         </div>
 
@@ -226,7 +226,7 @@
           </div>
           <div class="glass-pill rounded-xl px-3 py-2 flex items-center justify-between gap-2">
             <span class="font-sans font-semibold text-[var(--foreground)]">On-Call MD</span>
-            <span class="font-bold text-[var(--warning)]">~$150/hr (MDs +$2.2M)</span>
+            <span class="font-bold text-[var(--warning)]">~$150/hr (Tier-2 MD +$2.2M)</span>
           </div>
         </div>
 
@@ -236,7 +236,7 @@
             <div class="font-bold text-[var(--foreground)]">Assumed Constants</div>
             <div class="text-[var(--muted-foreground)] flex flex-wrap gap-x-4 gap-y-1 mono-num">
               <span>• 8h shift, 75% productive</span>
-              <span>• $30 / $35 / $60 base pay</span>
+              <span>• $30 rev / $35 QA / $60 RN pay</span>
               <span>• 1.5× partner markup</span>
               <span>• 125 work days (25 wks)</span>
             </div>
