@@ -412,14 +412,14 @@
         <div class="glass-subtle px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[var(--muted-foreground)]">
             <span class="font-bold text-[var(--foreground)]">Why <span id="meq-why-num" class="mono-num text-[var(--primary)]">6,600 / day</span>?</span>
-            <span class="mono-num">1M ÷ 125d = <strong class="text-[var(--foreground)]">8K avg</strong></span>
+            <span class="mono-num">First 60d ramp: <strong class="text-[var(--foreground)]">~280K done</strong></span>
             <span>→</span>
-            <span class="mono-num">× 1.5 ramp = <strong class="text-[var(--foreground)]">12K peak</strong></span>
+            <span class="mono-num">720K left in ~65d = <strong class="text-[var(--foreground)]">12K/day full speed</strong></span>
             <span>→</span>
             <span class="mono-num">× <span id="meq-why-share">55% Text</span> = <strong id="meq-why-res" class="text-[var(--primary)]">6,600 / day</strong></span>
           </div>
           <button id="meq-peak-toggle" type="button" aria-expanded="false" aria-controls="meq-peak-drawer" class="smooth-ctrl inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border-hairline)] text-xs font-semibold text-[var(--link)] hover:border-[var(--primary)] cursor-pointer shrink-0">
-            <span>See why peak is 1.5× avg</span>
+            <span>Why 12K/day, not 8K avg?</span>
             <svg id="meq-peak-chevron" class="smooth-ctrl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6" />
             </svg>
@@ -430,8 +430,8 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
             <div class="lg:col-span-7 space-y-2">
               <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                <span class="font-bold text-[var(--foreground)]">Why Slow Early Weeks Force a 12K / Day Peak</span>
-                <span class="text-[var(--muted-foreground)]">Total shaded area = 1M items</span>
+                <span class="font-bold text-[var(--foreground)]">Slow Start Means Faster Finish (12K/day vs 8K avg)</span>
+                <span class="text-[var(--muted-foreground)]">280K in first 60d + 720K in last 65d = 1M</span>
               </div>
               <svg viewBox="0 0 470 132" class="w-full h-auto block" role="img" aria-label="Area balance diagram showing why slow early ramp weeks require a 12K per day peak pace">
                 <!-- Y axis & grid -->
@@ -456,8 +456,8 @@
                 <!-- Actual daily pace curve -->
                 <polyline points="46,104 144,93 193,48 242,20 452,20" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" />
 
-                <text x="56" y="68" font-size="13" font-weight="600" fill="var(--warning)">Early shortfall</text>
-                <text x="338" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">12K/d peak catches up</text>
+                <text x="52" y="63" font-size="13" font-weight="600" fill="var(--warning)">Slow start (280K)</text>
+                <text x="336" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">720K left → 12K/d pace</text>
               </svg>
             </div>
 
