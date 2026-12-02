@@ -206,7 +206,7 @@
           resolveWk: 25,
           pilotTest: false,
           title: 'Before/after model eval',
-          metric: 'Proves model improved'
+          metric: 'Checks model lift'
         }
       ]
     }
@@ -644,6 +644,79 @@
 
           <!-- 4 Milestone Columns of Compact 2-Line Clickable Chips -->
           <div id="chrono-gate-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           4. WHAT THE 4-WEEK PILOT TRACKS (WEEKS 2-6)
+      ========================================================== -->
+      <div class="glass-panel p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="space-y-1 max-w-2xl">
+            <h3 class="text-base font-bold text-[var(--foreground)]">What the 4-Week Pilot Tracks (Weeks 2–6)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Same noisy, real-world calls run both ways (model-first vs all-human control). Text, Audio, and Clinical pass or fall back independently at Week 6.
+            </p>
+          </div>
+          <span class="glass-pill rounded-full px-3 py-1 text-xs font-bold mono-num text-[var(--primary)] shrink-0">
+            Dual-Run Control · 100% RN Clinical
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[680px]">
+            <thead>
+              <tr class="text-left text-[var(--muted-foreground)] border-b border-[var(--border-hairline)]">
+                <th class="py-2 pr-3 font-semibold">Metric Tracked</th>
+                <th class="py-2 px-3 font-semibold">How We Measure It</th>
+                <th class="py-2 px-3 font-semibold">Week 6 Scale Bar</th>
+                <th class="py-2 pl-3 font-semibold">If It Misses</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-hairline)] text-[var(--foreground)]">
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">Gold error rate (model vs human)</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Blind 5% gold on both streams plus 5% blind from-scratch relabel</td>
+                <td class="py-2.5 px-3 mono-num font-semibold">≤5% text · ≤5% words · ≤1% drug/dose/lab</td>
+                <td class="py-2.5 pl-3">Keep segment all-human; retune model on dev split</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">Text auto-pass share</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Share of text items cleared above Jev's dev-split confidence threshold</td>
+                <td class="py-2.5 px-3 mono-num font-semibold">~60% base (40% pessimistic)</td>
+                <td class="py-2.5 pl-3">Keep 45/wk hiring through Wk 12 (~420 peak, $17.2M)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">Human min/item &amp; speed stability</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Tool timestamps comparing model-first vs all-human (with honeypots on)</td>
+                <td class="py-2.5 px-3 mono-num font-semibold">1.8m / 10.1m / 13.6m · within ±15%</td>
+                <td class="py-2.5 pl-3">Hold scale until speed settles or revert to full listen</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">Clinical screen false-negative rate</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Nurses review 100% of clinical pilot items against Tier-1 flags</td>
+                <td class="py-2.5 px-3 mono-num font-semibold text-[var(--success)]">&lt;1% missed escalations</td>
+                <td class="py-2.5 pl-3">Widen triggers or add LLM screen; never ship &gt;1% miss</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">Clinical flag rate</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Share of clinical calls Tier-1 screeners escalate to nurses</td>
+                <td class="py-2.5 px-3 mono-num font-semibold">30% (24 RNs) vs 60% (39 RNs)</td>
+                <td class="py-2.5 pl-3">Adjust RN hiring in Wks 6–10; cut clinical volume if short</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">First-pass yield &amp; rubric churn</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Internal QA pass rate on first attempt plus weekly rubric edits</td>
+                <td class="py-2.5 px-3 mono-num font-semibold">90 / 85 / 80% yield · ≤3 edits/wk</td>
+                <td class="py-2.5 pl-3">Pause segment ramp until guidelines settle</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>Pilot sample includes real noisy calls (TV, driving) and degraded speech from ill patients, not only clean simulated calls.</span>
+          <span class="font-semibold text-[var(--foreground)]">Independent gates: Text can scale at Week 6 even if Audio stays in tuning.</span>
         </div>
       </div>
     `;
