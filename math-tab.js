@@ -1,296 +1,134 @@
 (function () {
   'use strict';
 
-  const TRACE_SEGMENTS = {
+  const SEGMENTS = {
     text: {
       key: 'text',
       pillLabel: 'Text · 55%',
-      name: 'Text Stream (55% Share · ~9 Task Types)',
-      share: '55%',
-      sixMoAccepted: '550,000',
-      avgDailyAccepted: '4,400',
-      peakDailyAccepted: '6,600',
+      dailyAccepted: '6,600 / day',
+      sixMoAccepted: '550K in 6 mo',
       yieldPct: '90%',
-      yieldDec: 0.90,
-      sixMoAttempts: '611,111',
-      reworkAttempts: '61,111',
-      peakDailyAttempts: '7,333',
-      peakDailyWithQA: '8,067',
-      neverAutoPassed: false,
-      scenarios: {
+      reworkNote: '10% redone',
+      dailyAttempts: '7,333 / day',
+      sixMoAttempts: '611K attempts',
+      plans: {
         A: {
-          m: '6.60',
-          aLead: '0.00',
-          symbolicM: 'm = 6.0m full dialogue × (1 + 0.10 blind QA)',
-          pluggedM: '6.00m + 0.60m QA = 6.60 min/attempt',
-          auditNote: '0% auto-pass → 0.000 lead audit min/attempt',
-          hcExact: '134.4',
-          hcRounded: '134',
-          hcCalc: '7,333.3 att/d × 6.60m = 48,400 prod min/d ÷ 360',
-          unitCost: '$7.33',
-          unitCalc: '(6.60m ÷ 0.90 yield) × $1.00/min = $7.33/accepted',
-          unitExtra: 'No model pre-screen; 100% human dialogue read',
-          schedFormula: '100% @ A (611,111 att × 6.60m ÷ 360)',
-          prodDays: '11,204',
-          prodCost: '$4.03M'
+          mins: '6.6 min',
+          people: '134 people',
+          unitCost: '$7.33 / item',
+          sixMoCost: '$4.03M (6 mo)',
+          howLine: 'Read full dialogue from scratch (6.0m) + 10% blind QA (0.6m) = 6.6 min per attempt.'
         },
         B: {
-          m: '1.80',
-          aLead: '0.135',
-          symbolicM: 'm = p_auto(0) + (1 − p_auto)(3m unsure) + 0.10(6m QA)',
-          pluggedM: '0.60(0) + 0.40(3.0m) + 0.10(6.0m) = 1.20 + 0.60 = 1.80 min/attempt',
-          auditNote: '+ Lead auto-pass audit a_lead = 0.60 × 7.5% × 3m = 0.135 lead-m/att (+$0.18/acc)',
-          hcExact: '36.7',
-          hcRounded: '37',
-          hcCalc: '7,333.3 att/d × 1.80m = 13,200 prod min/d ÷ 360',
-          unitCost: '$2.00',
-          unitCalc: '(1.80m ÷ 0.90 yield) × $1.00/min = $2.00/accepted',
-          unitExtra: '+$0.18/accepted Lead audit (0.135m ÷ 0.90 × $1.167)',
-          schedFormula: '1.5% @ A (168d) + 98.5% @ B (3,010d)',
-          prodDays: '3,178',
-          prodCost: '$1.14M'
+          mins: '1.8 min',
+          people: '37 people',
+          unitCost: '$2.00 / item',
+          sixMoCost: '$1.14M (6 mo)',
+          howLine: '60% confident items auto-pass (0m) + 40% unsure human check (1.2m) + 10% blind QA (0.6m) = 1.8 min.'
         },
         Bp: {
-          m: '2.40',
-          aLead: '0.090',
-          symbolicM: 'm = 0.40(0) + 0.60(3m unsure) + 0.10(6m QA)',
-          pluggedM: '0.40(0) + 0.60(3.0m) + 0.10(6.0m) = 1.80 + 0.60 = 2.40 min/attempt',
-          auditNote: '+ Lead auto-pass audit a_lead = 0.40 × 7.5% × 3m = 0.090 lead-m/att (+$0.12/acc)',
-          hcExact: '48.9',
-          hcRounded: '49',
-          hcCalc: '7,333.3 att/d × 2.40m = 17,600 prod min/d ÷ 360',
-          unitCost: '$2.67',
-          unitCalc: '(2.40m ÷ 0.90 yield) × $1.00/min = $2.67/accepted',
-          unitExtra: 'Downside: only 40% of text clears held-out gold bar',
-          schedFormula: '1.5% @ A (168d) + 98.5% @ Bp (4,013d)',
-          prodDays: '4,181',
-          prodCost: '$1.51M'
+          mins: '2.4 min',
+          people: '49 people',
+          unitCost: '$2.67 / item',
+          sixMoCost: '$1.51M (6 mo)',
+          howLine: '40% auto-pass (0m) + 60% unsure human check (1.8m) + 10% blind QA (0.6m) = 2.4 min.'
         },
         C: {
-          m: '1.05',
-          aLead: '0.1125',
-          symbolicM: 'm = 0.75(0) + 0.25(3m unsure) + 0.05(6m QA)',
-          pluggedM: '0.75(0) + 0.25(3.0m) + 0.05(6.0m) = 0.75 + 0.30 = 1.05 min/attempt',
-          auditNote: '+ Lead auto-pass audit a_lead = 0.75 × 5.0% × 3m = 0.1125 lead-m/att (+$0.15/acc)',
-          hcExact: '21.4',
-          hcRounded: '21',
-          hcCalc: '7,333.3 att/d × 1.05m = 7,700 prod min/d ÷ 360',
-          unitCost: '$1.17',
-          unitCalc: '(1.05m ÷ 0.90 yield) × $1.00/min = $1.17/accepted',
-          unitExtra: 'Month 3+ expansion after sustained gold stability',
-          schedFormula: '1.5% A (168d) + 13.5% B (413d) + 85% C (1,515d)',
-          prodDays: '2,096',
-          prodCost: '$0.75M'
+          mins: '1.05 min',
+          people: '21 people',
+          unitCost: '$1.17 / item',
+          sixMoCost: '$0.75M (6 mo)',
+          howLine: '75% auto-pass from Month 3 (0m) + 25% unsure check (0.75m) + 5% blind QA (0.30m) = 1.05 min.'
         }
       }
     },
     audio: {
       key: 'audio',
       pillLabel: 'Audio · 30%',
-      name: 'Audio Stream (30% Share · 5m Call × R=4 = 20m Full Listen)',
-      share: '30%',
-      sixMoAccepted: '300,000',
-      avgDailyAccepted: '2,400',
-      peakDailyAccepted: '3,600',
+      dailyAccepted: '3,600 / day',
+      sixMoAccepted: '300K in 6 mo',
       yieldPct: '85%',
-      yieldDec: 0.85,
-      sixMoAttempts: '352,941',
-      reworkAttempts: '52,941',
-      peakDailyAttempts: '4,235',
-      peakDailyWithQA: '4,659',
-      neverAutoPassed: false,
-      scenarios: {
+      reworkNote: '15% redone',
+      dailyAttempts: '4,235 / day',
+      sixMoAttempts: '353K attempts',
+      plans: {
         A: {
-          m: '22.00',
-          aLead: '0.00',
-          symbolicM: 'm = (5m call × R4) × (1 + 0.10 blind QA)',
-          pluggedM: '20.00m full listen + 2.00m QA = 22.00 min/attempt',
-          auditNote: '0% auto-pass; consumes 42% of all-human workforce on 30% of volume',
-          hcExact: '258.8',
-          hcRounded: '259',
-          hcCalc: '4,235.3 att/d × 22.00m = 93,176 prod min/d ÷ 360',
-          unitCost: '$25.88',
-          unitCalc: '(22.00m ÷ 0.85 yield) × $1.00/min = $25.88/accepted',
-          unitExtra: '18 attempts/day per reviewer at R=4 listen-and-edit ratio',
-          schedFormula: '100% @ A (352,941 att × 22.00m ÷ 360)',
-          prodDays: '21,569',
-          prodCost: '$7.76M'
+          mins: '22.0 min',
+          people: '259 people',
+          unitCost: '$25.88 / item',
+          sixMoCost: '$7.76M (6 mo)',
+          howLine: 'Listen to full 5-min call at 4× edit ratio (20.0m) + 10% blind QA (2.0m) = 22.0 min.'
         },
         B: {
-          m: '10.10',
-          aLead: '0.00',
-          symbolicM: 'm = 0.85[(0.20 × 5m × R4) + 2m med] + 0.15(20m) + 0.10(20m QA)',
-          pluggedM: '0.85(4.0m diff + 2.0m drug/dose/lab) + 3.00m full + 2.00m QA = 5.10 + 3.00 + 2.00 = 10.10m',
-          auditNote: '0% audio auto-pass in Plan B — every call heard on diffs + med spans (or in full)',
-          hcExact: '118.8',
-          hcRounded: '119',
-          hcCalc: '4,235.3 att/d × 10.10m = 42,776 prod min/d ÷ 360',
-          unitCost: '$11.88',
-          unitCalc: '(10.10m ÷ 0.85 yield) × $1.00/min = $11.88/accepted',
-          unitExtra: 'Saves $14.00/accepted (-54%) without auto-passing audio',
-          schedFormula: '1.5% @ A (324d) + 98.5% @ B (9,753d)',
-          prodDays: '10,077',
-          prodCost: '$3.63M'
+          mins: '10.1 min',
+          people: '119 people',
+          unitCost: '$11.88 / item',
+          sixMoCost: '$3.63M (6 mo)',
+          howLine: '85% span-check on 20% diffs + drug/dose/lab (5.1m) + 15% full listen (3.0m) + 10% QA (2.0m) = 10.1 min.'
         },
         Bp: {
-          m: '15.00',
-          aLead: '0.00',
-          symbolicM: 'm = 0.70[(0.40 × 5m × R4) + 2m med] + 0.30(20m) + 0.10(20m QA)',
-          pluggedM: '0.70(8.0m diff + 2.0m med) + 6.00m fallback + 2.00m QA = 7.00 + 6.00 + 2.00 = 15.00m',
-          auditNote: 'Noisy audio downside: 40% ASR disagreement span & 30% full-listen fallback',
-          hcExact: '176.5',
-          hcRounded: '176',
-          hcCalc: '4,235.3 att/d × 15.00m = 63,529 prod min/d ÷ 360',
-          unitCost: '$17.65',
-          unitCalc: '(15.00m ÷ 0.85 yield) × $1.00/min = $17.65/accepted',
-          unitExtra: '0% audio auto-pass preserved even in downside scenario',
-          schedFormula: '1.5% @ A (324d) + 98.5% @ Bp (14,485d)',
-          prodDays: '14,809',
-          prodCost: '$5.33M'
+          mins: '15.0 min',
+          people: '176 people',
+          unitCost: '$17.65 / item',
+          sixMoCost: '$5.33M (6 mo)',
+          howLine: 'Noisier calls: 70% span-check on 40% diffs (7.0m) + 30% full listen (6.0m) + 10% QA (2.0m) = 15.0 min.'
         },
         C: {
-          m: '6.10',
-          aLead: '0.50',
-          symbolicM: 'm = 0.50(0) + 0.35(6m span) + 0.15(20m full) + 0.05(20m QA)',
-          pluggedM: '0.00 + 2.10m span + 3.00m full + 1.00m QA = 6.10 min/attempt',
-          auditNote: '+ Lead auto-pass audit a_lead = 0.50 × 5.0% × 20m = 0.50 lead-m/att (+$0.69/acc)',
-          hcExact: '71.8',
-          hcRounded: '72',
-          hcCalc: '4,235.3 att/d × 6.10m = 25,835 prod min/d ÷ 360',
-          unitCost: '$7.18',
-          unitCalc: '(6.10m ÷ 0.85 yield) × $1.00/min = $7.18/accepted',
-          unitExtra: 'Deferred in Plan B: saves only -$1.6M all-in vs correlated ASR risk',
-          schedFormula: '1.5% A (324d) + 13.5% B (1,337d) + 85% C (5,083d)',
-          prodDays: '6,744',
-          prodCost: '$2.43M'
+          mins: '6.1 min',
+          people: '72 people',
+          unitCost: '$7.18 / item',
+          sixMoCost: '$2.43M (6 mo)',
+          howLine: '50% clean audio auto-pass (0m) + 35% span-check (2.1m) + 15% full listen (3.0m) + 5% QA (1.0m) = 6.1 min.'
         }
       }
     },
     clinical: {
       key: 'clinical',
-      pillLabel: 'Clinical Tier 1 · 15%',
-      name: 'Clinical Tier 1 Screening (15% Share · Never Auto-Passed)',
-      share: '15%',
-      sixMoAccepted: '150,000',
-      avgDailyAccepted: '1,200',
-      peakDailyAccepted: '1,800',
+      pillLabel: 'Clinical · 15%',
+      dailyAccepted: '1,800 / day',
+      sixMoAccepted: '150K in 6 mo',
       yieldPct: '80%',
-      yieldDec: 0.80,
-      sixMoAttempts: '187,500',
-      reworkAttempts: '37,500',
-      peakDailyAttempts: '2,250',
-      peakDailyWithQA: '2,475',
-      neverAutoPassed: true,
-      scenarios: {
+      reworkNote: '20% redone',
+      dailyAttempts: '2,250 / day',
+      sixMoAttempts: '188K attempts',
+      plans: {
         A: {
-          m: '27.50',
-          aLead: '0.00',
-          symbolicM: 'm = (20m full listen + 5m safety Qs) × (1 + 0.10 QA)',
-          pluggedM: '25.00m first pass + 2.50m blind QA = 27.50 min/attempt',
-          auditNote: 'NEVER auto-passed · +$9.66/accepted Tier 2 Direct-Hire RN judgment',
-          hcExact: '171.9',
-          hcRounded: '172',
-          hcCalc: '2,250.0 att/d × 27.50m = 61,875 prod min/d ÷ 360',
-          unitCost: '$34.38',
-          unitCalc: '(27.50m ÷ 0.80 yield) × $1.00/min = $34.38/accepted (Tier 1)',
-          unitExtra: '+$9.66/accepted Tier 2 RN = $44.04/accepted combined clinical labor',
-          schedFormula: '100% @ A (187,500 att × 27.50m ÷ 360)',
-          prodDays: '14,323',
-          prodCost: '$5.16M'
+          mins: '27.5 min',
+          people: '172 people',
+          unitCost: '$34.38 + $9.66 RN',
+          sixMoCost: '$5.16M + $1.45M RN',
+          howLine: 'Full transcript listen (20.0m) + safety screen (5.0m) + 10% QA (2.5m) = 27.5 min. Never auto-passed.'
         },
         B: {
-          m: '13.60',
-          aLead: '0.00',
-          symbolicM: 'm = 8.10m (audio transcript flow) + 3.00m trigger screen + 0.10(25m QA)',
-          pluggedM: '8.10m Dual-ASR flow + 3.00m clinical trigger screen + 2.50m QA = 13.60 min/attempt',
-          auditNote: 'NEVER auto-passed · Tier 1 can raise flags, never clear flags (+24 RNs Tier 2)',
-          hcExact: '85.0',
-          hcRounded: '85',
-          hcCalc: '2,250.0 att/d × 13.60m = 30,600 prod min/d ÷ 360',
-          unitCost: '$17.00',
-          unitCalc: '(13.60m ÷ 0.80 yield) × $1.00/min = $17.00/accepted (Tier 1)',
-          unitExtra: '+$9.66/accepted Tier 2 RN = $26.66/accepted combined clinical labor',
-          schedFormula: '1.5% @ A (215d) + 98.5% @ B (6,977d)',
-          prodDays: '7,192',
-          prodCost: '$2.59M'
+          mins: '13.6 min',
+          people: '85 people',
+          unitCost: '$17.00 + $9.66 RN',
+          sixMoCost: '$2.59M + $1.45M RN',
+          howLine: 'Dual-ASR transcript check (8.1m) + trigger screen (3.0m) + 10% QA (2.5m) = 13.6 min. Never auto-passed.'
         },
         Bp: {
-          m: '18.50',
-          aLead: '0.00',
-          symbolicM: 'm = 13.00m (noisy transcript flow) + 3.00m trigger screen + 0.10(25m QA)',
-          pluggedM: '13.00m noisy Dual-ASR flow + 3.00m trigger screen + 2.50m QA = 18.50 min/attempt',
-          auditNote: 'NEVER auto-passed · Tier 2 RNs remain 100% human clinical gate',
-          hcExact: '115.6',
-          hcRounded: '116',
-          hcCalc: '2,250.0 att/d × 18.50m = 41,625 prod min/d ÷ 360',
-          unitCost: '$23.13',
-          unitCalc: '(18.50m ÷ 0.80 yield) × $1.00/min = $23.13/accepted (Tier 1)',
-          unitExtra: '+$9.66/accepted Tier 2 RN = $32.79/accepted combined clinical labor',
-          schedFormula: '1.5% @ A (215d) + 98.5% @ Bp (9,491d)',
-          prodDays: '9,706',
-          prodCost: '$3.49M'
+          mins: '18.5 min',
+          people: '116 people',
+          unitCost: '$23.13 + $9.66 RN',
+          sixMoCost: '$3.49M + $1.45M RN',
+          howLine: 'Noisier transcript check (13.0m) + trigger screen (3.0m) + 10% QA (2.5m) = 18.5 min. Never auto-passed.'
         },
         C: {
-          m: '13.60',
-          aLead: '0.00',
-          symbolicM: 'm = 8.10m (audio transcript flow) + 3.00m trigger screen + 0.10(25m QA)',
-          pluggedM: '8.10m Dual-ASR flow + 3.00m trigger screen + 2.50m QA = 13.60m (identical to B)',
-          auditNote: 'NEVER auto-passed even in Scenario C — clinical safety stays 100% human-screened',
-          hcExact: '85.0',
-          hcRounded: '85',
-          hcCalc: '2,250.0 att/d × 13.60m = 30,600 prod min/d ÷ 360',
-          unitCost: '$17.00',
-          unitCalc: '(13.60m ÷ 0.80 yield) × $1.00/min = $17.00/accepted (Tier 1)',
-          unitExtra: '+$9.66/accepted Tier 2 RN = $26.66/accepted (unchanged vs B)',
-          schedFormula: '1.5% A (215d) + 13.5% B (956d) + 85% C (6,021d)',
-          prodDays: '7,192',
-          prodCost: '$2.59M'
+          mins: '13.6 min',
+          people: '85 people',
+          unitCost: '$17.00 + $9.66 RN',
+          sixMoCost: '$2.59M + $1.45M RN',
+          howLine: 'Unchanged from Model-First (13.6 min + 24 nurses): clinical safety is never auto-passed.'
         }
       }
     }
   };
 
-  const SCENARIO_META = {
-    A: {
-      key: 'A',
-      pillLabel: 'A · All-Human',
-      fullTitle: 'Scenario A · All-Human Baseline',
-      totalCost: '$25.2M',
-      peakHC: '675',
-      totalProdDays: '47,095d',
-      totalProdDollars: '$16.95M',
-      scheduleRule: '100% of 1,000,000 accepted items run at All-Human manual rates.'
-    },
-    B: {
-      key: 'B',
-      pillLabel: 'B · Model-First Plan',
-      fullTitle: 'Scenario B · Model-First Plan (Recommended)',
-      totalCost: '$13.3M',
-      peakHC: '300',
-      totalProdDays: '20,447d',
-      totalProdDollars: '$7.36M',
-      scheduleRule: 'Pre-Week-6 gate 1.5% (15K items) run at A rates; remaining 98.5% (985K items) run at B rates.'
-    },
-    Bp: {
-      key: 'Bp',
-      pillLabel: 'Bp · Pessimistic',
-      fullTitle: 'Scenario Bp · Model-First Pessimistic Downside',
-      totalCost: '$17.2M',
-      peakHC: '~420',
-      totalProdDays: '28,696d',
-      totalProdDollars: '$10.33M',
-      scheduleRule: 'Pre-Week-6 gate 1.5% (15K items) run at A rates; remaining 98.5% (985K items) run at Bp rates.'
-    },
-    C: {
-      key: 'C',
-      pillLabel: 'C · +Audio Auto-Pass',
-      fullTitle: 'Scenario C · +50% Audio Auto-Pass (Deferred)',
-      totalCost: '$11.7M',
-      peakHC: '235',
-      totalProdDays: '16,031d',
-      totalProdDollars: '$5.77M',
-      scheduleRule: '1.5% at A (pre-Wk 6) + 13.5% at B (Month 2) + 85.0% at C (Months 3–6); Clinical never auto-passed.'
-    }
+  const PLANS = {
+    A: { key: 'A', label: 'All-Human ($25.2M)' },
+    B: { key: 'B', label: 'Model-First ($13.3M)' },
+    Bp: { key: 'Bp', label: 'Pessimistic ($17.2M)' },
+    C: { key: 'C', label: '+Audio Auto-Pass ($11.7M)' }
   };
 
   function renderMathTab() {
@@ -298,308 +136,306 @@
     if (!root) return;
 
     let activeSeg = 'text';
-    let activeScen = 'B';
+    let activePlan = 'B';
 
     root.innerHTML = `
       <!-- =========================================================
-           SECTION A: THE UNIFYING PHYSICAL LAW
+           FIGURE 1: ONE CURRENCY — PRODUCTIVE MINUTES
       ========================================================== -->
-      <div class="glass-panel p-5 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="space-y-1 max-w-3xl">
-            <h2 class="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--primary)] shrink-0" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <polyline points="12 7 12 12 15.5 14"></polyline>
-              </svg>
-              <span>The Unifying Physical Law: Everything Is Human Minutes</span>
-            </h2>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-              Every headcount and labor-dollar figure in the entire blueprint is a single physical quantity—<strong class="text-[var(--foreground)]">Total Productive Human Minutes</strong>—passed through two fixed conversion filters.
-            </p>
+      <div class="glass-panel p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--foreground)]">One Currency: Productive Minutes</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Every headcount and dollar number comes from two simple conversions.</p>
           </div>
-          <span class="glass-pill rounded-full px-3.5 py-1.5 text-xs font-semibold mono-num text-[var(--primary)]">
-            <strong class="text-sm font-extrabold">1 Prod Min = $1.00</strong> @ 1.5× Markup
+          <span class="glass-pill rounded-full px-3.5 py-1 text-xs font-bold mono-num text-[var(--primary)]">
+            1 Productive Min = $1.00
           </span>
         </div>
 
-        <!-- Two Fixed Conversion Filters -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="glass-subtle p-4 space-y-2.5">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-sm font-bold text-[var(--foreground)]">Filter 1 · Shift Capacity → People</h3>
-              <span class="text-xl font-extrabold mono-num text-[var(--primary)]">360 min/d</span>
-            </div>
-            <div class="mono-num text-xs sm:text-sm font-semibold text-[var(--foreground)] pt-2 border-t border-[var(--border-hairline)]">
-              8 paid hrs × 60 min × 75% util = 360 productive min / reviewer-day
-            </div>
-            <div class="mono-num text-xs font-semibold text-[var(--link)]">
-              Headcount = Daily Productive Minutes ÷ 360
-            </div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              The remaining 25% (<span class="mono-num">120 min/day</span>) absorbs daily calibration huddles, rubric updates, breaks, and task-queue switching.
-            </p>
-          </div>
+        <div class="glass-subtle p-3">
+          <svg viewBox="0 0 880 185" class="w-full h-auto block" role="img" aria-label="Visual conversion from an 8-hour shift to 360 productive minutes and $1.00 per productive minute">
+            <!-- Left: Shift Capacity -->
+            <text x="16" y="24" font-size="14" font-weight="700" fill="var(--foreground)">1. An 8-Hour Paid Day = 480 Minutes</text>
 
-          <div class="glass-subtle p-4 space-y-2.5" style="border-color: var(--primary);">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-sm font-bold text-[var(--primary)]">Filter 2 · Bill-Rate Cancelation → Dollars</h3>
-              <span class="text-xl font-extrabold mono-num text-[var(--success)]">$1.00 / min</span>
-            </div>
-            <div class="mono-num text-xs sm:text-sm font-semibold text-[var(--foreground)] pt-2 border-t border-[var(--border-hairline)]">
-              $30/h pay × 1.5 markup = $45/h billed = $360 / paid day ($0.75 / paid min)
-            </div>
-            <div class="mono-num text-xs font-semibold text-[var(--success)]">
-              $360/day ÷ 360 prod min/day = $1.00 / productive min (or $(markup ÷ 1.50))
-            </div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Dividing <span class="mono-num">$0.75/paid min</span> by <span class="mono-num">0.75</span> utilization cancels both <span class="mono-num">0.75</span> terms identically—so productive minutes equal dollars one-for-one at base markup.
-            </p>
+            <rect x="16" y="36" width="303" height="44" rx="8" fill="var(--primary)" />
+            <text x="167" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">6 hrs Productive Work (360 min)</text>
+            <text x="167" y="72" text-anchor="middle" font-size="13" fill="var(--primary-foreground)" opacity="0.9">75% of paid shift</text>
+
+            <rect x="323" y="36" width="99" height="44" rx="8" fill="var(--glass-surface-strong)" stroke="var(--border-hairline)" stroke-width="1.5" />
+            <text x="372" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted-foreground)">2 hrs (120m)</text>
+            <text x="372" y="72" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">Breaks &amp; QA</text>
+
+            <line x1="219" y1="84" x2="219" y2="110" stroke="var(--primary)" stroke-width="2" />
+            <polygon points="214,106 224,106 219,114" fill="var(--primary)" />
+
+            <rect x="16" y="118" width="406" height="54" rx="12" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="219" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="var(--primary)">Divide Minutes by 360 = People Needed</text>
+            <text x="219" y="161" text-anchor="middle" font-size="13" fill="var(--foreground)">Each reviewer delivers 360 productive min / day</text>
+
+            <!-- Center Divider -->
+            <line x1="440" y1="12" x2="440" y2="173" stroke="var(--border-hairline)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+            <!-- Right: Dollar Cancelation -->
+            <text x="458" y="24" font-size="14" font-weight="700" fill="var(--foreground)">2. A Paid Day's Bill = $360</text>
+
+            <rect x="458" y="36" width="188" height="44" rx="8" fill="var(--chart-1-soft)" stroke="var(--chart-1)" stroke-width="1.5" />
+            <text x="552" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--chart-1)">$30/hr Pay × 1.5 Markup</text>
+            <text x="552" y="72" text-anchor="middle" font-size="13" fill="var(--foreground)">= $45/hr partner rate</text>
+
+            <text x="658" y="63" text-anchor="middle" font-size="15" font-weight="800" fill="var(--muted-foreground)">→</text>
+
+            <rect x="670" y="36" width="194" height="44" rx="8" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.5" />
+            <text x="767" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--success)">$45/hr × 8 Paid Hrs</text>
+            <text x="767" y="72" text-anchor="middle" font-size="13" fill="var(--foreground)">= $360 billed / day</text>
+
+            <line x1="661" y1="84" x2="661" y2="110" stroke="var(--success)" stroke-width="2" />
+            <polygon points="656,106 666,106 661,114" fill="var(--success)" />
+
+            <rect x="458" y="118" width="406" height="54" rx="12" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.5" />
+            <text x="661" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="var(--success)">$360 ÷ 360 Min = $1.00 / Productive Min</text>
+            <text x="661" y="161" text-anchor="middle" font-size="13" fill="var(--foreground)">Both 0.75 factors cancel out completely</text>
+          </svg>
+        </div>
+
+        <!-- Compact 4-Pill Rate Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-xs mono-num">
+          <div class="glass-pill rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <span class="font-sans font-semibold text-[var(--foreground)]">Reviewer</span>
+            <span class="font-bold text-[var(--primary)]">$45/hr · $1.00/min</span>
+          </div>
+          <div class="glass-pill rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <span class="font-sans font-semibold text-[var(--foreground)]">Lead / QA</span>
+            <span class="font-bold text-[var(--link)]">$52.50/hr · $1.17/min</span>
+          </div>
+          <div class="glass-pill rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <span class="font-sans font-semibold text-[var(--foreground)]">Direct-Hire Nurse</span>
+            <span class="font-bold text-[var(--success)]">$85.20/hr ($682/d)</span>
+          </div>
+          <div class="glass-pill rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <span class="font-sans font-semibold text-[var(--foreground)]">On-Call MD</span>
+            <span class="font-bold text-[var(--warning)]">~$150/hr (MDs +$2.2M)</span>
           </div>
         </div>
 
-        <!-- 4 Labor Tiers Under the Same 360-Min Filter -->
-        <div class="glass-subtle grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] text-xs">
-          <div class="p-3.5 space-y-1">
-            <div class="font-bold text-[var(--foreground)]">Tier-1 Partner Reviewer</div>
-            <div class="mono-num font-semibold text-[var(--primary)]">$1.000 / prod min</div>
-            <div class="mono-num text-[var(--muted-foreground)]">$30/h × 1.5 = $45.00/h = $360.00/day</div>
+        <!-- Two Ultra-Short Lists -->
+        <div class="pt-3 border-t border-[var(--border-hairline)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="space-y-1">
+            <div class="font-bold text-[var(--foreground)]">Assumed Constants</div>
+            <div class="text-[var(--muted-foreground)] flex flex-wrap gap-x-4 gap-y-1 mono-num">
+              <span>• 8h shift, 75% productive</span>
+              <span>• $30 / $35 / $60 base pay</span>
+              <span>• 1.5× partner markup</span>
+              <span>• 125 work days (25 wks)</span>
+            </div>
           </div>
-          <div class="p-3.5 space-y-1">
-            <div class="font-bold text-[var(--foreground)]">Lead / QA / Auto-Pass Auditor</div>
-            <div class="mono-num font-semibold text-[var(--link)]">$1.167 / prod min</div>
-            <div class="mono-num text-[var(--muted-foreground)]">$35/h × 1.5 = $52.50/h = $420.00/day</div>
-          </div>
-          <div class="p-3.5 space-y-1">
-            <div class="font-bold text-[var(--foreground)]">Direct-Hire W-2 Nurse (RN)</div>
-            <div class="mono-num font-semibold text-[var(--success)]">$1.893 / prod min</div>
-            <div class="mono-num text-[var(--muted-foreground)]">$60/h × 1.42 BLS ECEC = $85.20/h = $681.60/d</div>
-          </div>
-          <div class="p-3.5 space-y-1">
-            <div class="font-bold text-[var(--foreground)]">On-Call Physician (MD)</div>
-            <div class="mono-num font-semibold text-[var(--warning)]">~$150/h contract</div>
-            <div class="mono-num text-[var(--muted-foreground)]">MD Tier 2 (~$213/h loaded) would add +$2.2M</div>
-          </div>
-        </div>
-
-        <!-- 2-Column Split: Fixed Planning Constants vs Pilot-Measured Unknowns -->
-        <div class="pt-4 border-t border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
-          <div class="space-y-2">
-            <h3 class="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--primary)] shrink-0" aria-hidden="true">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-              <span>Fixed Planning Constants (Structural Inputs)</span>
-            </h3>
-            <ul class="space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
-              <li>• <strong class="text-[var(--foreground)] mono-num">8h paid shift · 75% utilization:</strong> <span class="mono-num">360</span> productive min / person-day across every hourly &amp; W-2 role.</li>
-              <li>• <strong class="text-[var(--foreground)] mono-num">$30 / $35 / $60 base pay:</strong> Tier-1 reviewer / Lead &amp; QA / Direct-hire W-2 Registered Nurse.</li>
-              <li>• <strong class="text-[var(--foreground)] mono-num">1.5× partner markup · 1.42× W-2 load:</strong> Staffing-partner overhead vs BLS ECEC employer benefit factor.</li>
-              <li>• <strong class="text-[var(--foreground)] mono-num">125 working days (25 wks × 5d):</strong> <span class="mono-num">1,000,000+</span> accepted items (<span class="mono-num">8,000/d</span> avg; <span class="mono-num">12,000/d</span> steady peak).</li>
-            </ul>
-          </div>
-
-          <div class="lg:border-l lg:border-[var(--border-hairline)] lg:pl-5 space-y-2">
-            <h3 class="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--warning)] shrink-0" aria-hidden="true">
-                <path d="M10 2v7.31l-4.89 8.15A2 2 0 0 0 6.83 20.5h10.34a2 2 0 0 0 1.72-3.04L14 9.31V2"></path>
-                <path d="M8.5 2h7"></path>
-                <path d="M7 16h10"></path>
-              </svg>
-              <span>Pilot-Measured Unknowns (Measured in Weeks 1–4 Dual-Run)</span>
-            </h3>
-            <ul class="space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
-              <li>• <strong class="text-[var(--foreground)]">Auto-pass % &amp; gold error rate:</strong> Share of Text tasks clearing Research's locked held-out gold bar (<span class="mono-num">60%</span> base vs <span class="mono-num">40%</span> downside).</li>
-              <li>• <strong class="text-[var(--foreground)]">Human min / item:</strong> True dialogue read time &amp; audio listen-and-edit ratio (<span class="mono-num">R = 4</span> base vs <span class="mono-num">2.4–7</span> range).</li>
-              <li>• <strong class="text-[var(--foreground)]">Clinical flag %:</strong> Share of clinical calls escalated by Tier-1 trigger screen to RNs (<span class="mono-num">30%</span> base vs <span class="mono-num">60%</span> stress test).</li>
-              <li>• <strong class="text-[var(--foreground)]">First-pass yield % (Y):</strong> Share of attempts accepted without rework (<span class="mono-num">90%</span> Text · <span class="mono-num">85%</span> Audio · <span class="mono-num">80%</span> Clinical).</li>
-            </ul>
+          <div class="md:border-l md:border-[var(--border-hairline)] md:pl-4 space-y-1">
+            <div class="font-bold text-[var(--foreground)]">Measured in 4-Wk Pilot</div>
+            <div class="text-[var(--muted-foreground)] flex flex-wrap gap-x-4 gap-y-1">
+              <span>• Text auto-pass share</span>
+              <span>• Gold error per task</span>
+              <span>• Audio 4× listen ratio</span>
+              <span>• Clinical flag &amp; rework %</span>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- =========================================================
-           SECTION B: INTERACTIVE 6-STEP ALGEBRAIC TRACE EXPLORER
-      ========================================================== -->
-      <div class="glass-panel p-5 sm:p-6 space-y-5">
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-1">
-              <h2 class="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--primary)] shrink-0" aria-hidden="true">
-                  <polyline points="4 17 10 11 4 5"></polyline>
-                  <line x1="12" y1="19" x2="20" y2="19"></line>
-                </svg>
-                <span>Interactive 6-Step Algebraic Trace Explorer</span>
-              </h2>
-              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-                Select any work stream and operating design to trace the exact symbolic equation and plugged-in arithmetic from raw volume to 6-month cost.
-              </p>
-            </div>
-            <div id="math-trace-active-badge" class="glass-pill rounded-full px-3 py-1.5 text-xs font-semibold mono-num text-[var(--foreground)]"></div>
-          </div>
-
-          <!-- Dual Interactive Pill Bars -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-1">
-            <div class="lg:col-span-5 space-y-1.5">
-              <div class="text-xs font-semibold text-[var(--muted-foreground)]">1. Work Stream Segment</div>
-              <div class="flex flex-wrap gap-1.5" role="group" aria-label="Select work stream segment">
-                ${Object.values(TRACE_SEGMENTS).map((seg) => `
-                  <button type="button" data-math-seg="${seg.key}" class="math-seg-pill smooth-ctrl px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer min-h-[38px] num-tabular">
-                    ${seg.pillLabel}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 space-y-1.5">
-              <div class="text-xs font-semibold text-[var(--muted-foreground)]">2. Operating Design Scenario</div>
-              <div class="flex flex-wrap gap-1.5" role="group" aria-label="Select operating design scenario">
-                ${Object.values(SCENARIO_META).map((sc) => `
-                  <button type="button" data-math-scen="${sc.key}" class="math-scen-pill smooth-ctrl px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer min-h-[38px] num-tabular">
-                    ${sc.pillLabel}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6-Step Algebraic Chain Card Grid -->
-        <div id="math-trace-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 text-xs"></div>
-      </div>
-
-      <!-- =========================================================
-           SECTION C: COMPLETE SCENARIO × SEGMENT FORMULA & HEADCOUNT MATRIX
+           FIGURE 2: WHERE THE MINUTES DROP IN HALF
       ========================================================== -->
       <div class="glass-panel p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div class="space-y-1">
-            <h2 class="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--primary)] shrink-0" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="3" y1="15" x2="21" y2="15"></line>
-                <line x1="9" y1="3" x2="9" y2="21"></line>
-              </svg>
-              <span>Complete Scenario × Segment Formula &amp; Headcount Matrix</span>
-            </h2>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-              Side-by-side minute equations (<span class="mono-num">m</span>), rework-adjusted peak producers, overhead roles, and rounded peak headcount across all four designs.
-            </p>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--foreground)]">Where the Minutes Drop in Half</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Human minutes per attempt before and after model pre-screening.</p>
           </div>
-          <span class="text-xs text-[var(--muted-foreground)] num-tabular">Click any segment cell to load its 6-step trace above</span>
+          <span class="text-xs font-semibold mono-num text-[var(--success)]">565 → 241 peak reviewers (-57%)</span>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[760px]">
+        <div class="glass-subtle p-3">
+          <svg viewBox="0 0 880 250" class="w-full h-auto block" role="img" aria-label="Paired horizontal stacked bars comparing All-Human vs Model-First minutes per attempt across Text, Audio, and Clinical">
+            <!-- Legend -->
+            <rect x="172" y="10" width="11" height="11" rx="2.5" fill="var(--chart-4)" />
+            <text x="188" y="20" font-size="13" fill="var(--muted-foreground)">All-Human work</text>
+
+            <rect x="312" y="10" width="11" height="11" rx="2.5" fill="var(--primary)" />
+            <text x="328" y="20" font-size="13" fill="var(--muted-foreground)">Model-First check</text>
+
+            <rect x="468" y="10" width="11" height="11" rx="2.5" fill="var(--chart-1)" />
+            <text x="484" y="20" font-size="13" fill="var(--muted-foreground)">Full listen / trigger screen</text>
+
+            <rect x="670" y="10" width="11" height="11" rx="2.5" fill="var(--warning)" />
+            <text x="686" y="20" font-size="13" fill="var(--muted-foreground)">10% Blind QA</text>
+
+            <!-- Group 1: Text (18px per min) -->
+            <text x="14" y="58" font-size="14" font-weight="700" fill="var(--foreground)">Text (55%)</text>
+            <text x="14" y="76" font-size="13" fill="var(--muted-foreground)">6,600 / day</text>
+
+            <rect x="172" y="40" width="108" height="20" rx="4" fill="var(--chart-4)" />
+            <rect x="281" y="40" width="11" height="20" rx="3" fill="var(--warning)" />
+            <text x="300" y="55" font-size="13" font-weight="600" fill="var(--muted-foreground)">6.6 min (134 people) · 6.0m read + 0.6m QA</text>
+
+            <rect x="172" y="66" width="22" height="20" rx="4" fill="var(--primary)" />
+            <rect x="195" y="66" width="11" height="20" rx="3" fill="var(--warning)" />
+            <text x="214" y="81" font-size="13" font-weight="700" fill="var(--primary)">1.8 min (37 people, -73%)</text>
+            <text x="405" y="81" font-size="13" fill="var(--muted-foreground)">60% auto-pass (0m) + 1.2m unsure + 0.6m QA</text>
+
+            <line x1="14" y1="100" x2="866" y2="100" stroke="var(--border-hairline)" stroke-width="1" />
+
+            <!-- Group 2: Audio -->
+            <text x="14" y="130" font-size="14" font-weight="700" fill="var(--foreground)">Audio (30%)</text>
+            <text x="14" y="148" font-size="13" fill="var(--muted-foreground)">3,600 / day</text>
+
+            <rect x="172" y="112" width="360" height="20" rx="4" fill="var(--chart-4)" />
+            <text x="352" y="127" text-anchor="middle" font-size="13" font-weight="600" fill="var(--primary-foreground)">20.0m full 5-min call @ 4×</text>
+            <rect x="533" y="112" width="36" height="20" rx="3" fill="var(--warning)" />
+            <text x="578" y="127" font-size="13" font-weight="600" fill="var(--muted-foreground)">22.0 min (259 people)</text>
+
+            <rect x="172" y="138" width="92" height="20" rx="4" fill="var(--primary)" />
+            <text x="218" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">5.1m</text>
+            <rect x="265" y="138" width="54" height="20" rx="3" fill="var(--chart-1)" />
+            <text x="292" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">3.0m</text>
+            <rect x="320" y="138" width="36" height="20" rx="3" fill="var(--warning)" />
+            <text x="366" y="153" font-size="13" font-weight="700" fill="var(--primary)">10.1 min (119 people, -54%)</text>
+            <text x="566" y="153" font-size="13" fill="var(--muted-foreground)">20% diffs + meds + 15% full</text>
+
+            <line x1="14" y1="172" x2="866" y2="172" stroke="var(--border-hairline)" stroke-width="1" />
+
+            <!-- Group 3: Clinical -->
+            <text x="14" y="202" font-size="14" font-weight="700" fill="var(--foreground)">Clinical (15%)</text>
+            <text x="14" y="220" font-size="13" font-weight="600" fill="var(--error)">Never auto-pass</text>
+
+            <rect x="172" y="184" width="360" height="20" rx="4" fill="var(--chart-4)" />
+            <text x="352" y="199" text-anchor="middle" font-size="13" font-weight="600" fill="var(--primary-foreground)">20.0m transcript</text>
+            <rect x="533" y="184" width="90" height="20" rx="3" fill="var(--chart-2)" />
+            <text x="578" y="199" text-anchor="middle" font-size="13" font-weight="600" fill="var(--primary-foreground)">5.0m</text>
+            <rect x="624" y="184" width="45" height="20" rx="3" fill="var(--warning)" />
+            <text x="678" y="199" font-size="13" font-weight="600" fill="var(--muted-foreground)">27.5 min (172 people)</text>
+
+            <rect x="172" y="210" width="146" height="20" rx="4" fill="var(--primary)" />
+            <text x="245" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">8.1m transcript</text>
+            <rect x="319" y="210" width="54" height="20" rx="3" fill="var(--chart-1)" />
+            <text x="346" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">3.0m</text>
+            <rect x="374" y="210" width="45" height="20" rx="3" fill="var(--warning)" />
+            <text x="428" y="225" font-size="13" font-weight="700" fill="var(--primary)">13.6 min (85 people, -51%)</text>
+            <text x="620" y="225" font-size="13" fill="var(--muted-foreground)">+3m trigger screen + 24 RNs</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           FIGURE 3: INTERACTIVE VISUAL 5-STEP EQUATION STRIP
+      ========================================================== -->
+      <div class="glass-panel p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--foreground)]">Interactive 5-Step Staffing &amp; Unit-Cost Calculator</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Click any work type or plan to see the exact arithmetic.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Work type">
+              ${Object.values(SEGMENTS).map((s) => `
+                <button type="button" data-mseg="${s.key}" class="mseg-pill smooth-ctrl px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer min-h-[38px] num-tabular">
+                  ${s.pillLabel}
+                </button>
+              `).join('')}
+            </div>
+            <span class="hidden sm:inline text-[var(--border-hairline)]">|</span>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Operating plan">
+              ${Object.values(PLANS).map((p) => `
+                <button type="button" data-mplan="${p.key}" class="mplan-pill smooth-ctrl px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer min-h-[38px] num-tabular">
+                  ${p.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Block Horizontal Visual Equation -->
+        <div class="flex flex-col xl:flex-row items-stretch xl:items-center gap-2 text-xs">
+          <div class="glass-subtle p-3.5 flex-1 space-y-0.5">
+            <div class="text-[var(--muted-foreground)]">Accepted target</div>
+            <div id="meq-acc" class="text-xl font-extrabold mono-num text-[var(--foreground)]">6,600 / day</div>
+            <div id="meq-acc-sub" class="mono-num text-[var(--muted-foreground)]">550K in 6 mo</div>
+          </div>
+
+          <div class="flex items-center justify-center text-base font-extrabold mono-num text-[var(--muted-foreground)] px-1">÷</div>
+
+          <div class="glass-subtle p-3.5 flex-1 space-y-0.5">
+            <div class="text-[var(--muted-foreground)]">Pass 1st time</div>
+            <div id="meq-yield" class="text-xl font-extrabold mono-num text-[var(--foreground)]">90%</div>
+            <div id="meq-yield-sub" class="mono-num text-[var(--muted-foreground)]">10% redone</div>
+          </div>
+
+          <div class="flex items-center justify-center text-base font-extrabold mono-num text-[var(--muted-foreground)] px-1">=</div>
+
+          <div class="glass-subtle p-3.5 flex-1 space-y-0.5">
+            <div class="text-[var(--muted-foreground)]">Total attempts</div>
+            <div id="meq-att" class="text-xl font-extrabold mono-num text-[var(--foreground)]">7,333 / day</div>
+            <div id="meq-att-sub" class="mono-num text-[var(--muted-foreground)]">611K attempts</div>
+          </div>
+
+          <div class="flex items-center justify-center text-base font-extrabold mono-num text-[var(--muted-foreground)] px-1">×</div>
+
+          <div class="glass-subtle p-3.5 flex-1 space-y-0.5">
+            <div class="text-[var(--muted-foreground)]">Human time each</div>
+            <div id="meq-min" class="text-xl font-extrabold mono-num text-[var(--primary)]">1.8 min</div>
+            <div class="mono-num text-[var(--muted-foreground)]">÷ 360 min / day</div>
+          </div>
+
+          <div class="flex items-center justify-center text-base font-extrabold mono-num text-[var(--primary)] px-1">=</div>
+
+          <div class="glass-subtle p-3.5 flex-[1.2] space-y-0.5" style="border-color: var(--primary);">
+            <div class="font-semibold text-[var(--primary)]">Peak reviewers</div>
+            <div id="meq-hc" class="text-xl sm:text-2xl font-extrabold mono-num text-[var(--primary)]">37 people</div>
+            <div id="meq-cost" class="mono-num font-semibold text-[var(--foreground)]">$2.00 / item · $1.14M</div>
+          </div>
+        </div>
+
+        <div id="meq-how" class="text-xs text-[var(--muted-foreground)] px-1"></div>
+
+        <!-- Compact Clickable 4-Plan Comparison Table -->
+        <div class="pt-3 border-t border-[var(--border-hairline)] overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[640px]">
             <thead>
               <tr class="border-b border-[var(--border-hairline)] text-left text-[var(--muted-foreground)]">
-                <th class="py-2.5 pr-3 font-semibold w-[22%]">Segment / Role Layer</th>
-                <th class="py-2.5 px-3 font-semibold w-[19.5%]">A · All-Human</th>
-                <th class="py-2.5 px-3 font-bold text-[var(--primary)] w-[19.5%]">B · Model-First Plan</th>
-                <th class="py-2.5 px-3 font-semibold text-[var(--warning)] w-[19.5%]">Bp · Pessimistic</th>
-                <th class="py-2.5 pl-3 font-semibold w-[19.5%]">C · +Audio Auto-Pass</th>
+                <th class="py-2 pr-3 font-semibold">Work Stream</th>
+                <th class="py-2 px-3 font-semibold">All-Human</th>
+                <th class="py-2 px-3 font-bold text-[var(--primary)]">Model-First (Plan)</th>
+                <th class="py-2 px-3 font-semibold text-[var(--warning)]">Pessimistic</th>
+                <th class="py-2 pl-3 font-semibold">+Audio Auto-Pass</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[var(--border-hairline)] align-top">
+            <tbody class="divide-y divide-[var(--border-hairline)] mono-num">
               <tr class="hover:bg-[var(--primary-soft)] smooth-ctrl">
-                <td class="py-3 pr-3">
-                  <div class="font-bold text-[var(--foreground)]">Text · 55%</div>
-                  <div class="mono-num text-[var(--muted-foreground)]">6,600 acc/d · Y=90% → 7,333 att/d</div>
-                </td>
-                <td class="py-3 px-3 cursor-pointer" data-jump-trace="text:A">
-                  <div class="mono-num font-bold text-[var(--foreground)]">6.60m · 134 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">6.0 × 1.10 QA · $7.33/acc</div>
-                </td>
-                <td class="py-3 px-3 cursor-pointer" data-jump-trace="text:B">
-                  <div class="mono-num font-bold text-[var(--primary)]">1.80m · 37 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">0.6(0)+0.4(3m)+0.1(6m) · $2.00/acc</div>
-                  <div class="mono-num text-[var(--link)]">+0.135 lead-m audit</div>
-                </td>
-                <td class="py-3 px-3 cursor-pointer" data-jump-trace="text:Bp">
-                  <div class="mono-num font-bold text-[var(--warning)]">2.40m · 49 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">0.4(0)+0.6(3m)+0.1(6m) · $2.67/acc</div>
-                  <div class="mono-num text-[var(--muted-foreground)]">+0.090 lead-m audit</div>
-                </td>
-                <td class="py-3 pl-3 cursor-pointer" data-jump-trace="text:C">
-                  <div class="mono-num font-bold text-[var(--foreground)]">1.05m · 21 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">0.75(0)+0.25(3m)+0.05(6m) · $1.17</div>
-                  <div class="mono-num text-[var(--muted-foreground)]">+0.1125 lead-m audit</div>
-                </td>
+                <td class="py-2.5 pr-3 font-sans font-bold text-[var(--foreground)]">Text (55%)</td>
+                <td class="py-2.5 px-3 cursor-pointer" data-jump-eq="text:A">6.6m · 134 · $7.33</td>
+                <td class="py-2.5 px-3 cursor-pointer font-bold text-[var(--primary)]" data-jump-eq="text:B">1.8m · 37 · $2.00</td>
+                <td class="py-2.5 px-3 cursor-pointer text-[var(--warning)]" data-jump-eq="text:Bp">2.4m · 49 · $2.67</td>
+                <td class="py-2.5 pl-3 cursor-pointer" data-jump-eq="text:C">1.05m · 21 · $1.17</td>
               </tr>
-
               <tr class="hover:bg-[var(--primary-soft)] smooth-ctrl">
-                <td class="py-3 pr-3">
-                  <div class="font-bold text-[var(--foreground)]">Audio · 30%</div>
-                  <div class="mono-num text-[var(--muted-foreground)]">3,600 acc/d · Y=85% → 4,235 att/d</div>
-                </td>
-                <td class="py-3 px-3 cursor-pointer" data-jump-trace="audio:A">
-                  <div class="mono-num font-bold text-[var(--foreground)]">22.00m · 259 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">20.0 × 1.10 QA · $25.88/acc</div>
-                </td>
-                <td class="py-3 px-3 cursor-pointer" data-jump-trace="audio:B">
-                  <div class="mono-num font-bold text-[var(--primary)]">10.10m · 119 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">0.85(6m)+0.15(20m)+2m QA · $11.88</div>
-                </td>
-                <td class="py-3 px-3 cursor-pointer" data-jump-trace="audio:Bp">
-                  <div class="mono-num font-bold text-[var(--warning)]">15.00m · 176 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">0.70(10m)+0.30(20m)+2m QA · $17.65</div>
-                </td>
-                <td class="py-3 pl-3 cursor-pointer" data-jump-trace="audio:C">
-                  <div class="mono-num font-bold text-[var(--foreground)]">6.10m · 72 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">0.5(0)+0.35(6m)+0.15(20m)+1m QA</div>
-                  <div class="mono-num text-[var(--muted-foreground)]">+0.50 lead-m audit · $7.18/acc</div>
-                </td>
+                <td class="py-2.5 pr-3 font-sans font-bold text-[var(--foreground)]">Audio (30%)</td>
+                <td class="py-2.5 px-3 cursor-pointer" data-jump-eq="audio:A">22.0m · 259 · $25.88</td>
+                <td class="py-2.5 px-3 cursor-pointer font-bold text-[var(--primary)]" data-jump-eq="audio:B">10.1m · 119 · $11.88</td>
+                <td class="py-2.5 px-3 cursor-pointer text-[var(--warning)]" data-jump-eq="audio:Bp">15.0m · 176 · $17.65</td>
+                <td class="py-2.5 pl-3 cursor-pointer" data-jump-eq="audio:C">6.1m · 72 · $7.18</td>
               </tr>
-
               <tr class="hover:bg-[var(--primary-soft)] smooth-ctrl">
-                <td class="py-3 pr-3">
-                  <div class="font-bold text-[var(--foreground)]">Clinical Tier 1 · 15%</div>
-                  <div class="mono-num text-[var(--muted-foreground)]">1,800 acc/d · Y=80% → 2,250 att/d</div>
-                  <div class="font-semibold text-[var(--error)]">Never auto-passed</div>
-                </td>
-                <td class="py-3 px-3 cursor-pointer" data-jump-trace="clinical:A">
-                  <div class="mono-num font-bold text-[var(--foreground)]">27.50m · 172 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">(20m+5m) × 1.10 QA · $34.38/acc</div>
-                </td>
-                <td class="py-3 px-3 cursor-pointer" data-jump-trace="clinical:B">
-                  <div class="mono-num font-bold text-[var(--primary)]">13.60m · 85 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">8.1m + 3.0m screen + 2.5m QA · $17.00</div>
-                </td>
-                <td class="py-3 px-3 cursor-pointer" data-jump-trace="clinical:Bp">
-                  <div class="mono-num font-bold text-[var(--warning)]">18.50m · 116 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">13.0m + 3.0m + 2.5m QA · $23.13</div>
-                </td>
-                <td class="py-3 pl-3 cursor-pointer" data-jump-trace="clinical:C">
-                  <div class="mono-num font-bold text-[var(--foreground)]">13.60m · 85 prod</div>
-                  <div class="mono-num text-[var(--muted-foreground)] mt-0.5">Same as Plan B · $17.00/acc</div>
-                </td>
+                <td class="py-2.5 pr-3 font-sans font-bold text-[var(--foreground)]">Clinical (15%)</td>
+                <td class="py-2.5 px-3 cursor-pointer" data-jump-eq="clinical:A">27.5m · 172 · $34.38</td>
+                <td class="py-2.5 px-3 cursor-pointer font-bold text-[var(--primary)]" data-jump-eq="clinical:B">13.6m · 85 · $17.00</td>
+                <td class="py-2.5 px-3 cursor-pointer text-[var(--warning)]" data-jump-eq="clinical:Bp">18.5m · 116 · $23.13</td>
+                <td class="py-2.5 pl-3 cursor-pointer" data-jump-eq="clinical:C">13.6m · 85 · $17.00</td>
               </tr>
-
-              <tr class="mono-num">
-                <td class="py-2.5 pr-3 font-sans font-semibold text-[var(--foreground)]">Peak Producers Subtotal</td>
-                <td class="py-2.5 px-3 font-semibold text-[var(--foreground)]">565 producers</td>
-                <td class="py-2.5 px-3 font-bold text-[var(--primary)]">241 producers</td>
-                <td class="py-2.5 px-3 font-semibold text-[var(--warning)]">341 producers</td>
-                <td class="py-2.5 pl-3 font-semibold text-[var(--foreground)]">178 producers</td>
-              </tr>
-
-              <tr class="mono-num">
-                <td class="py-2.5 pr-3 font-sans text-[var(--muted-foreground)]">+ Leads, QA &amp; Auto-Pass Audits (~15%) + Tier 2 RNs</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">+85 leads/QA · +24 RNs</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">+39 leads/QA · +24 RNs</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">+53 leads/QA · +24 RNs</td>
-                <td class="py-2.5 pl-3 text-[var(--muted-foreground)]">+35 leads/QA · +24 RNs</td>
-              </tr>
-
-              <tr class="mono-num font-bold border-t-2 border-[var(--border-hairline)]">
-                <td class="py-3 pr-3 font-sans text-[var(--foreground)]">Total Peak Headcount (Plan Rounded)</td>
-                <td class="py-3 px-3 text-[var(--foreground)]">675 peak ($25.2M)</td>
-                <td class="py-3 px-3 text-[var(--primary)]">300 peak ($13.3M)</td>
-                <td class="py-3 px-3 text-[var(--warning)]">~420 peak ($17.2M)</td>
-                <td class="py-3 pl-3 text-[var(--foreground)]">235 peak ($11.7M)</td>
+              <tr class="font-bold border-t-2 border-[var(--border-hairline)]">
+                <td class="py-2.5 pr-3 font-sans text-[var(--foreground)]">Peak Team (+Leads/QA + 24 RNs)</td>
+                <td class="py-2.5 px-3 text-[var(--foreground)]">675 people ($25.2M)</td>
+                <td class="py-2.5 px-3 text-[var(--primary)]">300 people ($13.3M)</td>
+                <td class="py-2.5 px-3 text-[var(--warning)]">~420 people ($17.2M)</td>
+                <td class="py-2.5 pl-3 text-[var(--foreground)]">235 people ($11.7M)</td>
               </tr>
             </tbody>
           </table>
@@ -607,418 +443,272 @@
       </div>
 
       <!-- =========================================================
-           SECTION D: TIER 2 DIRECT-HIRE NURSE (RN) MATH & TIERING SAVINGS
+           FIGURE 4: VISUAL NURSE TIERING FUNNEL SVG (172 -> 24 RNS)
       ========================================================== -->
-      <div class="glass-panel p-5 sm:p-6 space-y-5">
-        <div class="space-y-1">
-          <h2 class="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--success)] shrink-0" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <path d="M9 12h6"></path>
-              <path d="M12 9v6"></path>
-            </svg>
-            <span>Tier 2 Direct-Hire Nurse (RN) Math &amp; Tiering Savings</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
-            Separating transcript cleanup + trigger screening (Tier 1) from clinical judgment (Tier 2) reduces peak nurse staffing from <strong class="mono-num text-[var(--foreground)]">172 RNs</strong> to <strong class="mono-num text-[var(--success)]">24 RNs</strong> on <span class="mono-num">2,250</span> peak clinical attempts/day (<span class="mono-num">1,800 ÷ 0.80</span>).
-          </p>
+      <div class="glass-panel p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--foreground)]">Why We Need 24 Direct-Hire Nurses Instead of 172</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Trained reviewers clean transcripts and flag triggers; nurses focus 100% on clinical judgment.</p>
+          </div>
+          <span class="text-xs font-bold mono-num text-[var(--success)]">Saves $3.2M before any AI</span>
         </div>
 
+        <div class="glass-subtle p-3">
+          <svg viewBox="0 0 880 185" class="w-full h-auto block" role="img" aria-label="Funnel showing 2,250 clinical attempts per day routing to 24 direct-hire nurses instead of 172 untiered nurses">
+            <!-- Left Input Box -->
+            <rect x="12" y="42" width="176" height="100" rx="12" fill="var(--glass-surface-strong)" stroke="var(--border-hairline)" stroke-width="1.5" />
+            <text x="100" y="72" text-anchor="middle" font-size="17" font-weight="800" fill="var(--foreground)">2,250 / day</text>
+            <text x="100" y="93" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Clinical attempts</text>
+            <text x="100" y="112" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">1,800 ÷ 80% yield</text>
+            <text x="100" y="130" text-anchor="middle" font-size="13" font-weight="600" fill="var(--primary)">Tier 1 flags triggers</text>
+
+            <!-- Split Curves -->
+            <path d="M 188 72 C 212 72, 212 36, 236 36" fill="none" stroke="var(--warning)" stroke-width="2" />
+            <path d="M 188 92 L 236 92" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <path d="M 188 112 C 212 112, 212 148, 236 148" fill="none" stroke="var(--chart-1)" stroke-width="2" stroke-dasharray="4 3" />
+
+            <!-- Middle 3 Tier-2 Streams -->
+            <rect x="236" y="12" width="340" height="48" rx="10" fill="var(--warning-soft)" stroke="var(--warning)" stroke-width="1.5" />
+            <text x="250" y="33" font-size="13" font-weight="700" fill="var(--foreground)">30% Flagged (675/day)</text>
+            <text x="250" y="51" font-size="13" fill="var(--muted-foreground)">9 min nurse review (40/day)</text>
+            <text x="562" y="41" text-anchor="end" font-size="15" font-weight="800" fill="var(--warning)">16.9 RNs</text>
+
+            <rect x="236" y="68" width="340" height="48" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="250" y="89" font-size="13" font-weight="700" fill="var(--foreground)">10% Unflagged Audit (158/d)</text>
+            <text x="250" y="107" font-size="13" fill="var(--muted-foreground)">6 min safety check (60/day)</text>
+            <text x="562" y="97" text-anchor="end" font-size="15" font-weight="800" fill="var(--primary)">2.6 RNs</text>
+
+            <rect x="236" y="124" width="340" height="48" rx="10" fill="var(--chart-1-soft)" stroke="var(--chart-1)" stroke-width="1.5" />
+            <text x="250" y="145" font-size="13" font-weight="700" fill="var(--foreground)">Guidelines &amp; Tie-Breakers</text>
+            <text x="250" y="163" font-size="13" fill="var(--muted-foreground)">Fixed clinical core team</text>
+            <text x="562" y="153" text-anchor="end" font-size="15" font-weight="800" fill="var(--chart-1)">+4.0 RNs</text>
+
+            <!-- Merge Curves -->
+            <path d="M 576 36 C 596 36, 596 54, 616 54" fill="none" stroke="var(--success)" stroke-width="2" />
+            <path d="M 576 92 C 596 92, 596 64, 616 64" fill="none" stroke="var(--success)" stroke-width="2" />
+            <path d="M 576 148 C 596 148, 596 74, 616 74" fill="none" stroke="var(--success)" stroke-width="2" />
+
+            <!-- Right Outcome vs Untiered -->
+            <rect x="616" y="12" width="252" height="96" rx="12" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.75" />
+            <text x="742" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="var(--success)">24 Direct-Hire RNs</text>
+            <text x="742" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">23.5 exact · $1.45M ($9.66/item)</text>
+            <text x="742" y="81" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">At 60% flag rate: 39 RNs</text>
+            <text x="742" y="99" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">$7.39 variable + $2.27 fixed</text>
+
+            <rect x="616" y="118" width="252" height="54" rx="10" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="742" y="141" text-anchor="middle" font-size="14" font-weight="800" fill="var(--error)">vs 172 RNs Untiered</text>
+            <text x="742" y="161" text-anchor="middle" font-size="13" fill="var(--foreground)">Cuts clinical labor $9.8M → $6.6M</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           FIGURE 5: COST BRIDGE WATERFALL ($25.2M -> $13.3M) & 2-BAR CHECK
+      ========================================================== -->
+      <div class="glass-panel p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--foreground)]">6-Month Cost Bridge: $25.2M → $13.3M (-47%)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Spending $0.8M on engineering, APIs, and the 4-week pilot saves $12.7M in labor.</p>
+          </div>
+          <span class="glass-pill rounded-full px-3.5 py-1 text-xs font-bold mono-num text-[var(--success)]">
+            Net Savings: -$11.9M
+          </span>
+        </div>
+
+        <!-- SVG Waterfall Chart (y($0M)=186, 5.8px per $1M) -->
+        <div class="glass-subtle p-3">
+          <svg viewBox="0 0 880 230" class="w-full h-auto block" role="img" aria-label="Waterfall chart showing $25.2M All-Human stepping down to $13.3M Model-First">
+            <!-- Gridlines -->
+            <line x1="58" y1="186" x2="858" y2="186" stroke="var(--border-hairline)" stroke-width="1.5" />
+            <line x1="58" y1="128" x2="858" y2="128" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+            <line x1="58" y1="70" x2="858" y2="70" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+
+            <text x="48" y="190" text-anchor="end" font-size="13" fill="var(--muted-foreground)">$0M</text>
+            <text x="48" y="132" text-anchor="end" font-size="13" fill="var(--muted-foreground)">$10M</text>
+            <text x="48" y="74" text-anchor="end" font-size="13" fill="var(--muted-foreground)">$20M</text>
+
+            <!-- 1. All-Human ($25.22M -> top y=40, h=146) -->
+            <rect x="78" y="40" width="76" height="146" rx="6" fill="var(--chart-4)" />
+            <text x="116" y="31" text-anchor="middle" font-size="14" font-weight="800" fill="var(--foreground)">$25.2M</text>
+            <text x="116" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">All-Human</text>
+
+            <line x1="154" y1="40" x2="190" y2="40" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+
+            <!-- 2. Reviewers (-$9.59M: 25.22 -> 15.63, y=40..95, h=55) -->
+            <rect x="190" y="40" width="76" height="55" rx="6" fill="var(--success)" />
+            <text x="228" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="var(--success)">-$9.6M</text>
+            <text x="228" y="208" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">Reviewers</text>
+
+            <line x1="266" y1="95" x2="302" y2="95" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+
+            <!-- 3. Leads & QA (-$1.59M: 15.63 -> 14.04, y=95..105, h=10) -->
+            <rect x="302" y="95" width="76" height="10" rx="4" fill="var(--success)" />
+            <text x="340" y="86" text-anchor="middle" font-size="13" font-weight="800" fill="var(--success)">-$1.6M</text>
+            <text x="340" y="208" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">Leads &amp; QA</text>
+
+            <line x1="378" y1="105" x2="414" y2="105" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+
+            <!-- 4. Training Ramp (-$1.54M: 14.04 -> 12.50, y=105..114, h=9) -->
+            <rect x="414" y="105" width="76" height="9" rx="4" fill="var(--success)" />
+            <text x="452" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="var(--success)">-$1.5M</text>
+            <text x="452" y="208" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">Train Ramp</text>
+
+            <line x1="490" y1="114" x2="526" y2="114" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+
+            <!-- 5. Pipeline Eng (+$0.60M: 12.50 -> 13.10, y=110..114, h=5) -->
+            <rect x="526" y="109" width="76" height="5" rx="2.5" fill="var(--link)" />
+            <text x="564" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="var(--link)">+$0.6M</text>
+            <text x="564" y="208" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">Pipeline Eng</text>
+
+            <line x1="602" y1="109" x2="638" y2="109" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+
+            <!-- 6. APIs & Pilot (+$0.18M: 13.10 -> 13.28, y=107..110, h=3) -->
+            <rect x="638" y="106" width="76" height="4" rx="2" fill="var(--link)" />
+            <text x="676" y="97" text-anchor="middle" font-size="13" font-weight="800" fill="var(--link)">+$0.2M</text>
+            <text x="676" y="208" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">APIs &amp; Pilot</text>
+
+            <line x1="714" y1="109" x2="750" y2="109" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+
+            <!-- 7. Model-First Total ($13.28M -> y=109..186, h=77) -->
+            <rect x="750" y="109" width="84" height="77" rx="6" fill="var(--primary)" />
+            <text x="792" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="var(--primary)">$13.3M (-47%)</text>
+            <text x="792" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">Model-First</text>
+          </svg>
+        </div>
+
+        <!-- Bottom Split: Compact 8-Line Table + Visual 2-Bar Cross-Check -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Left: 3-Part RN FTE Derivation -->
-          <div class="lg:col-span-7 glass-subtle divide-y divide-[var(--border-hairline)] text-xs">
-            <div class="p-4 flex flex-wrap items-start justify-between gap-3">
-              <div class="space-y-1 max-w-md">
-                <div class="font-bold text-sm text-[var(--foreground)]">1. Flagged Clinical Calls (30% × 2,250 = 675/day)</div>
-                <div class="mono-num text-[var(--muted-foreground)]">~9 min clinical judgment/item → 360 ÷ 9 = 40 items/day/RN</div>
-                <div class="text-[var(--muted-foreground)]">At 60% flag-rate stress test (<span class="mono-num">1,350/day ÷ 40</span>): <span class="mono-num font-semibold text-[var(--warning)]">33.8 FTE</span></div>
-              </div>
-              <div class="text-right mono-num shrink-0">
-                <div class="text-base font-extrabold text-[var(--primary)]">16.9 FTE</div>
-                <div class="text-[var(--muted-foreground)]">675 ÷ 40 = 16.88</div>
-              </div>
-            </div>
-
-            <div class="p-4 flex flex-wrap items-start justify-between gap-3">
-              <div class="space-y-1 max-w-md">
-                <div class="font-bold text-sm text-[var(--foreground)]">2. 10% Blind Audit of Unflagged (10% × 1,575 = 158/day)</div>
-                <div class="mono-num text-[var(--muted-foreground)]">~6 min safety verification/item → 360 ÷ 6 = 60 items/day/RN</div>
-                <div class="text-[var(--muted-foreground)]">At 60% flag-rate stress test (<span class="mono-num">10% × 900 = 90/day ÷ 60</span>): <span class="mono-num font-semibold text-[var(--warning)]">1.5 FTE</span></div>
-              </div>
-              <div class="text-right mono-num shrink-0">
-                <div class="text-base font-extrabold text-[var(--primary)]">2.6 FTE</div>
-                <div class="text-[var(--muted-foreground)]">157.5 ÷ 60 = 2.63</div>
-              </div>
-            </div>
-
-            <div class="p-4 flex flex-wrap items-start justify-between gap-3">
-              <div class="space-y-1 max-w-md">
-                <div class="font-bold text-sm text-[var(--foreground)]">3. Fixed Clinical Guidelines, Calibration &amp; Adjudication</div>
-                <div class="mono-num text-[var(--muted-foreground)]">4.0 core RNs × 125 working days = 500 fixed RN-days ($0.34M)</div>
-              </div>
-              <div class="text-right mono-num shrink-0">
-                <div class="text-base font-extrabold text-[var(--primary)]">4.0 FTE</div>
-                <div class="text-[var(--muted-foreground)]">Constant across flags</div>
-              </div>
-            </div>
-
-            <div class="p-4 flex flex-wrap items-center justify-between gap-3" style="background: var(--primary-soft);">
-              <div>
-                <div class="font-bold text-sm text-[var(--foreground)]">Total Direct-Hire Tier 2 Nurse Staffing</div>
-                <div class="mono-num text-[var(--muted-foreground)]">60% flag sensitivity: 33.75 + 1.50 + 4.00 = <strong class="text-[var(--warning)]">39.3 ≈ 39 RNs</strong></div>
-              </div>
-              <div class="text-right mono-num">
-                <div class="text-xl sm:text-2xl font-extrabold text-[var(--success)]">23.5 ≈ 24 RNs</div>
-                <div class="text-[var(--foreground)] font-semibold">$1.45M 6-mo total</div>
-              </div>
-            </div>
+          <div class="lg:col-span-7 overflow-x-auto">
+            <table class="w-full text-xs border-collapse min-w-[480px]">
+              <thead>
+                <tr class="border-b border-[var(--border-hairline)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-2 font-semibold">Budget Line</th>
+                  <th class="py-2 px-2 text-right font-semibold">All-Human</th>
+                  <th class="py-2 px-2 text-right font-bold text-[var(--primary)]">Model-First</th>
+                  <th class="py-2 px-2 text-right font-semibold text-[var(--warning)]">Pessimistic</th>
+                  <th class="py-2 pl-2 text-right font-semibold">+Audio Auto</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-hairline)] mono-num">
+                <tr><td class="py-2 pr-2 font-sans font-semibold">Reviewer labor ($45/h)</td><td class="py-2 px-2 text-right">$16.95M</td><td class="py-2 px-2 text-right font-bold text-[var(--primary)]">$7.36M</td><td class="py-2 px-2 text-right text-[var(--warning)]">$10.33M</td><td class="py-2 pl-2 text-right">$5.77M</td></tr>
+                <tr><td class="py-2 pr-2 font-sans font-semibold">Leads, QA &amp; audits</td><td class="py-2 px-2 text-right">$2.97M</td><td class="py-2 px-2 text-right font-bold text-[var(--primary)]">$1.38M</td><td class="py-2 px-2 text-right text-[var(--warning)]">$1.87M</td><td class="py-2 pl-2 text-right">$1.27M</td></tr>
+                <tr><td class="py-2 pr-2 font-sans font-semibold">Direct-hire nurses (24)</td><td class="py-2 px-2 text-right">$1.45M</td><td class="py-2 px-2 text-right font-bold text-[var(--primary)]">$1.45M</td><td class="py-2 px-2 text-right text-[var(--warning)]">$1.45M</td><td class="py-2 pl-2 text-right">$1.45M</td></tr>
+                <tr><td class="py-2 pr-2 font-sans font-semibold">3-wk training ramp</td><td class="py-2 px-2 text-right">$2.75M</td><td class="py-2 px-2 text-right font-bold text-[var(--primary)]">$1.21M</td><td class="py-2 px-2 text-right text-[var(--warning)]">$1.69M</td><td class="py-2 pl-2 text-right">$0.97M</td></tr>
+                <tr><td class="py-2 pr-2 font-sans font-semibold">Pipeline engineers</td><td class="py-2 px-2 text-right text-[var(--muted-foreground)]">$0.00M</td><td class="py-2 px-2 text-right font-bold text-[var(--primary)]">$0.60M</td><td class="py-2 px-2 text-right text-[var(--warning)]">$0.60M</td><td class="py-2 pl-2 text-right">$0.90M</td></tr>
+                <tr><td class="py-2 pr-2 font-sans font-semibold">Model API calls</td><td class="py-2 px-2 text-right">$0.02M</td><td class="py-2 px-2 text-right font-bold text-[var(--primary)]">$0.10M</td><td class="py-2 px-2 text-right text-[var(--warning)]">$0.10M</td><td class="py-2 pl-2 text-right">$0.13M</td></tr>
+                <tr><td class="py-2 pr-2 font-sans font-semibold">Tooling, mgmt &amp; MD</td><td class="py-2 px-2 text-right">$1.10M</td><td class="py-2 px-2 text-right font-bold text-[var(--primary)]">$1.10M</td><td class="py-2 px-2 text-right text-[var(--warning)]">$1.10M</td><td class="py-2 pl-2 text-right">$1.10M</td></tr>
+                <tr><td class="py-2 pr-2 font-sans font-semibold">4-week dual pilot</td><td class="py-2 px-2 text-right text-[var(--muted-foreground)]">$0.00M</td><td class="py-2 px-2 text-right font-bold text-[var(--primary)]">$0.10M</td><td class="py-2 px-2 text-right text-[var(--warning)]">$0.10M</td><td class="py-2 pl-2 text-right">$0.10M</td></tr>
+                <tr class="font-bold border-t-2 border-[var(--border-hairline)]">
+                  <td class="py-2.5 pr-2 font-sans">6-Month Total</td>
+                  <td class="py-2.5 px-2 text-right">$25.2M</td>
+                  <td class="py-2.5 px-2 text-right text-[var(--primary)]">$13.3M</td>
+                  <td class="py-2.5 px-2 text-right text-[var(--warning)]">$17.2M</td>
+                  <td class="py-2.5 pl-2 text-right">$11.7M</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <!-- Right: Untiered Comparison & Unit Cost -->
-          <div class="lg:col-span-5 space-y-4 text-xs">
-            <div class="glass-subtle p-4 space-y-3">
-              <div class="font-bold text-sm text-[var(--foreground)]">Tiered vs Untiered Nurse Headcount &amp; Labor</div>
-
-              <div class="space-y-1">
-                <div class="flex justify-between mono-num">
-                  <span class="font-sans font-semibold text-[var(--success)]">Tiered Base (30% flag)</span>
-                  <span class="font-bold text-[var(--success)]">24 RNs</span>
-                </div>
-                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--border-hairline);">
-                  <div class="h-full rounded-full bar-fill" style="transform: scaleX(0.140); background: var(--success);"></div>
-                </div>
-              </div>
-
-              <div class="space-y-1">
-                <div class="flex justify-between mono-num">
-                  <span class="font-sans font-semibold text-[var(--warning)]">Tiered High-Flag (60% flag)</span>
-                  <span class="font-bold text-[var(--warning)]">39 RNs</span>
-                </div>
-                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--border-hairline);">
-                  <div class="h-full rounded-full bar-fill" style="transform: scaleX(0.227); background: var(--warning);"></div>
-                </div>
-              </div>
-
-              <div class="space-y-1">
-                <div class="flex justify-between mono-num">
-                  <span class="font-sans font-semibold text-[var(--error)]">Untiered RNs (2,475 × 25m ÷ 360)</span>
-                  <span class="font-bold text-[var(--error)]">171.9 → 172 RNs</span>
-                </div>
-                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--border-hairline);">
-                  <div class="h-full rounded-full bar-fill" style="transform: scaleX(1); background: var(--error);"></div>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-[var(--border-hairline)] space-y-1.5 leading-relaxed text-[var(--muted-foreground)]">
-                <div>
-                  • <strong class="text-[var(--foreground)]">Saves -$3.2M before any AI:</strong> Untiered nurses cost <span class="mono-num font-semibold text-[var(--foreground)]">$9.8M</span> vs <span class="mono-num font-semibold text-[var(--success)]">$6.6M</span> tiered clinical direct labor (<span class="mono-num">$5.16M</span> Tier 1 + <span class="mono-num">$1.45M</span> Tier 2 in All-Human).
-                </div>
-                <div>
-                  • <strong class="text-[var(--foreground)]">Exact RN Unit Cost ($9.66/accepted):</strong> <span class="mono-num">$7.39</span> variable (<span class="mono-num">19.5 FTE × $681.60/d ÷ 1,800 acc/d</span>) + <span class="mono-num">$2.27</span> fixed (<span class="mono-num">500 RN-days × $681.60 ÷ 150K</span>) = <strong class="mono-num text-[var(--primary)]">$9.66 / accepted</strong> (<span class="mono-num">$1.45M</span> over 6 months).
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- =========================================================
-           SECTION E: 8-LINE 6-MONTH COST ROLLUP & TWO-MODEL CROSS-CHECK
-      ========================================================== -->
-      <div class="glass-panel p-5 sm:p-6 space-y-5">
-        <div class="space-y-1">
-          <h2 class="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--primary)] shrink-0" aria-hidden="true">
-              <line x1="12" y1="1" x2="12" y2="23"></line>
-              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-            </svg>
-            <span>8-Line 6-Month Cost Rollup Equations &amp; Two-Model Cross-Check (Within 2%)</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
-            Complete governing equations for all eight budget lines across <span class="mono-num">1,000,000</span> accepted items, verified against an independent weekly hiring-cohort simulation.
-          </p>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[780px]">
-            <thead>
-              <tr class="border-b border-[var(--border-hairline)] text-left text-[var(--muted-foreground)]">
-                <th class="py-2.5 pr-3 font-semibold w-[22%]">Cost Line</th>
-                <th class="py-2.5 px-3 font-semibold w-[38%]">Governing Equation &amp; Volume Driver</th>
-                <th class="py-2.5 px-2 text-right font-semibold w-[10%]">A</th>
-                <th class="py-2.5 px-2 text-right font-bold text-[var(--primary)] w-[10%]">B (Plan)</th>
-                <th class="py-2.5 px-2 text-right font-semibold text-[var(--warning)] w-[10%]">Bp</th>
-                <th class="py-2.5 pl-2 text-right font-semibold w-[10%]">C</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border-hairline)] mono-num align-top">
-              <tr>
-                <td class="py-2.5 pr-3 font-sans font-semibold text-[var(--foreground)]">1. Producer Labor</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Producer_Days × $360/d (47,095d · 20,447d · 28,696d · 16,031d)</td>
-                <td class="py-2.5 px-2 text-right">$16.95M</td>
-                <td class="py-2.5 px-2 text-right font-bold text-[var(--primary)]">$7.36M</td>
-                <td class="py-2.5 px-2 text-right text-[var(--warning)]">$10.33M</td>
-                <td class="py-2.5 pl-2 text-right">$5.77M</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-sans font-semibold text-[var(--foreground)]">2. Leads + QA + Audits</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">(0.15 × Producer_Days + Audit_Days) × $420/d (~1:14 span + ~7.5% audits)</td>
-                <td class="py-2.5 px-2 text-right">$2.97M</td>
-                <td class="py-2.5 px-2 text-right font-bold text-[var(--primary)]">$1.38M</td>
-                <td class="py-2.5 px-2 text-right text-[var(--warning)]">$1.87M</td>
-                <td class="py-2.5 pl-2 text-right">$1.27M</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-sans font-semibold text-[var(--foreground)]">3. Clinical Tier 2 (RNs)</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">24 Direct-Hire W-2 RNs @ $681.60/d ($9.66/acc × 150K clinical)</td>
-                <td class="py-2.5 px-2 text-right">$1.45M</td>
-                <td class="py-2.5 px-2 text-right font-bold text-[var(--primary)]">$1.45M</td>
-                <td class="py-2.5 px-2 text-right text-[var(--warning)]">$1.45M</td>
-                <td class="py-2.5 pl-2 text-right">$1.45M</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-sans font-semibold text-[var(--foreground)]">4. Training Ramp</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Hires × ~10.3 unprod. paid days × $360 (740 · 325 · 455 · 260 hires; Wk1 0%, Wk2–3 50% + ~10% attr.)</td>
-                <td class="py-2.5 px-2 text-right">$2.75M</td>
-                <td class="py-2.5 px-2 text-right font-bold text-[var(--primary)]">$1.21M</td>
-                <td class="py-2.5 px-2 text-right text-[var(--warning)]">$1.69M</td>
-                <td class="py-2.5 pl-2 text-right">$0.97M</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-sans font-semibold text-[var(--foreground)]">5. Pipeline Engineering</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">3–4 engineers × 6 mo (routing, Dual-ASR diff, Jev calibration)</td>
-                <td class="py-2.5 px-2 text-right text-[var(--muted-foreground)]">$0.00M</td>
-                <td class="py-2.5 px-2 text-right font-bold text-[var(--primary)]">$0.60M</td>
-                <td class="py-2.5 px-2 text-right text-[var(--warning)]">$0.60M</td>
-                <td class="py-2.5 pl-2 text-right">$0.90M</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-sans font-semibold text-[var(--foreground)]">6. Model API Calls</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Attempts × ($0.01 Text, $0.15 Audio, $0.20 Clin in B)</td>
-                <td class="py-2.5 px-2 text-right">$0.02M</td>
-                <td class="py-2.5 px-2 text-right font-bold text-[var(--primary)]">$0.10M</td>
-                <td class="py-2.5 px-2 text-right text-[var(--warning)]">$0.10M</td>
-                <td class="py-2.5 pl-2 text-right">$0.13M</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-sans font-semibold text-[var(--foreground)]">7. Tooling, Mgmt &amp; MD</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">$1.00M workflow tooling/ops mgmt + $0.10M on-call MD (~$150/h)</td>
-                <td class="py-2.5 px-2 text-right">$1.10M</td>
-                <td class="py-2.5 px-2 text-right font-bold text-[var(--primary)]">$1.10M</td>
-                <td class="py-2.5 px-2 text-right text-[var(--warning)]">$1.10M</td>
-                <td class="py-2.5 pl-2 text-right">$1.10M</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-sans font-semibold text-[var(--foreground)]">8. 4-Week Dual-Run Pilot</td>
-                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Weeks 1–4 parallel all-human vs model-first benchmark run</td>
-                <td class="py-2.5 px-2 text-right text-[var(--muted-foreground)]">$0.00M</td>
-                <td class="py-2.5 px-2 text-right font-bold text-[var(--primary)]">$0.10M</td>
-                <td class="py-2.5 px-2 text-right text-[var(--warning)]">$0.10M</td>
-                <td class="py-2.5 pl-2 text-right">$0.10M</td>
-              </tr>
-              <tr class="font-bold border-t-2 border-[var(--border-hairline)] text-sm">
-                <td class="py-3 pr-3 font-sans text-[var(--foreground)]">6-Month Total (All-In)</td>
-                <td class="py-3 px-3 font-sans text-xs font-normal text-[var(--muted-foreground)]">All 4 designs meet identical Research held-out gold bars</td>
-                <td class="py-3 px-2 text-right text-[var(--foreground)]">$25.2M</td>
-                <td class="py-3 px-2 text-right text-[var(--primary)]">$13.3M</td>
-                <td class="py-3 px-2 text-right text-[var(--warning)]">$17.2M</td>
-                <td class="py-3 pl-2 text-right text-[var(--foreground)]">$11.7M</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Independent Cohort Ramp Cross-Check -->
-        <div class="glass-subtle grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)] text-xs" style="border-color: var(--success);">
-          <div class="p-4 space-y-1.5">
-            <div class="font-bold text-sm text-[var(--foreground)]">Model 1 · Bottom-Up Item Minutes</div>
-            <div class="mono-num text-xl sm:text-2xl font-extrabold text-[var(--primary)]">$11.4M Labor</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed mono-num">
-              $7.36M (Producers) + $1.38M (Leads/QA/Audits) + $1.45M (Tier 2 RNs) + $1.21M (Training Ramp) = $11.40M across 1.00M items.
-            </p>
-          </div>
-
-          <div class="p-4 space-y-1.5">
-            <div class="font-bold text-sm text-[var(--foreground)]">Model 2 · Weekly Cohort Ramp Sim</div>
-            <div class="mono-num text-xl sm:text-2xl font-extrabold text-[var(--link)]">$11.2M / 1M</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">
-              Seed team of <span class="mono-num">5</span> + <span class="mono-num">45 hires/wk</span> (Wks 2–9), survival <span class="mono-num">KEEP ≈ 0.914</span>, ramp curve <span class="mono-num">f(age) = 0</span> (Wk 1), <span class="mono-num">0.5</span> (Wks 2–3), <span class="mono-num">1.0</span> (Wk 4+) → <span class="mono-num">~30,100 paid person-days × $393/d</span> blended rate.
-            </p>
-          </div>
-
-          <div class="p-4 space-y-1.5">
+          <!-- Visual 2-Bar Cross-Check -->
+          <div class="lg:col-span-5 glass-subtle p-4 space-y-3.5 text-xs" style="border-color: var(--success);">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-sm text-[var(--success)]">Two-Model Convergence</span>
-              <span class="px-2 py-0.5 rounded-full font-bold mono-num" style="background: var(--success-soft); color: var(--success);">Within 2%</span>
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Two Independent Checks Agree</h3>
+              <span class="px-2.5 py-0.5 rounded-full font-bold mono-num" style="background: var(--success-soft); color: var(--success);">1.8% gap</span>
             </div>
-            <div class="mono-num text-xl sm:text-2xl font-extrabold text-[var(--success)]">Δ = $0.2M (1.8%)</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">
-              Confirms the <span class="mono-num">325</span>-hire schedule, <span class="mono-num">10.3</span> unproductive ramp days/hire, <span class="mono-num">75%</span> utilization, and per-item minute budgets close algebraically.
+
+            <div class="space-y-1">
+              <div class="flex justify-between mono-num">
+                <span class="font-sans font-semibold text-[var(--foreground)]">Bottom-Up Item Math</span>
+                <span class="font-extrabold text-[var(--primary)]">$11.4M labor</span>
+              </div>
+              <div class="h-3 rounded-full overflow-hidden" style="background: var(--border-hairline);">
+                <div class="h-full rounded-full bar-fill" style="transform: scaleX(1); background: var(--primary);"></div>
+              </div>
+              <div class="text-[var(--muted-foreground)] mono-num">$7.36M rev + $1.38M QA + $1.45M RN + $1.21M ramp</div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between mono-num">
+                <span class="font-sans font-semibold text-[var(--foreground)]">Hiring Ramp Math</span>
+                <span class="font-extrabold text-[var(--link)]">$11.2M labor</span>
+              </div>
+              <div class="h-3 rounded-full overflow-hidden" style="background: var(--border-hairline);">
+                <div class="h-full rounded-full bar-fill" style="transform: scaleX(0.982); background: var(--link);"></div>
+              </div>
+              <div class="text-[var(--muted-foreground)] mono-num">~30,100 paid person-days × $393/day blended</div>
+            </div>
+
+            <p class="pt-2 border-t border-[var(--border-hairline)] text-[var(--muted-foreground)] leading-relaxed">
+              Counting item minutes from the bottom up and simulating 45 hires/week from the top down land within <strong class="mono-num text-[var(--success)]">$0.2M (1.8%)</strong>.
             </p>
           </div>
         </div>
       </div>
     `;
 
-    const segPills = root.querySelectorAll('.math-seg-pill');
-    const scenPills = root.querySelectorAll('.math-scen-pill');
-    const traceGrid = document.getElementById('math-trace-grid');
-    const activeBadge = document.getElementById('math-trace-active-badge');
+    const segPills = root.querySelectorAll('.mseg-pill');
+    const planPills = root.querySelectorAll('.mplan-pill');
 
-    function updateTrace() {
-      const seg = TRACE_SEGMENTS[activeSeg];
-      const sc = seg.scenarios[activeScen];
-      const meta = SCENARIO_META[activeScen];
+    function updateEquation() {
+      const seg = SEGMENTS[activeSeg];
+      const pl = seg.plans[activePlan];
 
       segPills.forEach((btn) => {
-        const isAct = btn.dataset.mathSeg === activeSeg;
+        const isAct = btn.dataset.mseg === activeSeg;
         btn.style.backgroundColor = isAct ? 'var(--primary)' : 'var(--glass-subtle)';
         btn.style.color = isAct ? 'var(--primary-foreground)' : 'var(--foreground)';
         btn.style.borderColor = isAct ? 'var(--primary)' : 'var(--border-hairline)';
         btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
 
-      scenPills.forEach((btn) => {
-        const isAct = btn.dataset.mathScen === activeScen;
+      planPills.forEach((btn) => {
+        const isAct = btn.dataset.mplan === activePlan;
         btn.style.backgroundColor = isAct ? 'var(--primary)' : 'var(--glass-subtle)';
         btn.style.color = isAct ? 'var(--primary-foreground)' : 'var(--foreground)';
         btn.style.borderColor = isAct ? 'var(--primary)' : 'var(--border-hairline)';
         btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
 
-      activeBadge.textContent = `${seg.pillLabel} × ${meta.pillLabel} → ${sc.m}m/att · ${sc.hcRounded} peak prod · ${sc.unitCost}/acc`;
-
-      const compareStrip = ['A', 'B', 'Bp', 'C'].map((k) => {
-        const item = seg.scenarios[k];
-        const cur = k === activeScen;
-        const tone = cur ? 'text-[var(--primary)] font-bold' : 'text-[var(--muted-foreground)]';
-        return `<span class="${tone}">${k}: ${item.hcExact}→${item.hcRounded}</span>`;
-      }).join(' · ');
-
-      traceGrid.innerHTML = `
-        <!-- Step 1 -->
-        <div class="glass-subtle p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-[var(--foreground)]">Step 1 · Volume &amp; Ramp Peak</h3>
-              <span class="mono-num font-bold text-[var(--primary)]">${seg.share} share</span>
-            </div>
-            <div class="mono-num text-[var(--muted-foreground)]">V_6mo = 1,000,000 × ${seg.share} · V_peak = 12,000/d × ${seg.share}</div>
-          </div>
-          <div class="pt-2.5 border-t border-[var(--border-hairline)] space-y-1">
-            <div class="mono-num text-sm font-extrabold text-[var(--foreground)]">${seg.sixMoAccepted} accepted · ${seg.peakDailyAccepted}/day peak</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">
-              125-day average is <span class="mono-num">${seg.avgDailyAccepted}/day</span> (<span class="mono-num">8,000/d</span> total), compressed to <span class="mono-num">${seg.peakDailyAccepted}/day</span> (<span class="mono-num">12,000/d</span> peak) by setup, 4-wk pilot, and 3-wk hire ramp.
-            </p>
-          </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="glass-subtle p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-[var(--foreground)]">Step 2 · Rework Multiplier (Yield Y)</h3>
-              <span class="mono-num font-bold text-[var(--primary)]">Y = ${seg.yieldPct}</span>
-            </div>
-            <div class="mono-num text-[var(--muted-foreground)]">Attempts = Accepted ÷ Y (1 rejected = 1 full re-attempt)</div>
-          </div>
-          <div class="pt-2.5 border-t border-[var(--border-hairline)] space-y-1">
-            <div class="mono-num text-sm font-extrabold text-[var(--foreground)]">${seg.sixMoAttempts} 6-mo · ${seg.peakDailyAttempts} att/day</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">
-              Adds <span class="mono-num">+${seg.reworkAttempts}</span> rework attempts over 6 months (<span class="mono-num">${seg.peakDailyWithQA}/day</span> equivalent manual passes when including <span class="mono-num">+10%</span> blind QA).
-            </p>
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="glass-subtle p-4 flex flex-col justify-between space-y-3" style="border-color: var(--primary);">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-[var(--primary)]">Step 3 · Minute Decomposition (m)</h3>
-              <span class="mono-num font-bold text-[var(--primary)]">${sc.m} min/att</span>
-            </div>
-            <div class="mono-num text-[var(--muted-foreground)]">${sc.symbolicM}</div>
-          </div>
-          <div class="pt-2.5 border-t border-[var(--border-hairline)] space-y-1">
-            <div class="mono-num font-bold text-[var(--foreground)]">${sc.pluggedM}</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed mono-num">${sc.auditNote}</p>
-          </div>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="glass-subtle p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-[var(--foreground)]">Step 4 · Peak Producer Headcount</h3>
-              <span class="mono-num font-bold text-[var(--success)]">${sc.hcExact} → ${sc.hcRounded}</span>
-            </div>
-            <div class="mono-num text-[var(--muted-foreground)]">Producers = (Peak_Accepted ÷ Y) × m ÷ 360</div>
-          </div>
-          <div class="pt-2.5 border-t border-[var(--border-hairline)] space-y-1">
-            <div class="mono-num font-bold text-[var(--foreground)]">${sc.hcCalc} = ${sc.hcExact} ≈ ${sc.hcRounded}</div>
-            <div class="mono-num leading-relaxed">${compareStrip}</div>
-          </div>
-        </div>
-
-        <!-- Step 5 -->
-        <div class="glass-subtle p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-[var(--foreground)]">Step 5 · Producer Unit Cost ($/acc)</h3>
-              <span class="mono-num font-bold text-[var(--primary)]">${sc.unitCost} / acc</span>
-            </div>
-            <div class="mono-num text-[var(--muted-foreground)]">Unit_Cost = (m ÷ Y) × $1.00 / prod min</div>
-          </div>
-          <div class="pt-2.5 border-t border-[var(--border-hairline)] space-y-1">
-            <div class="mono-num font-bold text-[var(--foreground)]">${sc.unitCalc}</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">${sc.unitExtra}</p>
-          </div>
-        </div>
-
-        <!-- Step 6 -->
-        <div class="glass-subtle p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-[var(--foreground)]">Step 6 · 6-Mo Weighted Producer Cost</h3>
-              <span class="mono-num font-bold text-[var(--foreground)]">${sc.prodDays}d · ${sc.prodCost}</span>
-            </div>
-            <div class="mono-num text-[var(--muted-foreground)]">${sc.schedFormula} × $360/d</div>
-          </div>
-          <div class="pt-2.5 border-t border-[var(--border-hairline)] space-y-1">
-            <div class="mono-num font-bold text-[var(--primary)]">All-Stream Total (${activeScen}): ${meta.totalProdDays} × $360 = ${meta.totalProdDollars}</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">${meta.scheduleRule}</p>
-          </div>
-        </div>
-      `;
+      document.getElementById('meq-acc').textContent = seg.dailyAccepted;
+      document.getElementById('meq-acc-sub').textContent = seg.sixMoAccepted;
+      document.getElementById('meq-yield').textContent = seg.yieldPct;
+      document.getElementById('meq-yield-sub').textContent = seg.reworkNote;
+      document.getElementById('meq-att').textContent = seg.dailyAttempts;
+      document.getElementById('meq-att-sub').textContent = seg.sixMoAttempts;
+      document.getElementById('meq-min').textContent = pl.mins;
+      document.getElementById('meq-hc').textContent = pl.people;
+      document.getElementById('meq-cost').textContent = `${pl.unitCost} · ${pl.sixMoCost}`;
+      document.getElementById('meq-how').textContent = pl.howLine;
     }
 
     segPills.forEach((btn) => {
       btn.addEventListener('click', () => {
-        activeSeg = btn.dataset.mathSeg;
-        updateTrace();
+        activeSeg = btn.dataset.mseg;
+        updateEquation();
       });
     });
 
-    scenPills.forEach((btn) => {
+    planPills.forEach((btn) => {
       btn.addEventListener('click', () => {
-        activeScen = btn.dataset.mathScen;
-        updateTrace();
+        activePlan = btn.dataset.mplan;
+        updateEquation();
       });
     });
 
-    root.querySelectorAll('[data-jump-trace]').forEach((cell) => {
+    root.querySelectorAll('[data-jump-eq]').forEach((cell) => {
       cell.addEventListener('click', () => {
-        const parts = cell.dataset.jumpTrace.split(':');
-        if (parts.length === 2 && TRACE_SEGMENTS[parts[0]] && SCENARIO_META[parts[1]]) {
+        const parts = cell.dataset.jumpEq.split(':');
+        if (parts.length === 2 && SEGMENTS[parts[0]] && PLANS[parts[1]]) {
           activeSeg = parts[0];
-          activeScen = parts[1];
-          updateTrace();
-          traceGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          activePlan = parts[1];
+          updateEquation();
         }
       });
     });
 
-    updateTrace();
+    updateEquation();
   }
 
   if (document.readyState === 'loading') {
