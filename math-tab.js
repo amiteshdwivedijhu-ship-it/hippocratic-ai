@@ -166,47 +166,84 @@
         </div>
 
         <div class="glass-subtle p-3">
-          <svg viewBox="0 0 880 185" class="w-full h-auto block" role="img" aria-label="Visual conversion from an 8-hour shift to 360 productive minutes and $1.00 per productive minute">
-            <!-- Left: Shift Capacity -->
-            <text x="16" y="24" font-size="14" font-weight="700" fill="var(--foreground)">1. An 8-Hour Paid Day = 480 Minutes</text>
+          <svg viewBox="0 0 880 202" class="w-full h-auto block" role="img" aria-label="Infographic showing how 1 reviewer's 360 productive minutes per day acts as the denominator for both headcount (86,600 daily work minutes divided by 360 equals 241 producers) and unit cost ($360 daily bill divided by 360 minutes equals $1.00 per productive minute)">
+            <!-- ==================== LEFT: MINUTES -> PEOPLE ==================== -->
+            <text x="16" y="22" font-size="13.5" font-weight="700" fill="var(--foreground)">1. Minutes → People (Workload ÷ 1 Person's Capacity)</text>
 
-            <rect x="16" y="36" width="303" height="44" rx="8" fill="var(--primary)" />
-            <text x="167" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">6 hrs Productive Work (360 min)</text>
-            <text x="167" y="72" text-anchor="middle" font-size="13" fill="var(--primary-foreground)" opacity="0.9">75% of paid shift</text>
+            <!-- Top Shift Supply Bar -->
+            <rect x="16" y="34" width="294" height="44" rx="8" fill="var(--primary)" />
+            <text x="163" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary-foreground)">1 Reviewer = 6h Productive (360 min)</text>
+            <text x="163" y="70" text-anchor="middle" font-size="11.5" fill="var(--primary-foreground)" opacity="0.9">75% of 8h paid shift</text>
 
-            <rect x="323" y="36" width="99" height="44" rx="8" fill="var(--glass-surface-strong)" stroke="var(--border-hairline)" stroke-width="1.5" />
-            <text x="372" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted-foreground)">2 hrs (120m)</text>
-            <text x="372" y="72" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">Breaks &amp; QA</text>
+            <rect x="316" y="34" width="108" height="44" rx="8" fill="var(--glass-surface-strong)" stroke="var(--border-hairline)" stroke-width="1.5" />
+            <text x="370" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)">2h (120m)</text>
+            <text x="370" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Breaks &amp; QA</text>
 
-            <line x1="219" y1="84" x2="219" y2="110" stroke="var(--primary)" stroke-width="2" />
-            <polygon points="214,106 224,106 219,114" fill="var(--primary)" />
+            <!-- Arrow specifically from 360-min bar into the DENOMINATOR box -->
+            <path d="M 218 78 L 218 110" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <polygon points="213,106 223,106 218,115" fill="var(--primary)" />
 
-            <rect x="16" y="118" width="406" height="54" rx="12" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" />
-            <text x="219" y="142" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--primary)">Daily Work Min ÷ 360 = Reviewers Needed</text>
-            <text x="219" y="161" text-anchor="middle" font-size="12.5" fill="var(--foreground)">Example: 13,200 Text min/day ÷ 360 min/person = 37</text>
+            <!-- Bottom 3-Box Equation: [Workload] ÷ [360 min] = [241 Producers] -->
+            <rect x="16" y="118" width="124" height="68" rx="10" fill="var(--glass-surface-strong)" stroke="var(--border-hairline)" stroke-width="1.5" />
+            <text x="78" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted-foreground)">DAILY WORKLOAD</text>
+            <text x="78" y="156" text-anchor="middle" font-size="14" font-weight="800" fill="var(--foreground)">86,600 min</text>
+            <text x="78" y="174" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">All 3 streams @ peak</text>
+
+            <text x="150" y="158" text-anchor="middle" font-size="17" font-weight="800" fill="var(--muted-foreground)">÷</text>
+
+            <rect x="160" y="118" width="116" height="68" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.75" />
+            <text x="218" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">1 PERSON / DAY</text>
+            <text x="218" y="156" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--primary)">360 min</text>
+            <text x="218" y="174" text-anchor="middle" font-size="10.5" fill="var(--foreground)">6h productive shift</text>
+
+            <text x="286" y="158" text-anchor="middle" font-size="17" font-weight="800" fill="var(--muted-foreground)">=</text>
+
+            <rect x="296" y="118" width="128" height="68" rx="10" fill="var(--primary)" />
+            <text x="360" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary-foreground)" opacity="0.9">TEAM NEEDED</text>
+            <text x="360" y="156" text-anchor="middle" font-size="14" font-weight="800" fill="var(--primary-foreground)">241 Producers</text>
+            <text x="360" y="174" text-anchor="middle" font-size="10" fill="var(--primary-foreground)" opacity="0.92">+39 QA + 24 RNs ≈ 300</text>
 
             <!-- Center Divider -->
-            <line x1="440" y1="12" x2="440" y2="173" stroke="var(--border-hairline)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="440" y1="10" x2="440" y2="190" stroke="var(--border-hairline)" stroke-width="1.5" stroke-dasharray="4 4" />
 
-            <!-- Right: Dollar Cancelation -->
-            <text x="458" y="24" font-size="14" font-weight="700" fill="var(--foreground)">2. A Paid Day's Bill = $360</text>
+            <!-- ==================== RIGHT: MINUTES -> DOLLARS ==================== -->
+            <text x="456" y="22" font-size="13.5" font-weight="700" fill="var(--foreground)">2. Minutes → Dollars (Daily Bill ÷ Daily Output)</text>
 
-            <rect x="458" y="36" width="188" height="44" rx="8" fill="var(--chart-1-soft)" stroke="var(--chart-1)" stroke-width="1.5" />
-            <text x="552" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--chart-1)">$30/hr Pay × 1.5 Markup</text>
-            <text x="552" y="72" text-anchor="middle" font-size="13" fill="var(--foreground)">= $45/hr partner rate</text>
+            <!-- Top Inputs -->
+            <rect x="456" y="34" width="198" height="44" rx="8" fill="var(--chart-1-soft)" stroke="var(--chart-1)" stroke-width="1.5" />
+            <text x="555" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">$30/h × 1.5 = $45/h × 8h</text>
+            <text x="555" y="70" text-anchor="middle" font-size="11.5" fill="var(--foreground)">= $360 billed / person / day</text>
 
-            <text x="658" y="63" text-anchor="middle" font-size="15" font-weight="800" fill="var(--muted-foreground)">→</text>
+            <rect x="662" y="34" width="202" height="44" rx="8" fill="var(--glass-surface-strong)" stroke="var(--border-hairline)" stroke-width="1.5" />
+            <text x="763" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Same 8h Shift × 75%</text>
+            <text x="763" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">= 360 productive min / day</text>
 
-            <rect x="670" y="36" width="194" height="44" rx="8" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.5" />
-            <text x="767" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--success)">$45/hr × 8 Paid Hrs</text>
-            <text x="767" y="72" text-anchor="middle" font-size="13" fill="var(--foreground)">= $360 billed / day</text>
+            <!-- Two clean arrows down into Numerator and Denominator -->
+            <path d="M 517 78 L 517 110" fill="none" stroke="var(--chart-1)" stroke-width="2" />
+            <polygon points="512,106 522,106 517,115" fill="var(--chart-1)" />
 
-            <line x1="661" y1="84" x2="661" y2="110" stroke="var(--success)" stroke-width="2" />
-            <polygon points="656,106 666,106 661,114" fill="var(--success)" />
+            <path d="M 678 78 L 678 110" fill="none" stroke="var(--muted-foreground)" stroke-width="1.75" />
+            <polygon points="673,106 683,106 678,115" fill="var(--muted-foreground)" />
 
-            <rect x="458" y="118" width="406" height="54" rx="12" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.5" />
-            <text x="661" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="var(--success)">$360 ÷ 360 Min = $1.00 / Productive Min</text>
-            <text x="661" y="161" text-anchor="middle" font-size="13" fill="var(--foreground)">$45/hr = $0.75/paid min ÷ 75% productive</text>
+            <!-- Bottom 3-Box Equation: [$360/day] ÷ [360 min] = [$1.00/min] -->
+            <rect x="456" y="118" width="122" height="68" rx="10" fill="var(--chart-1-soft)" stroke="var(--chart-1)" stroke-width="1.5" />
+            <text x="517" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-1)">1 PERSON'S BILL</text>
+            <text x="517" y="156" text-anchor="middle" font-size="14" font-weight="800" fill="var(--foreground)">$360 / day</text>
+            <text x="517" y="174" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">8 paid hrs @ $45/h</text>
+
+            <text x="589" y="158" text-anchor="middle" font-size="17" font-weight="800" fill="var(--muted-foreground)">÷</text>
+
+            <rect x="600" y="118" width="118" height="68" rx="10" fill="var(--glass-surface-strong)" stroke="var(--border-hairline)" stroke-width="1.5" />
+            <text x="659" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted-foreground)">1 PERSON / DAY</text>
+            <text x="659" y="156" text-anchor="middle" font-size="14" font-weight="800" fill="var(--foreground)">360 min</text>
+            <text x="659" y="174" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">6h productive shift</text>
+
+            <text x="728" y="158" text-anchor="middle" font-size="17" font-weight="800" fill="var(--muted-foreground)">=</text>
+
+            <rect x="738" y="118" width="126" height="68" rx="10" fill="var(--success)" />
+            <text x="801" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF" opacity="0.92">UNIT LABOR RATE</text>
+            <text x="801" y="156" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">$1.00 / min</text>
+            <text x="801" y="174" text-anchor="middle" font-size="10" fill="#FFFFFF" opacity="0.92">10.1m item = $10.10</text>
           </svg>
         </div>
 
