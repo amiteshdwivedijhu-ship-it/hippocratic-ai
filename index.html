@@ -934,13 +934,19 @@
 
           <!-- Further Levers Checklist -->
           <div class="pt-3 border-t border-[var(--border-hairline)] space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">Optional Levers (Toward ~$8M–$9M)</h4>
-              <span class="text-xs text-[var(--muted-foreground)]">Overlap damped</span>
+            <div class="space-y-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">Optional Levers (Toward ~$8M–$9M)</h4>
+                <span class="text-xs text-[var(--muted-foreground)]">Overlap damped</span>
+              </div>
+              <p class="text-[11px] text-[var(--muted-foreground)]">Not in the $13.3M base plan because the largest cuts require Research or Legal sign-off.</p>
             </div>
-            <div id="levers-list" class="space-y-1.5 text-xs">
+            <div id="levers-list" class="space-y-2 text-xs">
               <!-- Populated by JS -->
             </div>
+            <p class="text-[11px] text-[var(--muted-foreground)] leading-snug pt-1">
+              Also available for ASR volume: synthetic speech with known transcripts (Research call; misses noisy rooms and ill patient speech). Savings overlap and are damped above $4.5M; every path keeps a nurse on every clinical call and a human on every audio disagreement.
+            </p>
           </div>
         </div>
       </div>
@@ -1661,12 +1667,60 @@
       }).join('');
 
       const furtherLevers = [
-        { id: 'active', label: 'Active learning (~700K targeted items vs 1M random)', saving: 3.0, range: '$2M–$4M', owner: 'Research' },
-        { id: 'nearshore', label: 'Nearshore teams for de-identified nonclinical work', saving: 2.75, range: '$2.5M–$3M', owner: 'Leadership & Legal' },
-        { id: 'util', label: 'Raise utilization 75% → 85%; repair rejects', saving: 1.45, range: '$1.3M–$1.6M', owner: 'Ops' },
-        { id: 'unusable', label: 'Return unusable audio to Research', saving: 0.9, range: 'up to $1M', owner: 'Research' },
-        { id: 'playback', label: 'Trim silence; 1.25–1.5× playback for audio', saving: 0.5, range: '~$0.5M', owner: 'Ops' },
-        { id: 'qa5', label: 'QA sample 10% → 5% once error rates stabilize', saving: 0.5, range: '~$0.5M', owner: 'Ops + Research' }
+        {
+          id: 'active',
+          label: 'Active learning (~700K targeted items vs 1M random)',
+          saving: 3.0,
+          range: '$2M–$4M',
+          moves: 'Items needed',
+          owner: 'Research',
+          detail: 'Label high-uncertainty failure slices instead of random calls. Tradeoff: Research must pick model lift over a raw 1M item count.'
+        },
+        {
+          id: 'nearshore',
+          label: 'Nearshore teams for de-identified nonclinical work',
+          saving: 2.75,
+          range: '$2.5M–$3M',
+          moves: '$/min',
+          owner: 'Leadership & Legal',
+          detail: 'Lower hourly rates on de-identified text and nonclinical audio. Tradeoff: PHI rules, customer contracts, and US healthcare context.'
+        },
+        {
+          id: 'util',
+          label: 'Raise utilization 75% → 85%; repair rejects',
+          saving: 1.45,
+          range: '$1.3M–$1.6M',
+          moves: 'Overhead & yield',
+          owner: 'Ops',
+          detail: 'Fix rejected fields instead of redoing whole items and trim idle time. Tradeoff: burnout risk if pushed too hard; needs a repair workflow.'
+        },
+        {
+          id: 'unusable',
+          label: 'Return unusable audio to Research',
+          saving: 0.9,
+          range: 'up to $1M',
+          moves: 'Audio minutes',
+          owner: 'Research',
+          detail: 'Reject unintelligible clips at intake instead of spending 20 min transcribing them. Tradeoff: fewer accepted items from hard audio.'
+        },
+        {
+          id: 'playback',
+          label: 'Trim silence; 1.25–1.5× playback for audio',
+          saving: 0.5,
+          range: '~$0.5M',
+          moves: 'Audio minutes',
+          owner: 'Ops',
+          detail: 'Strip dead air and speed up clean segments during span review. Tradeoff: strong accents and degraded patient speech still need 1.0× speed.'
+        },
+        {
+          id: 'qa5',
+          label: 'QA sample 10% → 5% once error rates stabilize',
+          saving: 0.5,
+          range: '~$0.5M',
+          moves: 'QA overhead',
+          owner: 'Ops + Research',
+          detail: 'Halve blind QA sampling once segments hold below gold error limits. Tradeoff: slower detection of production drift.'
+        }
       ];
 
       let simMarkup = 1.5;
@@ -1676,14 +1730,18 @@
 
       const leversContainer = document.getElementById('levers-list');
       leversContainer.innerHTML = furtherLevers.map((l) => `
-        <label class="smooth-ctrl glass-subtle flex flex-col gap-1 p-3 cursor-pointer hover:border-[var(--primary)]">
-          <div class="flex items-start gap-2.5">
-            <input type="checkbox" data-lever="${l.id}" class="mt-0.5 accent-[var(--primary)] cursor-pointer shrink-0" />
-            <span class="font-medium text-[var(--foreground)] leading-snug">${l.label}</span>
+        <label class="smooth-ctrl glass-subtle flex flex-col gap-1.5 p-3 cursor-pointer hover:border-[var(--primary)]">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <input type="checkbox" data-lever="${l.id}" class="mt-0.5 accent-[var(--primary)] cursor-pointer shrink-0" />
+              <span class="font-semibold text-[var(--foreground)] leading-snug">${l.label}</span>
+            </div>
+            <span class="mono-num font-bold text-[var(--success)] shrink-0">-${l.range}</span>
           </div>
-          <div class="flex items-center justify-between pl-6 text-xs">
-            <span class="text-[var(--muted-foreground)]">Owner: ${l.owner}</span>
-            <span class="mono-num font-bold text-[var(--success)]">-${l.range}</span>
+          <p class="pl-6 text-[11px] text-[var(--muted-foreground)] leading-snug">${l.detail}</p>
+          <div class="flex items-center justify-between gap-2 pl-6 text-[11px] text-[var(--muted-foreground)]">
+            <span>Moves: <strong class="text-[var(--foreground)] font-medium">${l.moves}</strong></span>
+            <span>Decides: <strong class="text-[var(--foreground)] font-medium">${l.owner}</strong></span>
           </div>
         </label>
       `).join('');
