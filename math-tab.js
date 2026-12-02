@@ -182,8 +182,8 @@
             <polygon points="214,106 224,106 219,114" fill="var(--primary)" />
 
             <rect x="16" y="118" width="406" height="54" rx="12" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" />
-            <text x="219" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="var(--primary)">Divide Minutes by 360 = People Needed</text>
-            <text x="219" y="161" text-anchor="middle" font-size="13" fill="var(--foreground)">Each reviewer delivers 360 productive min / day</text>
+            <text x="219" y="142" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--primary)">Daily Work Min ÷ 360 = Reviewers Needed</text>
+            <text x="219" y="161" text-anchor="middle" font-size="12.5" fill="var(--foreground)">Example: 13,200 Text min/day ÷ 360 min/person = 37</text>
 
             <!-- Center Divider -->
             <line x1="440" y1="12" x2="440" y2="173" stroke="var(--border-hairline)" stroke-width="1.5" stroke-dasharray="4 4" />
