@@ -255,7 +255,7 @@
           </svg>
         </span>
         <span class="font-bold tracking-tight text-[var(--foreground)] truncate">Hippocratic AI · Operations Blueprint</span>
-        <span class="hidden sm:inline text-[var(--muted-foreground)]">· Synthesized from Handout, 23-Slide Deck &amp; Speaker Script</span>
+        <span class="hidden sm:inline text-[var(--muted-foreground)]">· 1M Accepted Items in 6 Months</span>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -318,7 +318,7 @@
             <div class="p-3.5 space-y-1">
               <div class="text-xs font-bold text-[var(--primary)]">2. 6-Month Goal</div>
               <div class="text-sm font-bold text-[var(--foreground)]">1M+ accepted items</div>
-              <div class="text-xs text-[var(--muted-foreground)]">Text, audio &amp; clinical calls—quality proven.</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Text, audio, and clinical calls with audited quality.</div>
             </div>
             <div class="p-3.5 space-y-1">
               <div class="text-xs font-bold text-[var(--warning)]">3. The Trap</div>
@@ -615,7 +615,7 @@
             <button type="button" id="pnode-eval" data-node="qa" class="pipe-node smooth-ctrl glass-subtle p-4 flex flex-col justify-between space-y-2">
               <div class="text-sm font-bold text-[var(--foreground)]">Held-Out Eval Proof</div>
               <div class="text-xs text-[var(--muted-foreground)]">Before/after test proves model improved.</div>
-              <div class="text-xs font-semibold text-[var(--link)]">Flat? Change items, not volume.</div>
+              <div class="text-xs font-semibold text-[var(--link)]">If flat, change which items get labeled.</div>
             </button>
           </div>
         </div>
@@ -890,7 +890,7 @@
               <div id="sim-total" class="text-xl sm:text-2xl font-extrabold mono-num text-[var(--primary)]">$13.3M</div>
             </div>
             <div>
-              <div class="text-xs text-[var(--muted-foreground)]">Nurses</div>
+              <div id="sim-rns-label" class="text-xs text-[var(--muted-foreground)]">Nurses</div>
               <div id="sim-rns" class="text-xl sm:text-2xl font-extrabold mono-num text-[var(--foreground)]">24 RNs</div>
             </div>
             <div>
@@ -955,7 +955,7 @@
         <div class="space-y-1">
           <h2 class="text-lg font-bold text-[var(--foreground)]">How Every 100 Items Are Audited Behind a Blind Firewall</h2>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-            Ops never sees or owns the gold set—so models and humans face the exact same blind test.
+            Ops never sees or owns the gold set, so models and humans face the same blind test.
           </p>
         </div>
 
@@ -1017,15 +1017,15 @@
         <div class="glass-subtle grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)] overflow-hidden text-xs">
           <div class="p-3.5 space-y-0.5">
             <div class="font-bold text-[var(--foreground)]">First-Pass Yield (90 / 85 / 80%)</div>
-            <div class="text-[var(--muted-foreground)]">Speed &amp; rework metric—not proof of accuracy.</div>
+            <div class="text-[var(--muted-foreground)]">Measures rework and capacity, not accuracy.</div>
           </div>
           <div class="p-3.5 space-y-0.5">
             <div class="font-bold text-[var(--success)]">Whole-Item Gold Match</div>
-            <div class="text-[var(--muted-foreground)]">Proves shipped labels are actually right.</div>
+            <div class="text-[var(--muted-foreground)]">Checks whether shipped labels match ground truth.</div>
           </div>
           <div class="p-3.5 space-y-0.5">
             <div class="font-bold text-[var(--primary)]">Before / After Held-Out Eval</div>
-            <div class="text-[var(--muted-foreground)]">Only proof the voice model truly improved.</div>
+            <div class="text-[var(--muted-foreground)]">Shows whether the voice model improved.</div>
           </div>
         </div>
       </div>
@@ -1034,7 +1034,7 @@
       <div class="glass-panel p-5 sm:p-6 space-y-4">
         <div>
           <h3 class="text-base font-bold text-[var(--foreground)]">Three New Model Failure Modes &amp; Automatic Shutoffs</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">Every new risk has a detector and an instant shutoff—no relying on trust.</p>
+          <p class="text-xs text-[var(--muted-foreground)]">Each new failure mode has its own detector and automatic shutoff.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
@@ -1226,7 +1226,7 @@
               <tr>
                 <td class="py-2 pr-3 font-semibold">Too few nurses</td>
                 <td class="py-2 px-3">&lt;24 RNs signed by Wk 8</td>
-                <td class="py-2 pl-3">Queue flagged items; cut clinical volume—never skip RNs.</td>
+                <td class="py-2 pl-3">Queue flagged items and lower clinical volume with Research; never skip RNs.</td>
               </tr>
               <tr>
                 <td class="py-2 pr-3 font-semibold">Rules keep shifting</td>
@@ -1374,7 +1374,7 @@
           ],
           qa: {
             q: 'Why use an external decision model?',
-            a: 'Independence—never let an in-house model grade its own training labels—for ~$0.1M total API cost.'
+            a: 'Independence: in-house models should not draft and grade their own training labels, and API calls cost ~$0.1M.'
           }
         },
         audio: {
@@ -1393,7 +1393,7 @@
           ],
           qa: {
             q: 'Why not auto-pass audio too?',
-            a: 'Auto-passing 50% of audio saves only ~$1.6M ($13.3M → $11.7M)—not worth the quality risk up front.'
+            a: 'Auto-passing 50% of audio saves only ~$1.6M ($13.3M to $11.7M), which is not worth the quality risk up front.'
           }
         },
         clinical: {
@@ -1428,23 +1428,23 @@
           ],
           qa: {
             q: 'What if fewer than 24 RNs sign by Week 8?',
-            a: 'Flagged items wait in the RN queue and clinical volume slows—we never bypass nurse review.'
+            a: 'Flagged items wait in the RN queue and clinical volume slows. We never bypass nurse review.'
           }
         },
         qa: {
           title: 'One Quality Gate & Held-Out Eval',
           badge: '5% Blind Gold + 5% Blind Relabel · Whole-Item Accuracy',
-          summary: 'Research and Clinical own the held-out gold set. Every accepted label—human or model—must clear the exact same bar.',
+          summary: 'Research and Clinical own the held-out gold set. Every accepted label, human or model, clears the same bar.',
           math: [
             'Limits: ≤5% text items wrong · ≤5% transcript words · ≤1% drug/dose/lab or missed safety flags.',
-            'Before/after held-out eval proves whether shipped labels actually improved the voice model.'
+            'Before/after held-out eval checks whether shipped labels improved the voice model.'
           ],
           tasks: [
             '5% disguised gold in every queue', '5% no-draft fresh relabels', 'Batch safety hold on any critical miss'
           ],
           qa: {
             q: 'What if the held-out model eval stays flat?',
-            a: 'Change which items we label (e.g., active learning)—not how many.'
+            a: 'Switch to better-chosen items (active learning) instead of adding more volume.'
           }
         }
       };
@@ -1702,6 +1702,7 @@
         const diff = total - 25.2;
 
         document.getElementById('sim-total').textContent = `$${total.toFixed(1)}M`;
+        document.getElementById('sim-rns-label').textContent = simTier2 === 'md' ? 'Physicians' : 'Nurses';
         document.getElementById('sim-rns').textContent = simTier2 === 'md' ? `${rnCount} MDs` : `${rnCount} RNs`;
         document.getElementById('sim-savings').textContent = `${diff >= 0 ? '+' : '-'}$${Math.abs(diff).toFixed(1)}M`;
         document.getElementById('markup-label').textContent = `${simMarkup.toFixed(1)}× ($${(30 * simMarkup).toFixed(2)}/h)`;

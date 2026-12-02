@@ -158,7 +158,7 @@
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold text-[var(--foreground)]">One Currency: Productive Minutes</h2>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Every headcount and dollar number comes from two simple conversions.</p>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Every headcount and dollar number comes from two conversions.</p>
           </div>
           <span class="glass-pill rounded-full px-3.5 py-1 text-xs font-bold mono-num text-[var(--primary)]">
             1 Productive Min = $1.00
@@ -206,7 +206,7 @@
 
             <rect x="458" y="118" width="406" height="54" rx="12" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.5" />
             <text x="661" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="var(--success)">$360 ÷ 360 Min = $1.00 / Productive Min</text>
-            <text x="661" y="161" text-anchor="middle" font-size="13" fill="var(--foreground)">Both 0.75 factors cancel out completely</text>
+            <text x="661" y="161" text-anchor="middle" font-size="13" fill="var(--foreground)">Both 0.75 factors cancel out</text>
           </svg>
         </div>
 
@@ -468,7 +468,7 @@
               </div>
               <div class="rounded-xl p-3 border border-[var(--success)] space-y-0.5" style="background: var(--glass-surface-strong);">
                 <div id="meq-svg-sixmo" class="text-sm font-bold text-[var(--success)]">6-mo total: 550K items → Sets budget</div>
-                <div class="text-[var(--muted-foreground)]">You only pay for items actually labeled</div>
+                <div class="text-[var(--muted-foreground)]">You pay for items labeled across the 6 months</div>
               </div>
             </div>
           </div>

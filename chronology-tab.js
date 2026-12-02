@@ -367,9 +367,9 @@
         title: 'Week 6 · Pilot Decision Gate',
         s1: 'Pilot scores against locked gold tests decide whether models safely speed up work.',
         s2: scenKey === 'B'
-          ? 'Models pass gold checks, unlocking 2.2× faster output starting Week 7.'
+          ? 'Models pass gold checks, moving the team to 2.2× faster output in Week 7.'
           : scenKey === 'Bp'
-            ? 'Noisier calls limit model help, unlocking 1.6× faster output from Week 7.'
+            ? 'Noisier calls limit model help, moving the team to 1.6× faster output in Week 7.'
             : 'Models miss quality targets, so we stay all-human and surge hiring.'
       };
     }
@@ -405,7 +405,7 @@
     if (w === 12) {
       return {
         title: 'Week 12 · Peak Full-Speed Pace',
-        s1: 'Nearly every hired reviewer reaches full speed, hitting steady daily output.',
+        s1: 'Nearly every hired reviewer reaches full speed and steady daily output.',
         s2: 'Weekly segment checks flag any task falling more than 5% behind plan.'
       };
     }
@@ -424,17 +424,17 @@
           : scenKey === 'Bp'
             ? 'Total output reaches 931K items, under six working days from 1,000,000.'
             : 'Total output reaches 860K items, tracking to cross 1,000,000 near Day 131.',
-        s2: 'Flexible partner contracts wind down cleanly at completion without staff layoffs.'
+        s2: 'Flexible partner contracts expire at completion with no layoffs.'
       };
     }
     return {
       title: 'Week 25 · Closeout & Model Proof',
       s1: scenKey === 'B'
-        ? 'Month 6 finishes at 1.06M accepted items for $13.3M, saving $11.9M.'
+        ? 'Month 6 finishes at 1.06M accepted items for $13.3M ($11.9M under all-human).'
         : scenKey === 'Bp'
-          ? 'Month 6 finishes at 0.99M accepted items for $17.2M, hitting 1.00M tomorrow.'
+          ? 'Month 6 finishes at 0.99M accepted items for $17.2M, reaching 1.00M on Day 126.'
           : 'Month 6 finishes at 0.92M accepted items for $25.2M without model help.',
-      s2: 'Before-and-after model tests prove our 1M clean labels improved clinical AI.'
+      s2: 'Before-and-after held-out evals test whether the 1M labels improved the model.'
     };
   }
 
@@ -461,7 +461,7 @@
               <span>Week-by-Week Build Plan (Week 0 to Week 25)</span>
             </h2>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-              Drag the timeline to see hiring, daily output, and pilot proof unfold.
+              Drag the timeline to inspect hiring, daily output, and pilot gates by week.
             </p>
           </div>
 
